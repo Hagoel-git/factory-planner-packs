@@ -1,0 +1,257 @@
+[
+  {
+    "name": "01: cropsnh_crop_manager Allium 31/31/31 optimal biome (120 crops, HV)",
+    "recipe": "cropsnh-allium-a5c297",
+    "machine": "crop-manager",
+    "params": {
+      "crops_planted": 120,
+      "cm_tier": "hv",
+      "crop_growth": 31,
+      "crop_gain": 31,
+      "crop_resistance": 31,
+      "crop_biome": "optimal_2",
+      "sky_access": true,
+      "cm_hydration": "water",
+      "cm_fertilizer": "liquid_fertilizer",
+      "cm_weed_ex": "auto"
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "metrics": { "crop_nutrients": 275.0 }
+    }
+  },
+  {
+    "name": "02: cropsnh_industrial_farm Allium 31/31/31 (IV seed bed, 120 crops)",
+    "recipe": "cropsnh-allium-a5c297",
+    "machine": "industrial-farm",
+    "params": {
+      "crops_planted": 120,
+      "if_seed_bed_tier": "iv",
+      "crop_growth": 31,
+      "crop_gain": 31,
+      "crop_resistance": 31,
+      "crop_biome": "optimal_2",
+      "if_hydration_fluid": "water",
+      "if_env_units": 0,
+      "if_fert_unit": 1,
+      "if_fertilizer_fluid": "liquid_fertilizer",
+      "if_harvest_units": 0,
+      "if_oc_unit": 0,
+      "if_growth_units": 0
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 5.0
+    }
+  },
+  {
+    "name": "03: gt_eig Extreme Industrial Greenhouse Cactus EV (64 seeds, fertilized 5x)",
+    "recipe": "eig-cactus-ffbcb9",
+    "machine": "extreme-industrial-greenhouse",
+    "params": { "eig_tier": "ev", "eig_seeds": 64, "eig_fertilize": true },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 5.0,
+      "ports": { "out:0": 640.0 }
+    }
+  },
+  {
+    "name": "04: gt_tgs Tree Growth Simulator LV Chainsaw 4x logs",
+    "recipe": "gt-treefarm-00841cea3a",
+    "machine": "tree-growth-simulator",
+    "params": {
+      "tgs_tier": "lv",
+      "tgs_log_tool": "chainsaw",
+      "tgs_sapling_tool": "none",
+      "tgs_leaf_tool": "none",
+      "tgs_fruit_tool": "none"
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 5.0,
+      "ports": { "out:0": 2000.0 }
+    }
+  },
+  {
+    "name": "05: tc_essentia_smeltery LES len=3 Novice (4P), HV 480 EU/t, 0% boost",
+    "recipe": "essentia-smelt-0013bb9a1f",
+    "machine": "large-essentia-smeltery",
+    "params": {
+      "multi_voltage_tier": "hv",
+      "hatch_amps": "2a_single",
+      "les_length": 3,
+      "les_cell_tier": "novice",
+      "perditio_vis_boost": 0
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "ports": { "in:0": 4.0, "out:0": 16.0 }
+    }
+  },
+  {
+    "name": "06: magic_blood_altar Tier 3 + 4 Speed Runes (+100% rate -> 40 LP/t -> 25s)",
+    "recipe": "blood-altar-activationcrystal-54864d",
+    "machine": "blood-altar",
+    "params": { "altar_tier": "t3", "speed_runes": 4 },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 25.0
+    }
+  },
+  {
+    "name": "07: magic_blood_altar WARNING when altar tier < min_altar_tier",
+    "recipe": "blood-altar-activationcrystal-54864d",
+    "machine": "blood-altar",
+    "params": { "altar_tier": "t1", "speed_runes": 0 },
+    "machines": 1,
+    "expect": { "status": "WARNING" }
+  },
+  {
+    "name": "08: magic_botania Endoflame Charcoal (1200 Mana in 40s)",
+    "recipe": "botania-endoflame-charcoal",
+    "machine": "botania-generating-flora",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 40.0,
+      "ports": { "out:0": 1200.0 }
+    }
+  },
+  {
+    "name": "09: magic_botania Mana Fluxfield (3200 Mana/s -> 400 EU/t)",
+    "recipe": "botania-mana-fluxfield",
+    "machine": "botania-mana-fluxfield",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1.0,
+      "metric_coeffs": { "power": -400.0 }
+    }
+  },
+  {
+    "name": "10: gt_primitive Coke Oven pollution check (10 gibbl/s when enable_pollution=true)",
+    "recipe": "gt-cokeoven-1cbbae2bb3",
+    "machine": "coke-oven",
+    "params": {},
+    "globals": { "enable_pollution": true },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 810.0,
+      "metric_coeffs": { "pollution": 10.0 }
+    }
+  },
+  {
+    "name": "11: gt_ore_drill Ore Drilling Plant Mk I MV (2.5x yield, 48 EU/t)",
+    "recipe": "ore-drill-apatite-61cf28",
+    "machine": "ore-drilling-plant",
+    "params": { "drill_mk": "mk1", "drill_voltage_tier": "mv" },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "metric_coeffs": { "power": 48.0 }
+    }
+  },
+  {
+    "name": "12: gt_fluid_drill Fluid Drilling Rig Mk I MV (112 EU/t, 0.5x speed -> 125 L/chunk)",
+    "recipe": "fluid-drill-carbondioxide-43eaf4",
+    "machine": "fluid-drilling-rig",
+    "params": {
+      "oil_drill_mk": "mk1",
+      "oil_drill_voltage_tier": "mv",
+      "base_chunk_yield": 250,
+      "active_chunks": 1
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "ports": { "out:0": 125.0 },
+      "metric_coeffs": { "power": 112.0 }
+    }
+  },
+  {
+    "name": "13: gt_inf_fluid_drill Infinite Fluid Drilling Rig UHV (1.75x speed, 1P -> 1750 L)",
+    "recipe": "fluid-drill-carbondioxide-43eaf4",
+    "machine": "infinite-fluid-drilling-rig",
+    "params": {
+      "inf_drill_voltage_tier": "uhv",
+      "base_chunk_yield": 250,
+      "active_chunks": 4
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "ports": { "out:0": 1750.0 }
+    }
+  },
+  {
+    "name": "14: gt_void_miner Void Miner Mk I Neon boost (4x)",
+    "recipe": "gt-voidminer-0a2f007f8b",
+    "machine": "void-miner",
+    "params": { "void_miner_mk": "mk1", "noble_gas_boost": "neon" },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 0.5
+    }
+  },
+  {
+    "name": "15: gt_eec Extreme Entity Crusher EV Looting 4 (1920 EU/t, 2.75s for 20HP/9dmg)",
+    "recipe": "eec-m-adventurebackpack-rideablespider-bbf19a",
+    "machine": "extreme-entity-crusher",
+    "params": {
+      "eec_ritual_mode": false,
+      "eec_voltage_tier": "ev",
+      "eec_weapon_damage": 9,
+      "eec_looting": 4,
+      "eec_infernal": false
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 2.75,
+      "metric_coeffs": { "power": 1920.0 }
+    }
+  },
+  {
+    "name": "16: gt_eec Extreme Entity Crusher Ritual Mode (480 EU/t, 20s)",
+    "recipe": "eec-m-adventurebackpack-rideablespider-bbf19a",
+    "machine": "extreme-entity-crusher",
+    "params": {
+      "eec_ritual_mode": true,
+      "eec_voltage_tier": "ev",
+      "eec_weapon_damage": 9,
+      "eec_looting": 4,
+      "eec_infernal": false
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 20.0,
+      "metric_coeffs": { "power": 480.0 }
+    }
+  }
+]

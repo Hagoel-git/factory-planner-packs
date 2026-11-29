@@ -1,0 +1,200 @@
+[
+  {
+    "name": "01: gt_singleblock_gen Steam Turbine LV (32 EU/t, 3/(6+1) EU/L)",
+    "recipe": "gt-turbine-steam",
+    "machine": "gen-steam",
+    "params": { "generator_tier": "lv" },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "metric_coeffs": { "power": -32.0 }
+    }
+  },
+  {
+    "name": "02: gt_singleblock_gen Plasma Generator IV (8192 EU/t, 60% eff)",
+    "recipe": "gt-generators-8a4ae6257a",
+    "machine": "gen-plasma",
+    "params": { "generator_tier": "iv" },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "metric_coeffs": { "power": -8192.0 }
+    }
+  },
+  {
+    "name": "03: gt_engine_multi LCE Boosted High Octane Gasoline (6144 EU/t, 32.768 L/s)",
+    "recipe": "gt-generators-bceb25853f",
+    "machine": "large-combustion-engine",
+    "params": { "engine_boost": true },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "ports": { "in:0": 32.768 },
+      "metric_coeffs": { "power": -6144.0 }
+    }
+  },
+  {
+    "name": "04: gt_engine_multi LCE Unboosted High Octane Gasoline (BLOCKED)",
+    "recipe": "gt-generators-bceb25853f",
+    "machine": "large-combustion-engine",
+    "params": { "engine_boost": false },
+    "machines": 1,
+    "expect": { "status": "BLOCKED" }
+  },
+  {
+    "name": "05: gt_engine_multi ECE Boosted High Octane Gasoline (32700 EU/t)",
+    "recipe": "gt-generators-bceb25853f",
+    "machine": "extreme-combustion-engine",
+    "params": { "engine_boost": true },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "metric_coeffs": { "power": -32700.0 }
+    }
+  },
+  {
+    "name": "06: gt_engine_multi Large Semifluid Burner Boosted (6144 EU/t)",
+    "recipe": "gt-generators-251b4c6cad",
+    "machine": "large-semifluid-burner",
+    "params": { "engine_boost": true },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "metric_coeffs": { "power": -6144.0 }
+    }
+  },
+  {
+    "name": "07: gt_engine_multi UCFE Cetane-Boosted Diesel",
+    "recipe": "gt-generators-66f71d9017",
+    "machine": "ucfe",
+    "params": { "ucfe_target_eff_pct": 145, "ucfe_fuel_per_s": 1000 },
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "08: gt_engine_multi Large Rocket Engine (21t cycle, LOH boost)",
+    "recipe": "gt-generators-0123cc3eca",
+    "machine": "large-rocket-engine",
+    "params": { "rocket_fuel_per_s": 100, "loh_boost": true },
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1.05
+    }
+  },
+  {
+    "name": "09: gt_turbine Large Steam Turbine (Steel Large, Tight) + rotor_lifetime metric",
+    "recipe": "gt-turbine-steam",
+    "machine": "large-steam-turbine",
+    "params": {
+      "turbine_rotor": "steel_large",
+      "turbine_fitting": "tight",
+      "model_rotor_wear": false
+    },
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "10: gt_turbine XL Plasma Turbine (Helium Plasma, 16x flow)",
+    "recipe": "gt-generators-8a4ae6257a",
+    "machine": "xl-plasma-turbine",
+    "params": {
+      "turbine_rotor": "titanium_large",
+      "turbine_fitting": "tight",
+      "model_rotor_wear": false
+    },
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "11: gt_large_boiler Large Bronze Boiler (19,200 L/s Steam)",
+    "recipe": "gt-largeboilerfakefuels-06284e7415",
+    "machine": "large-bronze-boiler",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "12: gt_large_boiler Large Tungstensteel Boiler (256,000 L/s SH Steam)",
+    "recipe": "gt-largeboilerfakefuels-06284e7415",
+    "machine": "large-tungstensteel-boiler",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "13: gt_thermal_boiler with Lava Filter enabled",
+    "recipe": "gt-thermalboiler-69af3c7184",
+    "machine": "thermal-boiler",
+    "params": { "use_lava_filter": true },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1.0
+    }
+  },
+  {
+    "name": "14: gt_ehe Extreme Heat Exchanger Circuit 1 (100% eff SH/SC Steam)",
+    "recipe": "gt-extreme_heat_exchanger-03f259ddf9",
+    "machine": "extreme-heat-exchanger",
+    "params": { "ehe_circuit": 1 },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1.0
+    }
+  },
+  {
+    "name": "15: gt_lnr Large Naquadah Reactor (Super Coolant + Caesium)",
+    "recipe": "gt-naquadah_reactor-05332e4391",
+    "machine": "large-naquadah-reactor",
+    "params": { "lnr_coolant": "super_coolant", "lnr_excited": "caesium" },
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "16: gt_lftr LFTR Fluorine Sparging",
+    "recipe": "gt-lftr-sparging-1668ca780c",
+    "machine": "lftr",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "17: gt_htgr HTGR 100% fill with coolant+water",
+    "recipe": "gt-htgrrecipes-63c02fc558",
+    "machine": "htgr",
+    "params": { "reactor_fill_pct": 100, "htgr_coolant": true, "htgr_water": true },
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "18: gt_ic2_nuke IC2 Nuclear Reactor Quad Uranium Rod (manual 420 EU/t)",
+    "recipe": "gt-ic2nuke-087c55cb7a",
+    "machine": "ic2-nuclear-reactor",
+    "params": { "reactor_eut": 420 },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 10000.0,
+      "metric_coeffs": { "power": -420.0 }
+    }
+  }
+]

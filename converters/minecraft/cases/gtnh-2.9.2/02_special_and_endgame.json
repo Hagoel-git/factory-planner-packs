@@ -1,0 +1,351 @@
+[
+  {
+    "name": "01: gt_exothermic_hearth steady-state warmup=2.0 (512P cap, IV 1-hatch -> 68P)",
+    "recipe": "gt-blastfurnace-8c6f354a2b",
+    "machine": "exothermic-hearth",
+    "params": {
+      "multi_voltage_tier": "iv",
+      "hatch_amps": "2a_single",
+      "heating_coil": "cupronickel",
+      "hearth_warmup": 2.0,
+      "pyrotheum_supply": false,
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "in:0": 68.0, "out:0": 68.0 }
+    }
+  },
+  {
+    "name": "02: gt_chem_plant Tungstensteel casing+pipe (8P, Kanthal dur_mod=1.0)",
+    "recipe": "gt-fluidchemicaleactor-01df82526e",
+    "machine": "chemical-plant",
+    "params": {
+      "multi_voltage_tier": "zpm",
+      "hatch_amps": "2a_single",
+      "heating_coil": "kanthal",
+      "chemplant_solid_casing": "tungstensteel",
+      "chemplant_pipe_casing": "tungstensteel",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 10.0,
+      "metric_coeffs": { "power": 61440.0 }
+    }
+  },
+  {
+    "name": "03: gt_chem_plant WARNING when solid casing tier too low",
+    "recipe": "gt-fluidchemicaleactor-01df82526e",
+    "machine": "chemical-plant",
+    "params": {
+      "multi_voltage_tier": "zpm",
+      "hatch_amps": "2a_single",
+      "heating_coil": "kanthal",
+      "chemplant_solid_casing": "bronze",
+      "chemplant_pipe_casing": "bronze",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "expect": { "status": "WARNING" }
+  },
+  {
+    "name": "04: gt_precise_assembler Precise Mode (1P, 1x dur, Mk3 casing)",
+    "recipe": "gt-precise_assembler-0461bee2ce",
+    "machine": "precise-assembler",
+    "params": {
+      "multi_voltage_tier": "uhv",
+      "hatch_amps": "2a_single",
+      "precise_casing_tier": "mk3",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 30.0,
+      "ports": { "out:0": 1.0 },
+      "metric_coeffs": { "power": 1966080.0 }
+    }
+  },
+  {
+    "name": "05: gt_precise_assembler Assembler Mode (Mk1 -> 32P, EV, 0.5x dur)",
+    "recipe": "gt-assembler-008031c3e9",
+    "machine": "precise-assembler",
+    "params": {
+      "multi_voltage_tier": "ev",
+      "hatch_amps": "2a_single",
+      "precise_casing_tier": "mk1",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 2.5,
+      "ports": { "out:0": 64.0 }
+    }
+  },
+  {
+    "name": "06: gt_bacterial_vat Optimal 50% fill (1001x fluid I/O only, 1x item I/O & EU)",
+    "recipe": "gt-bacteriavat-022c589879",
+    "machine": "bacterial-vat",
+    "params": {
+      "multi_voltage_tier": "ev",
+      "hatch_amps": "2a_single",
+      "vat_glass_tier": "hv",
+      "vat_fill_preset": "optimal",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 30.0,
+      "ports": { "in:0": 4.0, "in:2": 80080.0, "out:0": 20020.0 },
+      "metric_coeffs": { "power": 1920.0 }
+    }
+  },
+  {
+    "name": "07: gt_pcb_factory T2 + 16 nanites (8P cap, ZPM -> 5P, 100um trace)",
+    "recipe": "gt-pcbfactory-0233daddd5",
+    "machine": "pcb-factory",
+    "params": {
+      "multi_voltage_tier": "zpm",
+      "hatch_amps": "2a_single",
+      "pcb_tier": "t2",
+      "nanite_count": 16,
+      "pcb_cooling": "none",
+      "biochamber": false,
+      "trace_size": 100,
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "out:0": 135.0 }
+    }
+  },
+  {
+    "name": "08: gt_nanoforge T4 Magmatter Nanites (1P, 0.9999x dur = 999.9s)",
+    "recipe": "gt-nanoforge-0812e7cd2d",
+    "machine": "nano-forge",
+    "params": {
+      "multi_voltage_tier": "max",
+      "hatch_amps": "2a_single",
+      "nanoforge_tier": "t4",
+      "magmatter_parallels": 1,
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 999.9,
+      "ports": { "out:0": 1.0 }
+    }
+  },
+  {
+    "name": "09: gt_coal Component Assembly Line +1 over-tier casing (2x speed -> 720s)",
+    "recipe": "gt-componentassemblyline-01338c6e0a",
+    "machine": "component-assembly-line",
+    "params": {
+      "multi_voltage_tier": "zpm",
+      "hatch_amps": "2a_single",
+      "coal_casing_tier": "uhv",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 720.0,
+      "metric_coeffs": { "power": 122880.0 }
+    }
+  },
+  {
+    "name": "10: gt_defc Draconic Fusion Crafter +1 over-tier casing (1x 4x Perfect OC)",
+    "recipe": "gt-defusioncrafter-2f913f2f0e",
+    "machine": "draconic-fusion-crafter",
+    "params": {
+      "multi_voltage_tier": "uhv",
+      "hatch_amps": "2a_single",
+      "defc_casing_tier": "t3",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 12.5,
+      "metric_coeffs": { "power": 1966080.0 }
+    }
+  },
+  {
+    "name": "11: gt_space_assembler Mk I (V[9]*4A = 8,388,608 -> 4P)",
+    "recipe": "gt-spaceassembler-016661c26d",
+    "machine": "space-assembler",
+    "params": { "se_assembler_tier": "mk1", "batch_mode": false },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 120.0,
+      "metric_coeffs": { "power": 7864320.0 }
+    }
+  },
+  {
+    "name": "12: gt_space_miner Mk II (no plasma, overdrive=1)",
+    "recipe": "gt-spacemining-022683f1c1",
+    "machine": "space-miner",
+    "params": {
+      "se_miner_tier": "mk2",
+      "se_miner_plasma": "none",
+      "se_miner_overdrive": 1
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "13: gt_aal Advanced Assembly Line 4 slices LuV 4A (6.25s pipeline)",
+    "recipe": "gt-fakeassemblylineprocess-008d59f177",
+    "machine": "advanced-assembly-line",
+    "params": {
+      "multi_voltage_tier": "luv",
+      "hatch_amps": "4a",
+      "aal_slices": 4,
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 6.25
+    }
+  },
+  {
+    "name": "14: gt_research_station computation_per_s=2000",
+    "recipe": "gt-researchstation-026feef841",
+    "machine": "research-station",
+    "params": { "computation_per_s": 2000 },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "metric_coeffs": { "computation": 2000.0 }
+    }
+  },
+  {
+    "name": "15: gt_fusion Mk II 2x/2x OC on Mk I Helium Plasma recipe",
+    "recipe": "gt-fusionreactor-0030cd88c2",
+    "machine": "fusion-reactor",
+    "params": { "fusion_mk": "mk2" },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 0.4,
+      "metric_coeffs": { "power": 7680.0 }
+    }
+  },
+  {
+    "name": "16: gt_compact_fusion Mk I (64P on Helium Plasma)",
+    "recipe": "gt-fusionreactor-0030cd88c2",
+    "machine": "compact-fusion-reactor",
+    "params": { "compact_mk": "mk1", "batch_mode": false },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 0.8,
+      "ports": { "out:0": 8000.0 }
+    }
+  },
+  {
+    "name": "17: gt_dtpf 50% steady-state catalyst discount",
+    "recipe": "gt-plasmaforge-029da801e5",
+    "machine": "dtpf",
+    "params": {
+      "multi_voltage_tier": "uev",
+      "hatch_amps": "2a_single",
+      "heating_coil": "hypogen",
+      "dtpf_discount_pct": 50,
+      "dtpf_convergence": false,
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 42.7,
+      "ports": { "in:1": 6243.0 }
+    }
+  },
+  {
+    "name": "18: gt_qft T1 2 catalysts (no focus, no Fermium)",
+    "recipe": "gt-quantumforcesmelter-169d9bd395",
+    "machine": "qft",
+    "params": {
+      "multi_voltage_tier": "uhv",
+      "hatch_amps": "2a_single",
+      "qft_tier": "t1",
+      "qft_catalysts": 2,
+      "qft_focus_slot": "none",
+      "qft_fermium_boost": false,
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "19: gt_waterline Grade 4 with water_boost=true (100% chance, 10% water recycled -> 810 L net)",
+    "recipe": "gt-waterline-0fb18c80df",
+    "machine": "waterline-g4",
+    "params": {
+      "waterline_parallels": 1,
+      "waterline_success_pct": 95,
+      "water_boost": true
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 120.0,
+      "ports": { "out:0": 810.0 }
+    }
+  },
+  {
+    "name": "20: gt_godforge Plasma module Graviton Max preset (T2 plasma)",
+    "recipe": "gt-godforge-00789ce071",
+    "machine": "godforge-plasma",
+    "params": { "godforge_stage": "graviton_max", "batch_mode": false },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "21: gt_eoh Eye of Harmony T0 fields, 0 Astral Arrays",
+    "recipe": "gt-eyeofharmony-094e8d09a6",
+    "machine": "eye-of-harmony",
+    "params": {
+      "eoh_spacetime_tier": "t0",
+      "eoh_time_dilation_tier": "t0",
+      "eoh_stabilisation_tier": "t0",
+      "astral_arrays": 0,
+      "eoh_overclock_circuit": 0
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 18000.0
+    }
+  }
+]

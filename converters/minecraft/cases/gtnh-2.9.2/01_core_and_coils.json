@@ -1,0 +1,237 @@
+[
+  {
+    "name": "01: gt_singleblock Macerator LV (1-slot gating, ULV floor oc=0)",
+    "recipe": "gt-macerator-000ab46905",
+    "machine": "electric-macerator",
+    "params": { "voltage_tier": "lv" },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 20.0,
+      "ports": { "in:0": 1.0, "out:0": 2.0, "out:1": 0.0, "out:2": 0.0 },
+      "metric_coeffs": { "power": 2.0 }
+    }
+  },
+  {
+    "name": "02: gt_singleblock Macerator HV (2-slot gating, 2x imperfect OC, power_mode=resource)",
+    "recipe": "gt-macerator-000ab46905",
+    "machine": "electric-macerator",
+    "params": { "voltage_tier": "hv" },
+    "globals": { "power_mode": "resource" },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 5.0,
+      "ports": { "in:0": 1.0, "out:0": 2.0, "out:1": 0.1, "out:2": 0.0 }
+    }
+  },
+  {
+    "name": "03: gt_singleblock Macerator EV (3-slot gating, 3x imperfect OC)",
+    "recipe": "gt-macerator-000ab46905",
+    "machine": "electric-macerator",
+    "params": { "voltage_tier": "ev" },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 2.5,
+      "ports": { "in:0": 1.0, "out:0": 2.0, "out:1": 0.1, "out:2": 0.5 },
+      "metric_coeffs": { "power": 128.0 }
+    }
+  },
+  {
+    "name": "04: gt_singleblock 1-tick floor (no sub-tick parallel on singleblock)",
+    "recipe": "gt-wiremill-0059a3d268",
+    "machine": "electric-wiremill",
+    "params": { "voltage_tier": "uv" },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 0.05,
+      "ports": { "out:0": 4.0 }
+    }
+  },
+  {
+    "name": "05: gt_steam Bronze Steam Macerator (2x dur, 2 L/EU steam)",
+    "recipe": "gt-macerator-000ab46905",
+    "machine": "steam-macerator",
+    "params": { "steam_tier": "bronze" },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 40.0,
+      "ports": { "in:0": 1.0, "out:0": 2.0, "out:1": 0.0 }
+    }
+  },
+  {
+    "name": "06: gt_steam High Pressure Steel Steam Macerator (2x speed, 2x steam/t)",
+    "recipe": "gt-macerator-000ab46905",
+    "machine": "steam-macerator",
+    "params": { "steam_tier": "steel" },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 20.0,
+      "ports": { "in:0": 1.0, "out:0": 2.0, "out:1": 0.0 }
+    }
+  },
+  {
+    "name": "07: gt_steam Steam Grinder (8P, 1.6x dur, 1.25x EU, 1 L/EU steam)",
+    "recipe": "gt-macerator-000ab46905",
+    "machine": "steam-grinder",
+    "params": { "steam_tier": "bronze" },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 32.0,
+      "ports": { "in:0": 8.0, "out:0": 16.0, "out:1": 0.0 }
+    }
+  },
+  {
+    "name": "08: gt_multiblock IMS T1 IV + enable_pollution + buildings metric (1.25 machines -> 2 buildings)",
+    "recipe": "gt-macerator-000ab46905",
+    "machine": "industrial-maceration-stack",
+    "params": {
+      "multi_voltage_tier": "iv",
+      "hatch_amps": "2a_single",
+      "maceration_stack_tier": "t1",
+      "batch_mode": false,
+      "muffler_tier": "match"
+    },
+    "globals": { "enable_pollution": true },
+    "machines": 1.25,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "in:0": 10.0, "out:0": 20.0, "out:1": 1.0, "out:2": 5.0 },
+      "metric_coeffs": { "pollution": 200.0 },
+      "metrics": { "pollution": 250.0, "buildings": 2.0 }
+    }
+  },
+  {
+    "name": "09: gt_coil_multi EBF Kanthal MV (901K surplus -> 1x 0.95 EU discount, 0 heat OC)",
+    "recipe": "gt-blastfurnace-8c6f354a2b",
+    "machine": "electric-blast-furnace",
+    "params": {
+      "multi_voltage_tier": "mv",
+      "hatch_amps": "2a_single",
+      "heating_coil": "kanthal",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 80.0,
+      "metric_coeffs": { "power": 114.0 }
+    }
+  },
+  {
+    "name": "10: gt_coil_multi EBF Nichrome HV (1901K surplus -> 2x 0.95 EU discount + 1x 4x heat OC)",
+    "recipe": "gt-blastfurnace-8c6f354a2b",
+    "machine": "electric-blast-furnace",
+    "params": {
+      "multi_voltage_tier": "hv",
+      "hatch_amps": "2a_single",
+      "heating_coil": "nichrome",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 20.0,
+      "metric_coeffs": { "power": 434.0 }
+    }
+  },
+  {
+    "name": "11: gt_coil_multi Volcanus (8P, 2.2x speed, 0.9x EU, Blazing Pyrotheum)",
+    "recipe": "gt-blastfurnace-8c6f354a2b",
+    "machine": "volcanus",
+    "params": {
+      "multi_voltage_tier": "ev",
+      "hatch_amps": "2a_single",
+      "heating_coil": "cupronickel",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "in:0": 8.0, "out:0": 8.0 }
+    }
+  },
+  {
+    "name": "12: gt_coil_multi Pyrolyse Oven Nichrome (dur_mod = 2/3)",
+    "recipe": "gt-pyro-0507ce67e4",
+    "machine": "pyrolyse-oven",
+    "params": {
+      "multi_voltage_tier": "mv",
+      "hatch_amps": "2a_single",
+      "heating_coil": "nichrome",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 10.65,
+      "metric_coeffs": { "power": 96.0 }
+    }
+  },
+  {
+    "name": "13: gt_coil_multi Oil Cracker Nichrome (30% EU discount -> 168 EU/t)",
+    "recipe": "gt-craker-0da60c8d69",
+    "machine": "oil-cracker",
+    "params": {
+      "multi_voltage_tier": "hv",
+      "hatch_amps": "2a_single",
+      "heating_coil": "nichrome",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 2.0,
+      "metric_coeffs": { "power": 168.0 }
+    }
+  },
+  {
+    "name": "14: gt_coil_multi Multi Smelter Kanthal (16P, 128t base)",
+    "recipe": "minecraft-smelting-0007d4b27c",
+    "machine": "multi-smelter",
+    "params": {
+      "multi_voltage_tier": "lv",
+      "hatch_amps": "2a_single",
+      "heating_coil": "kanthal",
+      "batch_mode": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "out:0": 8.0 }
+    }
+  },
+  {
+    "name": "15: gt_fluid_tank Super/Quantum Tank cell fill (0 EU/t, 1 tick = 0.05s)",
+    "recipe": "gt-canner-000cf03c46",
+    "machine": "fluid-tank",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 0.05,
+      "ports": { "in:0": 1.0, "in:1": 144.0, "out:0": 1.0 },
+      "metrics": { "power": { "enabled": false } }
+    }
+  }
+]

@@ -1,0 +1,1 @@
+{"recipes":[{"id":"gt-solartower-f7b87b780f","name":"Solar Salt (Hot)","machines":["solar-tower"],"time":20,"in":[["fluid-miscutils-molten-solarsaltcold",1000]],"out":[["fluid-miscutils-molten-solarsalthot",1000]]}]}

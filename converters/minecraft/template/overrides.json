@@ -1,0 +1,29 @@
+{
+  "notes": "Hand-verified synthetic resources and machine/recipe overrides for GTNH 2.9.2 (GT5-Unofficial-5.09.54.277, CropsNH-2.0.142). Populated incrementally across Template Batches 1-4.",
+  "synthetic_resources": [
+    {
+      "id": "eu",
+      "name": "EU",
+      "kind": "power",
+      "tags": [
+        "power"
+      ],
+      "notes": "Synthetic EU/t power flow resource (rate_invariant=true, display_unit='EU/t') used by generators and optional solver power wiring (D34, D57)."
+    },
+    {
+      "id": "item-turbine-rotor",
+      "name": "Turbine Rotor (Wear)",
+      "kind": "item",
+      "tags": [
+        "turbine_wear"
+      ],
+      "notes": "Synthetic rotor wear sink consumed by Large/XL Turbines only when the optional model_rotor_wear checkbox is enabled (D37, default false)."
+    }
+  ],
+  "machine_attr_overrides": {},
+  "recipe_overrides": {},
+  "exclusions": {
+    "recipe_types": [],
+    "notes": "Combinatorial/cosmetic exclusion rules and any unmapped edge cases populated in Phase 4 converter."
+  }
+}

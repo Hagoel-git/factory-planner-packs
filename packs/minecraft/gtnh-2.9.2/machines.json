@@ -1,0 +1,2348 @@
+{
+  "machines": [
+    {
+      "id": "advanced-alchemical-furnace",
+      "name": "Advanced Alchemical Furnace",
+      "profile": "magic_misc",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "advanced-assembly-line",
+      "name": "Advanced Assembly Line",
+      "profile": "gt_aal",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14,
+        "is_aal": true,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "alchemical-furnace",
+      "name": "Alchemical Furnace",
+      "profile": "magic_misc",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "algae-farm",
+      "name": "Algae Farm",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "no_overclock": true
+      }
+    },
+    {
+      "id": "alloy-blast-smelter",
+      "name": "Alloy Blast Smelter",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "coil_mode": "ebf",
+        "pollutes_multi": true,
+        "base_pollution_per_s": 300
+      }
+    },
+    {
+      "id": "arcane-workbench",
+      "name": "Arcane Worktable",
+      "profile": "magic_misc",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "assembly-line",
+      "name": "Assembly Line",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "autocrafting-table",
+      "name": "Autocrafting Table",
+      "profile": "vanilla_station",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0
+      }
+    },
+    {
+      "id": "bacterial-vat",
+      "name": "Bacterial Vat",
+      "profile": "gt_bacterial_vat",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "beam-crafter",
+      "name": "Beam Crafter",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 8,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "blood-altar",
+      "name": "Blood Altar",
+      "profile": "magic_blood_altar",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "boldarnator",
+      "name": "Boldarnator",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 8,
+        "dur_mod": 0.5
+      }
+    },
+    {
+      "id": "botania-generating-flora",
+      "name": "Generating Flora",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-mana-fluxfield",
+      "name": "Mana Fluxfield",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-mana-pool",
+      "name": "Mana Pool",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-pure-daisy",
+      "name": "Pure Daisy",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "bricked-blast-furnace",
+      "name": "Bricked Blast Furnace",
+      "profile": "gt_primitive",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "base_pollution_per_s": 200
+      }
+    },
+    {
+      "id": "cauldron",
+      "name": "Cauldron",
+      "profile": "vanilla_station",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0
+      }
+    },
+    {
+      "id": "chemical-plant",
+      "name": "ExxonMobil Chemical Plant",
+      "profile": "gt_chem_plant",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "circuit-assembly-line",
+      "name": "Circuit Assembly Line",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "coke-oven",
+      "name": "Coke Oven",
+      "profile": "gt_primitive",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "base_pollution_per_s": 10
+      }
+    },
+    {
+      "id": "cold-trap",
+      "name": "Cold Trap",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "comet-cyclotron",
+      "name": "COMET - Compact Cyclotron",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "compact-fusion-reactor",
+      "name": "Compact Fusion Reactor",
+      "profile": "gt_compact_fusion",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 10
+      }
+    },
+    {
+      "id": "component-assembly-line",
+      "name": "Component Assembly Line",
+      "profile": "gt_coal",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "condensate-assembler",
+      "name": "Condensate Assembler",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 10,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "condensate-entangler",
+      "name": "Condensate Entangler",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 10,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "crafting-table",
+      "name": "Crafting Table",
+      "profile": "vanilla_station",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0
+      }
+    },
+    {
+      "id": "crop-manager",
+      "name": "Crop Manager",
+      "profile": "cropsnh_crop_manager",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "cryogenic-freezer",
+      "name": "Cryogenic Freezer",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "max_parallel": 4,
+        "dur_mod": 0.5
+      }
+    },
+    {
+      "id": "dangote-distillus",
+      "name": "Dangote Distillus",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "parallel_per_tier": 4,
+        "dur_mod": 0.5,
+        "eu_mod": 0.85
+      }
+    },
+    {
+      "id": "digester",
+      "name": "Digester",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "coil_mode": "digester",
+        "perfect_oc": true
+      }
+    },
+    {
+      "id": "dissolution-tank",
+      "name": "Dissolution Tank",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "distillation-tower",
+      "name": "Distillation Tower",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "draconic-fusion-crafter",
+      "name": "Draconic Evolution Fusion Crafter",
+      "profile": "gt_defc",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "dtpf",
+      "name": "Dimensionally Transcendent Plasma Forge",
+      "profile": "gt_dtpf",
+      "attrs": {
+        "min_tier": 10,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "electric-alloy-smelter",
+      "name": "Alloy Smelter",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-arc-furnace",
+      "name": "Arc Furnace",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-assembler",
+      "name": "Assembling Machine",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-autoclave",
+      "name": "Autoclave",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-bender",
+      "name": "Bending Machine",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-bio-lab",
+      "name": "Bio Lab",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-blast-furnace",
+      "name": "Electric Blast Furnace",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "coil_mode": "ebf",
+        "pollutes_multi": true,
+        "base_pollution_per_s": 400
+      }
+    },
+    {
+      "id": "electric-brewery",
+      "name": "Brewery",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-canner",
+      "name": "Canning Machine",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-centrifuge",
+      "name": "Centrifuge",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-chemical-bath",
+      "name": "Chemical Bath",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-chemical-dehydrator",
+      "name": "Chemical Dehydrator",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-chemical-reactor",
+      "name": "Chemical Reactor",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-circuit-assembler",
+      "name": "Circuit Assembling Machine",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-compressor",
+      "name": "Compressor",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-cutting-machine",
+      "name": "Cutting Machine",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-distillery",
+      "name": "Distillery",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-electrolyzer",
+      "name": "Electrolyzer",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-em-separator",
+      "name": "Electromagnetic Separator",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-extractor",
+      "name": "Extractor",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-extruder",
+      "name": "Extruder",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-fermenter",
+      "name": "Fermenter",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-fluid-canner",
+      "name": "Fluid Canner",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-fluid-extractor",
+      "name": "Fluid Extractor",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-fluid-heater",
+      "name": "Fluid Heater",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-fluid-solidifier",
+      "name": "Fluid Solidifier",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-forge-hammer",
+      "name": "Forge Hammer",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-forming-press",
+      "name": "Forming Press",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-furnace",
+      "name": "Electric Furnace",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-ice-cream-machine",
+      "name": "Ice Cream Machine",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-implosion-compressor",
+      "name": "Electric Implosion Compressor",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "electric-industrial-chisel",
+      "name": "Industrial Chisel",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-laser-engraver",
+      "name": "Laser Engraver",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-lathe",
+      "name": "Lathe",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-macerator",
+      "name": "Macerator",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12,
+        "output_slot_tier_gate": true
+      }
+    },
+    {
+      "id": "electric-mass-fabricator",
+      "name": "Mass Fabricator",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-mixer",
+      "name": "Mixer",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-molecular-transformer",
+      "name": "Molecular Transformer",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 12,
+        "no_overclock": true
+      }
+    },
+    {
+      "id": "electric-ore-washer",
+      "name": "Ore Washing Plant",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-packager",
+      "name": "Packager",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-polarizer",
+      "name": "Electromagnetic Polarizer",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-printer",
+      "name": "Printer",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-replicator",
+      "name": "Replicator",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-rock-breaker",
+      "name": "Rock Breaker",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-scanner",
+      "name": "Scanner",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-sifter",
+      "name": "Sifting Machine",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-simple-washer",
+      "name": "Simple Dust Washer",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-thermal-centrifuge",
+      "name": "Thermal Centrifuge",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-unpackager",
+      "name": "Unpackager",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-uu-amplifier",
+      "name": "Matter Amplifier",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "electric-wiremill",
+      "name": "Wiremill",
+      "profile": "gt_singleblock",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "essentia-centrifuge",
+      "name": "Essentia Centrifuge",
+      "profile": "magic_misc",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "exothermic-hearth",
+      "name": "Exothermic Hearth",
+      "profile": "gt_exothermic_hearth",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14,
+        "allows_laser": true,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 102400
+      }
+    },
+    {
+      "id": "extreme-combustion-engine",
+      "name": "Extreme Combustion Engine",
+      "profile": "gt_engine_multi",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 6,
+        "engine_type": "ece",
+        "pollutes_multi": true,
+        "base_pollution_per_s": 800
+      }
+    },
+    {
+      "id": "extreme-crafting-table",
+      "name": "Extreme Crafting Table",
+      "profile": "vanilla_station",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "extreme-entity-crusher",
+      "name": "Extreme Entity Crusher",
+      "profile": "gt_eec",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "extreme-heat-exchanger",
+      "name": "Extreme Heat Exchanger",
+      "profile": "gt_ehe",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 10
+      }
+    },
+    {
+      "id": "extreme-industrial-greenhouse",
+      "name": "Extreme Industrial Greenhouse",
+      "profile": "gt_eig",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "eye-of-harmony",
+      "name": "Eye of Harmony",
+      "profile": "gt_eoh",
+      "attrs": {
+        "min_tier": 12,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "flotation-cell",
+      "name": "Flotation Cell Regulator",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14,
+        "perfect_oc": true
+      }
+    },
+    {
+      "id": "fluid-drilling-rig",
+      "name": "Fluid Drilling Rig",
+      "profile": "gt_fluid_drill",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 5
+      }
+    },
+    {
+      "id": "fluid-shaper",
+      "name": "Fluid Shaper",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "parallel_per_tier": 8,
+        "dur_mod": 0.25,
+        "eu_mod": 0.8
+      }
+    },
+    {
+      "id": "fluid-tank",
+      "name": "Super / Quantum Tank",
+      "profile": "gt_fluid_tank",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "furnace",
+      "name": "Furnace",
+      "profile": "vanilla_station",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0
+      }
+    },
+    {
+      "id": "fusion-reactor",
+      "name": "Fusion Reactor",
+      "profile": "gt_fusion",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 10
+      }
+    },
+    {
+      "id": "gen-acid",
+      "name": "Acid Generator",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 5,
+        "gen_family": "acid"
+      }
+    },
+    {
+      "id": "gen-diesel",
+      "name": "Combustion Generator",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 5,
+        "gen_family": "diesel"
+      }
+    },
+    {
+      "id": "gen-gas",
+      "name": "Gas Turbine",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 5,
+        "gen_family": "gas"
+      }
+    },
+    {
+      "id": "gen-geothermal",
+      "name": "Geothermal Generator",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 3,
+        "gen_family": "geothermal"
+      }
+    },
+    {
+      "id": "gen-magic",
+      "name": "Magic Energy Converter",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 5,
+        "gen_family": "magic",
+        "is_magic": true
+      }
+    },
+    {
+      "id": "gen-naquadah",
+      "name": "Naquadah Reactor",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 8,
+        "gen_family": "naquadah"
+      }
+    },
+    {
+      "id": "gen-plasma",
+      "name": "Plasma Generator",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 8,
+        "gen_family": "plasma"
+      }
+    },
+    {
+      "id": "gen-rocket",
+      "name": "Rocket Fuel Generator",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 6,
+        "gen_family": "rocket"
+      }
+    },
+    {
+      "id": "gen-rtg",
+      "name": "Radioisotope Thermoelectric Generator",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 3,
+        "gen_family": "rtg"
+      }
+    },
+    {
+      "id": "gen-semifluid",
+      "name": "Semifluid Generator",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 5,
+        "gen_family": "semifluid"
+      }
+    },
+    {
+      "id": "gen-steam",
+      "name": "Steam Turbine",
+      "profile": "gt_singleblock_gen",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 3,
+        "gen_family": "steam"
+      }
+    },
+    {
+      "id": "godforge-exotic",
+      "name": "Forge of the Gods (Heliofusion)",
+      "profile": "gt_godforge",
+      "attrs": {
+        "min_tier": 12,
+        "max_tier": 14,
+        "godforge_module": "exotic"
+      }
+    },
+    {
+      "id": "godforge-molten",
+      "name": "Forge of the Gods (Helioflux)",
+      "profile": "gt_godforge",
+      "attrs": {
+        "min_tier": 11,
+        "max_tier": 14,
+        "godforge_module": "molten"
+      }
+    },
+    {
+      "id": "godforge-plasma",
+      "name": "Forge of the Gods (Heliothermal)",
+      "profile": "gt_godforge",
+      "attrs": {
+        "min_tier": 11,
+        "max_tier": 14,
+        "godforge_module": "plasma"
+      }
+    },
+    {
+      "id": "htgr",
+      "name": "High Temperature Gas-Cooled Reactor",
+      "profile": "gt_htgr",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 9
+      }
+    },
+    {
+      "id": "ic2-nuclear-reactor",
+      "name": "Nuclear Reactor",
+      "profile": "gt_ic2_nuke",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 6
+      }
+    },
+    {
+      "id": "implosion-compressor",
+      "name": "Implosion Compressor",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 2000
+      }
+    },
+    {
+      "id": "industrial-arc-furnace",
+      "name": "High Current Industrial Arc Furnace",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "parallel_per_tier": 8,
+        "dur_mod": 0.2857142857142857
+      }
+    },
+    {
+      "id": "industrial-autoclave",
+      "name": "Industrial Autoclave",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "parallel_per_tier": 12,
+        "dur_mod": 0.3333333333333333
+      }
+    },
+    {
+      "id": "industrial-centrifuge",
+      "name": "Industrial Centrifuge",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 6,
+        "dur_mod": 0.4444444444444444,
+        "eu_mod": 0.9
+      }
+    },
+    {
+      "id": "industrial-coke-oven",
+      "name": "Industrial Coke Oven",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "max_parallel": 12,
+        "eu_mod": 0.96,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 400
+      }
+    },
+    {
+      "id": "industrial-cutting-factory",
+      "name": "Industrial Cutting Factory",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 4,
+        "dur_mod": 0.3333333333333333,
+        "eu_mod": 0.75
+      }
+    },
+    {
+      "id": "industrial-dehydrator",
+      "name": "Utupu-Tanuri Dehydrator",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "max_parallel": 4,
+        "dur_mod": 0.45454545454545453
+      }
+    },
+    {
+      "id": "industrial-electrolyzer",
+      "name": "Industrial Electrolyzer",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 2,
+        "dur_mod": 0.35714285714285715,
+        "eu_mod": 0.9
+      }
+    },
+    {
+      "id": "industrial-extrusion-machine",
+      "name": "Industrial Extrusion Machine",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 4,
+        "dur_mod": 0.2857142857142857
+      }
+    },
+    {
+      "id": "industrial-farm",
+      "name": "Industrial Farm",
+      "profile": "cropsnh_industrial_farm",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 13
+      }
+    },
+    {
+      "id": "industrial-maceration-stack",
+      "name": "Industrial Maceration Stack",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "has_maceration_stack_tier": true,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 400
+      }
+    },
+    {
+      "id": "industrial-material-press",
+      "name": "Industrial Material Press",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 4,
+        "dur_mod": 0.16666666666666666
+      }
+    },
+    {
+      "id": "industrial-mixing-machine",
+      "name": "Industrial Mixing Machine",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 8,
+        "dur_mod": 0.2857142857142857
+      }
+    },
+    {
+      "id": "industrial-precision-lathe",
+      "name": "Industrial Precision Lathe",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "parallel_per_tier": 8,
+        "dur_mod": 0.25,
+        "eu_mod": 0.8
+      }
+    },
+    {
+      "id": "industrial-sifting-machine",
+      "name": "Industrial Sifting Machine",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 4,
+        "dur_mod": 0.2,
+        "eu_mod": 0.75
+      }
+    },
+    {
+      "id": "industrial-sledgehammer",
+      "name": "Industrial Sledgehammer",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 8,
+        "dur_mod": 0.5
+      }
+    },
+    {
+      "id": "industrial-thermal-centrifuge",
+      "name": "Industrial Thermal Centrifuge",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 8,
+        "dur_mod": 0.4,
+        "eu_mod": 0.8
+      }
+    },
+    {
+      "id": "industrial-wire-factory",
+      "name": "Industrial Wire Factory",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 4,
+        "dur_mod": 0.3333333333333333,
+        "eu_mod": 0.75
+      }
+    },
+    {
+      "id": "infinite-fluid-drilling-rig",
+      "name": "Infinite Oil/Fluid Drilling Rig",
+      "profile": "gt_inf_fluid_drill",
+      "attrs": {
+        "min_tier": 9,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "isa-mill",
+      "name": "IsaMill Grinding Machine",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "isotope-decay-chamber",
+      "name": "Isotope Decay Chamber",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14,
+        "no_overclock": true
+      }
+    },
+    {
+      "id": "large-bronze-boiler",
+      "name": "Large Bronze Boiler",
+      "profile": "gt_large_boiler",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 1,
+        "boiler_eut": 480,
+        "boiler_superheated": false,
+        "boiler_time_mult": 2.0,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 1000
+      }
+    },
+    {
+      "id": "large-chemical-reactor",
+      "name": "Large Chemical Reactor",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "perfect_oc": true
+      }
+    },
+    {
+      "id": "large-combustion-engine",
+      "name": "Large Combustion Engine",
+      "profile": "gt_engine_multi",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 5,
+        "engine_type": "lce",
+        "pollutes_multi": true,
+        "base_pollution_per_s": 400
+      }
+    },
+    {
+      "id": "large-engraving-laser",
+      "name": "Large Engraving Laser",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "parallel_per_tier": 8,
+        "dur_mod": 0.2857142857142857,
+        "eu_mod": 0.8
+      }
+    },
+    {
+      "id": "large-essentia-smeltery",
+      "name": "Large Essentia Smeltery",
+      "profile": "tc_essentia_smeltery",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "large-fluid-extractor",
+      "name": "Large Fluid Extractor",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "parallel_per_tier": 8,
+        "dur_mod": 0.4,
+        "eu_mod": 0.8
+      }
+    },
+    {
+      "id": "large-gas-turbine",
+      "name": "Large Gas Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 8,
+        "turbine_type": "gas",
+        "is_xl_turbine": false
+      }
+    },
+    {
+      "id": "large-hp-steam-turbine",
+      "name": "Large HP Steam Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 8,
+        "turbine_type": "hp_steam",
+        "is_xl_turbine": false
+      }
+    },
+    {
+      "id": "large-naquadah-reactor",
+      "name": "Large Naquadah Reactor",
+      "profile": "gt_lnr",
+      "attrs": {
+        "min_tier": 7,
+        "max_tier": 12
+      }
+    },
+    {
+      "id": "large-plasma-turbine",
+      "name": "Large Plasma Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 10,
+        "turbine_type": "plasma",
+        "is_xl_turbine": false
+      }
+    },
+    {
+      "id": "large-processing-factory",
+      "name": "Large Processing Factory",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "parallel_per_tier": 2,
+        "dur_mod": 0.2857142857142857,
+        "eu_mod": 0.8
+      }
+    },
+    {
+      "id": "large-rocket-engine",
+      "name": "Large Rocket Engine",
+      "profile": "gt_engine_multi",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 7,
+        "engine_type": "rocket",
+        "pollutes_multi": true,
+        "base_pollution_per_s": 400
+      }
+    },
+    {
+      "id": "large-sc-steam-turbine",
+      "name": "Large Supercritical Steam Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 9,
+        "turbine_type": "sc_steam",
+        "is_xl_turbine": false
+      }
+    },
+    {
+      "id": "large-semifluid-burner",
+      "name": "Large Semifluid Burner",
+      "profile": "gt_engine_multi",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 4,
+        "engine_type": "lsb",
+        "pollutes_multi": true,
+        "base_pollution_per_s": 400
+      }
+    },
+    {
+      "id": "large-steam-turbine",
+      "name": "Large Steam Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 8,
+        "turbine_type": "steam",
+        "is_xl_turbine": false
+      }
+    },
+    {
+      "id": "large-steel-boiler",
+      "name": "Large Steel Boiler",
+      "profile": "gt_large_boiler",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 2,
+        "boiler_eut": 1200,
+        "boiler_superheated": false,
+        "boiler_time_mult": 1.0,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 1600
+      }
+    },
+    {
+      "id": "large-titanium-boiler",
+      "name": "Large Titanium Boiler",
+      "profile": "gt_large_boiler",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 3,
+        "boiler_eut": 4800,
+        "boiler_superheated": true,
+        "boiler_time_mult": 0.3,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 2400
+      }
+    },
+    {
+      "id": "large-tungstensteel-boiler",
+      "name": "Large Tungstensteel Boiler",
+      "profile": "gt_large_boiler",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 4,
+        "boiler_eut": 19200,
+        "boiler_superheated": true,
+        "boiler_time_mult": 0.15,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 3200
+      }
+    },
+    {
+      "id": "lftr",
+      "name": "Liquid Fluoride Thorium Reactor",
+      "profile": "gt_lftr",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 8,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 4000
+      }
+    },
+    {
+      "id": "matter-fabricator-multi",
+      "name": "Matter Fabrication CPU",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "mega-alloy-blast-smelter",
+      "name": "Mega Alloy Blast Smelter",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14,
+        "coil_mode": "ebf",
+        "max_parallel": 256,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "mega-blast-furnace",
+      "name": "Mega Blast Furnace",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "coil_mode": "ebf",
+        "max_parallel": 256,
+        "allows_laser": true,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 400
+      }
+    },
+    {
+      "id": "mega-chemical-reactor",
+      "name": "Mega Chemical Reactor",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "max_parallel": 256,
+        "perfect_oc": true,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "mega-distillation-tower",
+      "name": "Mega Distillation Tower",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "max_parallel": 256,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "mega-oil-cracker",
+      "name": "Mega Oil Cracker",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "coil_mode": "oil_cracker",
+        "max_parallel": 256,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "mega-vacuum-freezer",
+      "name": "Mega Vacuum Freezer",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "max_parallel": 256,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "multi-smelter",
+      "name": "Multi Smelter",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "coil_mode": "multi_smelter",
+        "amperage_oc": false,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 400
+      }
+    },
+    {
+      "id": "nano-forge",
+      "name": "Nano Forge",
+      "profile": "gt_nanoforge",
+      "attrs": {
+        "min_tier": 8,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "nanochip-complex",
+      "name": "Nanochip Fabrication Complex",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 8,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "naquadah-fuel-refinery",
+      "name": "Naquadah Fuel Refinery",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 7,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "neutron-activator",
+      "name": "Neutron Activator",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "no_overclock": true
+      }
+    },
+    {
+      "id": "neutronium-compressor",
+      "name": "Neutronium Compressor",
+      "profile": "vanilla_station",
+      "attrs": {
+        "min_tier": 8,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "nuclear-salt-processing-plant",
+      "name": "Nuclear Salt Processing Plant",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14,
+        "parallel_per_tier": 2,
+        "dur_mod": 0.4
+      }
+    },
+    {
+      "id": "oil-cracker",
+      "name": "Oil Cracking Unit",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "coil_mode": "oil_cracker",
+        "pollutes_multi": false,
+        "base_pollution_per_s": 0
+      }
+    },
+    {
+      "id": "ore-drilling-plant",
+      "name": "Ore Drilling Plant",
+      "profile": "gt_ore_drill",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 5
+      }
+    },
+    {
+      "id": "ore-washing-plant-multi",
+      "name": "Industrial Wash Plant",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "parallel_per_tier": 4,
+        "dur_mod": 0.2
+      }
+    },
+    {
+      "id": "pcb-factory",
+      "name": "PCB Factory",
+      "profile": "gt_pcb_factory",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "precise-assembler",
+      "name": "Precise Auto-Assembler MT-3662",
+      "profile": "gt_precise_assembler",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 780
+      }
+    },
+    {
+      "id": "pyrolyse-oven",
+      "name": "Pyrolyse Oven",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "coil_mode": "pyrolyse",
+        "pollutes_multi": true,
+        "base_pollution_per_s": 300
+      }
+    },
+    {
+      "id": "qft",
+      "name": "Quantum Force Transformer",
+      "profile": "gt_qft",
+      "attrs": {
+        "min_tier": 8,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "reactor-processing-unit",
+      "name": "Reactor Processing Unit",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "research-station",
+      "name": "Research Station",
+      "profile": "gt_research_station",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "runic-matrix",
+      "name": "Runic Matrix (Infusion Altar)",
+      "profile": "magic_misc",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "solar-factory",
+      "name": "Solar Factory",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "solar-tower",
+      "name": "Solar Tower",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "no_overclock": true
+      }
+    },
+    {
+      "id": "source-chamber",
+      "name": "Source Chamber",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "space-assembler",
+      "name": "Space Elevator Assembler Module",
+      "profile": "gt_space_assembler",
+      "attrs": {
+        "min_tier": 9,
+        "max_tier": 13
+      }
+    },
+    {
+      "id": "space-miner",
+      "name": "Space Elevator Mining Module",
+      "profile": "gt_space_miner",
+      "attrs": {
+        "min_tier": 8,
+        "max_tier": 10
+      }
+    },
+    {
+      "id": "steam-alloy-smelter",
+      "name": "Steam Alloy Smelter",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "steam_eut_mult": 1,
+        "steam_dur_mult": 2,
+        "steam_per_eu": 2
+      }
+    },
+    {
+      "id": "steam-blender",
+      "name": "Steam Blender",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "max_parallel": 8,
+        "steam_eut_mult": 1.25,
+        "steam_dur_mult": 1.6,
+        "steam_per_eu": 1
+      }
+    },
+    {
+      "id": "steam-centrifuge",
+      "name": "Steam Centrifuge",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "steam_eut_mult": 1,
+        "steam_dur_mult": 2,
+        "steam_per_eu": 2
+      }
+    },
+    {
+      "id": "steam-compressor",
+      "name": "Steam Compressor",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "steam_eut_mult": 1,
+        "steam_dur_mult": 2,
+        "steam_per_eu": 2
+      }
+    },
+    {
+      "id": "steam-extractor",
+      "name": "Steam Extractor",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "steam_eut_mult": 1,
+        "steam_dur_mult": 2,
+        "steam_per_eu": 2
+      }
+    },
+    {
+      "id": "steam-forge-hammer",
+      "name": "Steam Forge Hammer",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "steam_eut_mult": 1,
+        "steam_dur_mult": 2,
+        "steam_per_eu": 2
+      }
+    },
+    {
+      "id": "steam-foundry",
+      "name": "Steam Foundry",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "max_parallel": 8,
+        "steam_eut_mult": 1.25,
+        "steam_dur_mult": 1.6,
+        "steam_per_eu": 1
+      }
+    },
+    {
+      "id": "steam-furnace",
+      "name": "Steam Furnace",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "steam_eut_mult": 1,
+        "steam_dur_mult": 2,
+        "steam_per_eu": 2
+      }
+    },
+    {
+      "id": "steam-grinder",
+      "name": "Steam Grinder",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "max_parallel": 8,
+        "steam_eut_mult": 1.25,
+        "steam_dur_mult": 1.6,
+        "steam_per_eu": 1,
+        "output_slot_limit": 1
+      }
+    },
+    {
+      "id": "steam-macerator",
+      "name": "Steam Macerator",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "steam_eut_mult": 1,
+        "steam_dur_mult": 2,
+        "steam_per_eu": 2,
+        "output_slot_limit": 1
+      }
+    },
+    {
+      "id": "steam-mixer",
+      "name": "Steam Mixer",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "steam_eut_mult": 1,
+        "steam_dur_mult": 2,
+        "steam_per_eu": 2
+      }
+    },
+    {
+      "id": "steam-ore-washer",
+      "name": "Steam Ore Washer",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "steam_eut_mult": 1,
+        "steam_dur_mult": 2,
+        "steam_per_eu": 2
+      }
+    },
+    {
+      "id": "steam-oven",
+      "name": "Steam Oven",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "max_parallel": 8,
+        "steam_eut_mult": 1.25,
+        "steam_dur_mult": 1.6,
+        "steam_per_eu": 1
+      }
+    },
+    {
+      "id": "steam-presser",
+      "name": "Steam Presser",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "max_parallel": 8,
+        "steam_eut_mult": 1.25,
+        "steam_dur_mult": 1.6,
+        "steam_per_eu": 1
+      }
+    },
+    {
+      "id": "steam-purifier",
+      "name": "Steam Purifier",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "max_parallel": 8,
+        "steam_eut_mult": 1.25,
+        "steam_dur_mult": 1.6,
+        "steam_per_eu": 1
+      }
+    },
+    {
+      "id": "steam-separator",
+      "name": "Steam Separator",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "max_parallel": 8,
+        "steam_eut_mult": 1.25,
+        "steam_dur_mult": 1.6,
+        "steam_per_eu": 1
+      }
+    },
+    {
+      "id": "steam-squash-o-matic",
+      "name": "Steam Squash-O-Matic",
+      "profile": "gt_steam",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0,
+        "max_parallel": 8,
+        "steam_eut_mult": 1.25,
+        "steam_dur_mult": 1.6,
+        "steam_per_eu": 1
+      }
+    },
+    {
+      "id": "target-chamber",
+      "name": "Target Chamber",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "no_overclock": true
+      }
+    },
+    {
+      "id": "thaumcraft-crucible",
+      "name": "Crucible",
+      "profile": "magic_misc",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "thermal-boiler",
+      "name": "Thermal Boiler",
+      "profile": "gt_thermal_boiler",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 5
+      }
+    },
+    {
+      "id": "transcendent-plasma-mixer",
+      "name": "Transcendent Plasma Mixer",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 10,
+        "max_tier": 14,
+        "allows_laser": true
+      }
+    },
+    {
+      "id": "tree-growth-simulator",
+      "name": "Tree Growth Simulator",
+      "profile": "gt_tgs",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 100
+      }
+    },
+    {
+      "id": "ucfe",
+      "name": "Universal Chemical Fuel Engine",
+      "profile": "gt_engine_multi",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 14,
+        "engine_type": "ucfe"
+      }
+    },
+    {
+      "id": "utupu-tanuri",
+      "name": "Utupu-Tanuri",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14,
+        "coil_mode": "ut",
+        "max_parallel": 4,
+        "dur_mod": 0.45454545454545453
+      }
+    },
+    {
+      "id": "vacuum-freezer",
+      "name": "Vacuum Freezer",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14
+      }
+    },
+    {
+      "id": "void-miner",
+      "name": "Void Miner",
+      "profile": "gt_void_miner",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 8
+      }
+    },
+    {
+      "id": "volcanus",
+      "name": "Volcanus",
+      "profile": "gt_coil_multi",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "coil_mode": "volcanus",
+        "max_parallel": 8,
+        "dur_mod": 0.45454545454545453,
+        "eu_mod": 0.9,
+        "pollutes_multi": true,
+        "base_pollution_per_s": 500
+      }
+    },
+    {
+      "id": "waterline-g1",
+      "name": "Clarifier Purification Unit (G1)",
+      "profile": "gt_waterline",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14,
+        "waterline_base_eut": 30720
+      }
+    },
+    {
+      "id": "waterline-g2",
+      "name": "Ozonation Purification Unit (G2)",
+      "profile": "gt_waterline",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14,
+        "waterline_base_eut": 61440
+      }
+    },
+    {
+      "id": "waterline-g3",
+      "name": "Flocculation Purification Unit (G3)",
+      "profile": "gt_waterline",
+      "attrs": {
+        "min_tier": 7,
+        "max_tier": 14,
+        "waterline_base_eut": 122880
+      }
+    },
+    {
+      "id": "waterline-g4",
+      "name": "pH Neutralization Purification Unit (G4)",
+      "profile": "gt_waterline",
+      "attrs": {
+        "min_tier": 7,
+        "max_tier": 14,
+        "waterline_base_eut": 245760
+      }
+    },
+    {
+      "id": "waterline-g5",
+      "name": "Extreme Temperature Fluctuation Unit (G5)",
+      "profile": "gt_waterline",
+      "attrs": {
+        "min_tier": 8,
+        "max_tier": 14,
+        "waterline_base_eut": 491520
+      }
+    },
+    {
+      "id": "waterline-g6",
+      "name": "High Energy Laser Purification Unit (G6)",
+      "profile": "gt_waterline",
+      "attrs": {
+        "min_tier": 8,
+        "max_tier": 14,
+        "waterline_base_eut": 983040
+      }
+    },
+    {
+      "id": "waterline-g7",
+      "name": "Residual Decontaminant Degasser Unit (G7)",
+      "profile": "gt_waterline",
+      "attrs": {
+        "min_tier": 9,
+        "max_tier": 14,
+        "waterline_base_eut": 1966080
+      }
+    },
+    {
+      "id": "waterline-g8",
+      "name": "Absolute Baryonic Perfection Unit (G8)",
+      "profile": "gt_waterline",
+      "attrs": {
+        "min_tier": 9,
+        "max_tier": 14,
+        "waterline_base_eut": 3932160
+      }
+    },
+    {
+      "id": "xl-gas-turbine",
+      "name": "XL Turbo Gas Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 10,
+        "turbine_type": "gas",
+        "is_xl_turbine": true
+      }
+    },
+    {
+      "id": "xl-hp-steam-turbine",
+      "name": "XL Turbo HP Steam Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 10,
+        "turbine_type": "hp_steam",
+        "is_xl_turbine": true
+      }
+    },
+    {
+      "id": "xl-plasma-turbine",
+      "name": "XL Turbo Plasma Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 7,
+        "max_tier": 12,
+        "turbine_type": "plasma",
+        "is_xl_turbine": true
+      }
+    },
+    {
+      "id": "xl-sc-steam-turbine",
+      "name": "XL Turbo Supercritical Steam Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 11,
+        "turbine_type": "sc_steam",
+        "is_xl_turbine": true
+      }
+    },
+    {
+      "id": "xl-steam-turbine",
+      "name": "XL Turbo Steam Turbine",
+      "profile": "gt_turbine",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 10,
+        "turbine_type": "steam",
+        "is_xl_turbine": true
+      }
+    },
+    {
+      "id": "zhuhai-fishing-port",
+      "name": "Zhuhai Fishing Port",
+      "profile": "gt_multiblock",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "parallel_per_tier": 2
+      }
+    }
+  ]
+}

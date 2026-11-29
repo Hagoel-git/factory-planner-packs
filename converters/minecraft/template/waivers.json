@@ -1,0 +1,230 @@
+{
+  "notes": "Scoped warning waivers for GTNH 2.9.2 (D61). Waives V-W-1 strictly for intentionally text-only option sets lacking dedicated game artwork; option sets with authentic game art (such as heating_coils) remain unwaived.",
+  "waive_warnings": [
+    {
+      "rule": "V-W-1",
+      "match": "options/picker_tier_filter/*",
+      "reason": "Project global tier-progression filter options are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/power_modes/*",
+      "reason": "Project global power modeling mode options are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/gt_tiers/*",
+      "reason": "Voltage tier labels (ULV-MAX) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/steam_tiers/*",
+      "reason": "Steam tier labels (Bronze / High Pressure Steel) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/gt_hatch_amps/*",
+      "reason": "Energy/laser hatch amperage presets are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/muffler_tiers/*",
+      "reason": "Muffler hatch tier reduction presets are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/maceration_stack_tiers/*",
+      "reason": "Industrial Maceration Stack structure tier presets are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/precise_casing_tiers/*",
+      "reason": "Precise Auto-Assembler casing tier labels are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/gt_glass_tiers/*",
+      "reason": "Voltage-tiered borosilicate glass tier labels are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/vat_fill_presets/*",
+      "reason": "Bacterial Vat output-hatch fill efficiency presets are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/pcb_tiers/*",
+      "reason": "PCB Factory structure tier presets are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/pcb_coolings/*",
+      "reason": "PCB Factory cooling upgrade presets include an abstract None option and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/nanoforge_tiers/*",
+      "reason": "Nano Forge tier labels (Carbon through Eternity) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/coal_casing_tiers/*",
+      "reason": "Component Assembly Line casing voltage tier labels are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/defc_casing_tiers/*",
+      "reason": "Draconic Evolution Fusion Crafter casing tier labels are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/se_assembler_tiers/*",
+      "reason": "Space Elevator Assembler module Mk-I to Mk-III labels are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/se_miner_tiers/*",
+      "reason": "Space Elevator Mining module Mk-I to Mk-III labels are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/se_miner_plasmas/*",
+      "reason": "Space Elevator Mining plasma boost options include an abstract None option and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/se_pump_tiers/*",
+      "reason": "Space Elevator Pumping module Mk-I to Mk-III labels are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/fusion_mks/*",
+      "reason": "Fusion Reactor and Compact Fusion tier labels (Mk I-V) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/qft_tiers/*",
+      "reason": "Quantum Force Transformer shielding/manipulator tier labels are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/qft_focus_slots/*",
+      "reason": "Quantum Force Transformer output focus slot selectors are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/godforge_stages/*",
+      "reason": "Forge of the Gods upgrade tree presets are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/eoh_field_tiers/*",
+      "reason": "Eye of Harmony field generator tier labels (Crude through Transcendent) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/turbine_rotors/*",
+      "reason": "Curated turbine rotor presets include an abstract Custom option and are text-only dropdown labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/turbine_fittings/*",
+      "reason": "Turbine housing fitting mode labels (Tight / Loose) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/lnr_coolants/*",
+      "reason": "Large Naquadah Reactor coolant presets include an abstract None option and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/lnr_excited_liquids/*",
+      "reason": "Large Naquadah Reactor excited liquid presets include an abstract None option and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/crop_biomes/*",
+      "reason": "CropsNH biome and direct tag-match options are text-only dropdown presets"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/cm_hydrations/*",
+      "reason": "Crop Manager hydration options include an abstract None option and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/cm_fertilizers/*",
+      "reason": "Crop Manager fertilizer options include an abstract None option and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/cm_weed_ex_modes/*",
+      "reason": "Crop Manager Weed-EX automation modes are text-only dropdown labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/if_seed_bed_tiers/*",
+      "reason": "Industrial Farm seed bed tier labels (MV-UXV) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/if_hydrations/*",
+      "reason": "Industrial Farm hydration fluid choices are text-only dropdown labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/if_fertilizers/*",
+      "reason": "Industrial Farm fertilizer choices include an abstract None option and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/tgs_log_tools/*",
+      "reason": "Tree Growth Simulator log tool mode presets include None and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/tgs_sapling_tools/*",
+      "reason": "Tree Growth Simulator sapling tool mode presets include None and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/tgs_leaf_tools/*",
+      "reason": "Tree Growth Simulator leaf tool mode presets include None and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/tgs_fruit_tools/*",
+      "reason": "Tree Growth Simulator fruit tool mode presets include None and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/les_cell_tiers/*",
+      "reason": "Large Essentia Smeltery diffusion cell tier presets are text-only dropdown labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/blood_altar_tiers/*",
+      "reason": "Blood Altar structure tier labels (Tier 1-6) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/ore_drill_mks/*",
+      "reason": "Ore Drilling Plant tier labels (Mk I-IV) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/oil_drill_mks/*",
+      "reason": "Fluid Drilling Rig tier labels (Mk I-IV) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/void_miner_mks/*",
+      "reason": "Void Miner tier labels (Mk I-III) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/void_miner_gases/*",
+      "reason": "Void Miner noble gas boost options include an abstract None option and are text-only labels"
+    }
+  ]
+}

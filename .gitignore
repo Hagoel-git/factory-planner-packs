@@ -8,6 +8,7 @@ icons.pak
 
 # Generated converter diagnostic reports
 report.json
+check_out/
 
 # Local release archive staging
 dist/
