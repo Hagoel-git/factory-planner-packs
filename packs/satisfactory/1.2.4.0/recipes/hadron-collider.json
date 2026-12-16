@@ -18,6 +18,7 @@
         ]
       ],
       "attrs": {
+        "is_alternate": true,
         "min_power": 500,
         "power_span": 1000
       }
@@ -44,6 +45,7 @@
         ]
       ],
       "attrs": {
+        "is_alternate": true,
         "min_power": 500,
         "power_span": 1000
       }
@@ -70,6 +72,7 @@
         ]
       ],
       "attrs": {
+        "is_alternate": true,
         "min_power": 250,
         "power_span": 500
       }
@@ -92,6 +95,7 @@
         ]
       ],
       "attrs": {
+        "is_alternate": true,
         "min_power": 250,
         "power_span": 500
       }
@@ -114,6 +118,7 @@
         ]
       ],
       "attrs": {
+        "is_alternate": true,
         "min_power": 250,
         "power_span": 500
       }
@@ -140,6 +145,7 @@
         ]
       ],
       "attrs": {
+        "is_alternate": true,
         "min_power": 250,
         "power_span": 500
       }
@@ -166,6 +172,7 @@
         ]
       ],
       "attrs": {
+        "is_alternate": true,
         "min_power": 250,
         "power_span": 500
       }

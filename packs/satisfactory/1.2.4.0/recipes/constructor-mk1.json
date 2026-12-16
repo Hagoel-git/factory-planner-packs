@@ -34,7 +34,10 @@
           "iron-rod",
           7
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-coal-1",
@@ -52,7 +55,10 @@
           "coal",
           10
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-coal-2",
@@ -70,7 +76,10 @@
           "coal",
           6
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-screw",
@@ -88,7 +97,10 @@
           "iron-screw",
           20
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-screw-2",
@@ -106,7 +118,10 @@
           "iron-screw",
           52
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-steel-beam-aluminum",
@@ -124,7 +139,10 @@
           "steel-plate",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-steel-canister",
@@ -142,7 +160,10 @@
           "fluid-canister",
           4
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-steel-pipe-iron",
@@ -160,7 +181,10 @@
           "steel-pipe",
           5
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-steel-rod",
@@ -178,7 +202,10 @@
           "iron-rod",
           4
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-wire-1",
@@ -196,7 +223,10 @@
           "wire",
           9
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-wire-2",
@@ -214,7 +244,10 @@
           "wire",
           8
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "aluminum-casing",

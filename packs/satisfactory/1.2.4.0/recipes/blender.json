@@ -24,7 +24,10 @@
           "cooling-system",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-diluted-fuel",
@@ -46,7 +49,10 @@
           "liquid-fuel",
           10
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-fertile-uranium",
@@ -80,7 +86,10 @@
           "water",
           8
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-heat-fused-frame",
@@ -110,7 +119,10 @@
           "modular-frame-fused",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-instant-scrap",
@@ -144,7 +156,10 @@
           "water",
           5
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-rocket-fuel-nitro",
@@ -178,7 +193,10 @@
           "compacted-coal",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-silica-distilled",
@@ -208,7 +226,10 @@
           "water",
           8
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-turbo-blend-fuel",
@@ -238,7 +259,10 @@
           "liquid-turbo-fuel",
           6
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "battery",

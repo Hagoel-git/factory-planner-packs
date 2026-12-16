@@ -70,7 +70,10 @@
           "aluminum-ingot",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     }
   ]
 }

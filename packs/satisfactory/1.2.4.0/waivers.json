@@ -4,6 +4,11 @@
       "rule": "V-W-1",
       "match": "options/*_mults/*",
       "reason": "Project global multiplier presets are text-only options without icons"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/power_modes/*",
+      "reason": "Power mode project global options are text-only options without icons"
     }
   ]
 }

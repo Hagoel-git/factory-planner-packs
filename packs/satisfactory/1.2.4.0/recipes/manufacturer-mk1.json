@@ -28,7 +28,10 @@
           "battery",
           4
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-computer-1",
@@ -54,7 +57,10 @@
           "computer",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-crystal-oscillator",
@@ -80,7 +86,10 @@
           "crystal-oscillator",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-flexible-framework",
@@ -106,7 +115,10 @@
           "space-elevator-part-2",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-heavy-flexible-frame",
@@ -136,7 +148,10 @@
           "modular-frame-heavy",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-high-speed-connector",
@@ -162,7 +177,10 @@
           "high-speed-connector",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-high-speed-wiring",
@@ -188,7 +206,10 @@
           "space-elevator-part-3",
           4
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-modular-frame-heavy",
@@ -218,7 +239,10 @@
           "modular-frame-heavy",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-motor-1",
@@ -244,7 +268,10 @@
           "motor",
           6
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-nuclear-fuel-rod-1",
@@ -274,7 +301,10 @@
           "nuclear-fuel-rod",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-plastic-smart-plating",
@@ -300,7 +330,10 @@
           "space-elevator-part-1",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-radio-control-system",
@@ -330,7 +363,10 @@
           "modular-frame-lightweight",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-radio-control-unit-1",
@@ -356,7 +392,10 @@
           "modular-frame-lightweight",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-super-state-computer",
@@ -386,7 +425,10 @@
           "computer-super",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-turbo-motor-1",
@@ -416,7 +458,10 @@
           "motor-lightweight",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-turbo-pressure-motor",
@@ -446,7 +491,10 @@
           "motor-lightweight",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-uranium-cell-1",
@@ -476,7 +524,10 @@
           "uranium-cell",
           4
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "cartridge-chaos-packaged",

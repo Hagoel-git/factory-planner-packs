@@ -42,7 +42,10 @@
           "iron-plate-reinforced",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-ai-limiter-plastic",
@@ -64,7 +67,10 @@
           "circuit-board-high-speed",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-alclad-casing",
@@ -86,7 +92,10 @@
           "aluminum-casing",
           15
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-automated-miner",
@@ -108,7 +117,10 @@
           "item-descriptor-portable-miner",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-bolted-frame",
@@ -130,7 +142,10 @@
           "modular-frame",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-cable-1",
@@ -152,7 +167,10 @@
           "cable",
           20
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-cable-2",
@@ -174,7 +192,10 @@
           "cable",
           11
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-circuit-board-1",
@@ -196,7 +217,10 @@
           "circuit-board",
           5
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-circuit-board-2",
@@ -218,7 +242,10 @@
           "circuit-board",
           7
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-coated-iron-canister",
@@ -240,7 +267,10 @@
           "fluid-canister",
           4
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-coated-iron-plate",
@@ -262,7 +292,10 @@
           "iron-plate",
           10
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-computer-2",
@@ -284,7 +317,10 @@
           "computer",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-concrete",
@@ -306,7 +342,10 @@
           "cement",
           10
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-copper-rotor",
@@ -328,7 +367,10 @@
           "rotor",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-electric-motor",
@@ -350,7 +392,10 @@
           "motor",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-electrode-circuit-board",
@@ -372,7 +417,10 @@
           "circuit-board",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-electromagnetic-control-rod-1",
@@ -394,7 +442,10 @@
           "electromagnetic-control-rod",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-encased-industrial-beam",
@@ -416,7 +467,10 @@
           "steel-plate-reinforced",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-enriched-coal",
@@ -438,7 +492,10 @@
           "compacted-coal",
           5
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-fused-wire",
@@ -460,7 +517,10 @@
           "wire",
           30
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-gunpowder-1",
@@ -482,7 +542,10 @@
           "gunpowder",
           6
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-heat-sink-1",
@@ -504,7 +567,10 @@
           "aluminum-plate-reinforced",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-modular-frame",
@@ -526,7 +592,10 @@
           "modular-frame",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-oc-supercomputer",
@@ -548,7 +617,10 @@
           "computer-super",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-plutonium-fuel-unit",
@@ -570,7 +642,10 @@
           "plutonium-fuel-rod",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-quickwire",
@@ -592,7 +667,10 @@
           "high-speed-wire",
           12
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-reinforced-iron-plate-1",
@@ -614,7 +692,10 @@
           "iron-plate-reinforced",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-reinforced-iron-plate-2",
@@ -636,7 +717,10 @@
           "iron-plate-reinforced",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-rotor",
@@ -658,7 +742,10 @@
           "rotor",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-rubber-concrete",
@@ -680,7 +767,10 @@
           "cement",
           9
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-silica",
@@ -702,7 +792,10 @@
           "silica",
           7
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-stator",
@@ -724,7 +817,10 @@
           "stator",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "aluminum-sheet",

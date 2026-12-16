@@ -479,11 +479,14 @@ def main() -> None:
             "in": in_ports,
             "out": out_ports,
         }
+        rec_attrs: dict[str, Any] = {}
+        if rname.startswith("Alternate:"):
+            rec_attrs["is_alternate"] = True
         if auto_producer_classes[prod_cls] == "sf_variable_power":
-            rec_obj["attrs"] = {
-                "min_power": clean_num(float(r.get("mVariablePowerConsumptionConstant") or 0.0)),
-                "power_span": clean_num(float(r.get("mVariablePowerConsumptionFactor") or 0.0)),
-            }
+            rec_attrs["min_power"] = clean_num(float(r.get("mVariablePowerConsumptionConstant") or 0.0))
+            rec_attrs["power_span"] = clean_num(float(r.get("mVariablePowerConsumptionFactor") or 0.0))
+        if rec_attrs:
+            rec_obj["attrs"] = rec_attrs
         recipes_by_cat[cat].append(rec_obj)
 
     for c in by_nc.get("FGCustomizationRecipe", []):
@@ -610,7 +613,7 @@ def main() -> None:
                 }
             )
 
-    # Geothermal synthetic recipe
+    # Geothermal synthetic recipe (emits rate-invariant MW power directly on out:0)
     geo_rid = register_id("geothermal-power", "geo:power", used_recipe_ids, collisions)
     recipes_by_cat["generator-geo-thermal"].append(
         {
@@ -619,7 +622,7 @@ def main() -> None:
             "category": "generator-geo-thermal",
             "time": 1,
             "in": [],
-            "out": [["geothermal-geyser", 1]],
+            "out": [["power", 1]],
         }
     )
 

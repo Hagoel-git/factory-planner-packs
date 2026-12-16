@@ -10,6 +10,12 @@
     "recipe_time": "s",
     "default_rate": "min"
   },
+  "ui_icons": [
+    {
+      "id": "somersloop",
+      "notes": "Somersloop icon (Desc_WAT1_C) used in node_view.header_badges for Production Amplifier."
+    }
+  ],
   "resource_kinds": {
     "item": {
       "label": "Item",
@@ -19,12 +25,21 @@
     "fluid": {
       "label": "Fluid",
       "display_unit": "m³",
-      "display_scale": 1
+      "display_scale": 1,
+      "color": "#4FA8E8"
     },
     "gas": {
       "label": "Gas",
       "display_unit": "m³",
-      "display_scale": 1
+      "display_scale": 1,
+      "color": "#B388EB"
+    },
+    "power": {
+      "label": "Power",
+      "display_unit": "MW",
+      "display_scale": 1,
+      "rate_invariant": true,
+      "color": "#F5B841"
     }
   },
   "attributes": {
@@ -43,6 +58,10 @@
       }
     },
     "recipe": {
+      "is_alternate": {
+        "type": "bool",
+        "default": false
+      },
       "min_power": {
         "type": "number",
         "default": 0
@@ -76,6 +95,9 @@
         {
           "key": "impure",
           "label": "Impure (0.5x)",
+          "tooltip": "Impure resource node (0.5x extraction rate, 100 MW average geothermal).",
+          "badge_color": "#E08038",
+          "badge_label": "0.5x",
           "attrs": {
             "mult": 0.5
           }
@@ -83,6 +105,9 @@
         {
           "key": "normal",
           "label": "Normal (1x)",
+          "tooltip": "Normal resource node (1x extraction rate, 200 MW average geothermal).",
+          "badge_color": "#5AC3E1",
+          "badge_label": "1x",
           "attrs": {
             "mult": 1
           }
@@ -90,6 +115,9 @@
         {
           "key": "pure",
           "label": "Pure (2x)",
+          "tooltip": "Pure resource node (2x extraction rate, 400 MW average geothermal).",
+          "badge_color": "#C36EF5",
+          "badge_label": "2x",
           "attrs": {
             "mult": 2
           }
@@ -108,6 +136,8 @@
         {
           "key": "mk1",
           "label": "Mk.1 (60/min)",
+          "tooltip": "Conveyor Belt Mk.1 — 60 items/min.",
+          "badge_label": "Mk.1",
           "attrs": {
             "rate_per_min": 60
           }
@@ -115,6 +145,8 @@
         {
           "key": "mk2",
           "label": "Mk.2 (120/min)",
+          "tooltip": "Conveyor Belt Mk.2 — 120 items/min.",
+          "badge_label": "Mk.2",
           "attrs": {
             "rate_per_min": 120
           }
@@ -122,6 +154,8 @@
         {
           "key": "mk3",
           "label": "Mk.3 (270/min)",
+          "tooltip": "Conveyor Belt Mk.3 — 270 items/min.",
+          "badge_label": "Mk.3",
           "attrs": {
             "rate_per_min": 270
           }
@@ -129,6 +163,8 @@
         {
           "key": "mk4",
           "label": "Mk.4 (480/min)",
+          "tooltip": "Conveyor Belt Mk.4 — 480 items/min.",
+          "badge_label": "Mk.4",
           "attrs": {
             "rate_per_min": 480
           }
@@ -136,6 +172,8 @@
         {
           "key": "mk5",
           "label": "Mk.5 (780/min)",
+          "tooltip": "Conveyor Belt Mk.5 — 780 items/min.",
+          "badge_label": "Mk.5",
           "attrs": {
             "rate_per_min": 780
           }
@@ -143,9 +181,32 @@
         {
           "key": "mk6",
           "label": "Mk.6 (1200/min)",
+          "tooltip": "Conveyor Belt Mk.6 — 1200 items/min.",
+          "badge_label": "Mk.6",
           "attrs": {
             "rate_per_min": 1200
           }
+        }
+      ]
+    },
+    "power_modes": {
+      "notes": "Switchable power modeling per GameData v4 cookbook (gamedata_tool 0.13.0).",
+      "attrs": {},
+      "options": [
+        {
+          "key": "metric",
+          "label": "Metric only",
+          "tooltip": "Track electric power in tooltips and Totals without wiring power pins."
+        },
+        {
+          "key": "resource",
+          "label": "Resource (solver)",
+          "tooltip": "Wire electric power pins (MW) so the solver auto-sizes power generators."
+        },
+        {
+          "key": "both",
+          "label": "Both",
+          "tooltip": "Track power metrics and wire electric power pins (MW) simultaneously."
         }
       ]
     },
@@ -352,14 +413,26 @@
     }
   },
   "globals": {
+    "power_mode": {
+      "label": "Power mode",
+      "type": "enum",
+      "option_set": "power_modes",
+      "default": "metric",
+      "tooltip": "Display electric power as a metric, wire it as a solver resource (MW) to auto-size power plants, or both.",
+      "ui": {
+        "widget": "combo",
+        "group": "Power"
+      }
+    },
     "space_elevator_cost_mult": {
       "label": "Space Elevator Deliverable Cost Multiplier",
       "type": "enum",
       "option_set": "space_elevator_cost_mults",
       "default": "x1",
-      "tooltip": "Satisfactory 1.2 Game Mode setting. Scales Space Elevator deliverable quantities.",
+      "tooltip": "Game Mode setting. Scales Space Elevator deliverable quantities.",
       "ui": {
-        "widget": "combo"
+        "widget": "combo",
+        "group": "Game Modes"
       },
       "notes": "Satisfactory 1.2 Game Modes setting (v1.2.4.0) verified via https://satisfactory.wiki.gg/."
     },
@@ -368,9 +441,10 @@
       "type": "enum",
       "option_set": "recipe_cost_mults",
       "default": "x1",
-      "tooltip": "Satisfactory 1.2 Game Mode setting. Scales crafting recipe input amounts (excluding Packager).",
+      "tooltip": "Game Mode setting. Scales crafting recipe input amounts (excluding Packager).",
       "ui": {
-        "widget": "combo"
+        "widget": "combo",
+        "group": "Game Modes"
       },
       "notes": "Satisfactory 1.2 Game Modes setting (v1.2.4.0) verified via https://satisfactory.wiki.gg/."
     },
@@ -379,9 +453,10 @@
       "type": "enum",
       "option_set": "power_consumption_mults",
       "default": "x1",
-      "tooltip": "Satisfactory 1.2 Game Mode setting. Scales power consumption of all power-consuming buildings.",
+      "tooltip": "Game Mode setting. Scales power consumption of all power-consuming buildings.",
       "ui": {
-        "widget": "combo"
+        "widget": "combo",
+        "group": "Game Modes"
       },
       "notes": "Satisfactory 1.2 Game Modes setting (v1.2.4.0) verified via https://satisfactory.wiki.gg/."
     }
@@ -395,6 +470,7 @@
       "max": "250",
       "step": 0.0001,
       "unit": "%",
+      "tooltip": "Building clock speed from 1% to 250% (overclocking above 100% requires Power Shards).",
       "ui": {
         "widget": "drag",
         "format": "%.4g%%",
@@ -409,6 +485,7 @@
       "min": "0",
       "max": "machine.somersloop_slots",
       "visible_if": "machine.somersloop_slots > 0",
+      "tooltip": "Production Amplifier Somersloops slotted in this building. Multiplies outputs up to 2x while scaling power by amp^2.",
       "ui": {
         "widget": "stepper",
         "placement": "panel"
@@ -420,6 +497,7 @@
       "type": "enum",
       "option_set": "node_purity",
       "default": "normal",
+      "tooltip": "Resource node or geyser purity (Impure 0.5x, Normal 1x, Pure 2x).",
       "ui": {
         "widget": "combo",
         "placement": "panel"
@@ -444,6 +522,7 @@
       "type": "enum",
       "option_set": "belt_tiers",
       "default": "mk6",
+      "tooltip": "Conveyor belt tier feeding the AWESOME Sink.",
       "ui": {
         "widget": "combo",
         "placement": "panel"
@@ -538,8 +617,40 @@
     }
   },
   "profiles": {
+    "sf_base": {
+      "notes": "Shared base profile providing switchable power modeling (global.power_mode: metric | resource | both) via xin:power_in / xout:power_out extra ports and gated power metric.",
+      "let": {
+        "net_power": "0",
+        "native_power_out": "false",
+        "use_power_metric": "global.power_mode != 'resource'",
+        "use_power_ports": "global.power_mode != 'metric'"
+      },
+      "extra_ports": [
+        {
+          "id": "power_in",
+          "dir": "in",
+          "resource": "power",
+          "amount": "net_power * craft_time",
+          "enabled": "use_power_ports && net_power > 0"
+        },
+        {
+          "id": "power_out",
+          "dir": "out",
+          "resource": "power",
+          "amount": "-net_power * craft_time",
+          "enabled": "use_power_ports && !native_power_out && net_power < 0"
+        }
+      ],
+      "metrics": {
+        "power": {
+          "enabled": "use_power_metric && net_power != 0",
+          "per_machine": "net_power"
+        }
+      }
+    },
     "sf_production": {
       "notes": "Standard manufacturer profile: speed linear with clock (c = clock/100); Somersloop amp = 1 + sloops/slots multiplies outputs only; average power = machine.power * amp^2 * c^machine.power_exp * global.power_consumption_mult.mult; peak_power uses ceil(node.machines); Recipe Parts Cost Multiplier rounds integer items (>=1) or mL fluids (>=0.001 m3). Sources: raw/satisfactory/en-US.json (v1.2.4.0), https://satisfactory.wiki.gg/wiki/Clock_speed, /wiki/Production_amplifier.",
+      "extends": "sf_base",
       "params": [
         "clock",
         "somersloops"
@@ -548,16 +659,42 @@
         "c": "param.clock / 100",
         "amp": "if(machine.somersloop_slots > 0, 1 + param.somersloops / machine.somersloop_slots, 1)",
         "shards_per_machine": "clamp(ceil((param.clock - 100) / 50), 0, 3)",
-        "pwr": "machine.power * amp ^ 2 * c ^ machine.power_exp * global.power_consumption_mult.mult"
+        "pwr": "machine.power * amp ^ 2 * c ^ machine.power_exp * global.power_consumption_mult.mult",
+        "net_power": "pwr"
       },
       "craft_time": "recipe.time / (machine.speed * c)",
       "input_amount": "if(port.resource.is_fluid, max(0.001, round(port.amount * 1000 * global.recipe_cost_mult.mult) / 1000), max(1, round(port.amount * global.recipe_cost_mult.mult))) * port.chance",
       "output_amount": "port.amount * port.chance * amp",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "icon": "resource:crystal-shard",
+            "color": "#38BDF8",
+            "tooltip": "Overclocked clock speed",
+            "visible_if": "param.clock > 100"
+          },
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "color": "#94A3B8",
+            "tooltip": "Underclocked clock speed",
+            "visible_if": "param.clock < 100"
+          },
+          {
+            "expr": "param.somersloops",
+            "format": "x%.0f",
+            "icon": "ui:somersloop",
+            "color": "#C084FC",
+            "tooltip": "Somersloops slotted",
+            "visible_if": "param.somersloops > 0"
+          }
+        ]
+      },
       "metrics": {
-        "power": {
-          "per_machine": "pwr"
-        },
         "peak_power": {
+          "enabled": "use_power_metric",
           "value": "ceil(max(0, node.machines - 1e-6)) * pwr"
         },
         "shards": {
@@ -579,34 +716,56 @@
       "let": {
         "scale": "amp ^ 2 * c ^ machine.power_exp * global.power_consumption_mult.mult",
         "pwr": "(recipe.min_power + recipe.power_span / 2) * scale",
+        "net_power": "pwr",
         "peak_pwr": "(recipe.min_power + recipe.power_span) * scale"
       },
       "metrics": {
-        "power": {
-          "per_machine": "pwr"
-        },
         "peak_power": {
+          "enabled": "use_power_metric",
           "value": "ceil(max(0, node.machines - 1e-6)) * peak_pwr"
         }
       }
     },
     "sf_extractor": {
       "notes": "Miners Mk.1-3 and Oil Extractor: extraction scales linearly with purity multiplier (0.5/1/2) and clock; power scales by c^machine.power_exp * global.power_consumption_mult.mult; peak_power uses ceil(max(0, node.machines - 1e-6)). Sources: raw/satisfactory/en-US.json (v1.2.4.0), https://satisfactory.wiki.gg/wiki/Miner, /wiki/Oil_Extractor.",
+      "extends": "sf_base",
       "params": [
         "purity",
         "clock"
       ],
+      "icon_badge": {
+        "param": "purity",
+        "position": "bottom_right"
+      },
       "let": {
         "c": "param.clock / 100",
         "shards_per_machine": "clamp(ceil((param.clock - 100) / 50), 0, 3)",
-        "pwr": "machine.power * c ^ machine.power_exp * global.power_consumption_mult.mult"
+        "pwr": "machine.power * c ^ machine.power_exp * global.power_consumption_mult.mult",
+        "net_power": "pwr"
       },
       "craft_time": "recipe.time / (machine.speed * param.purity.mult * c)",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "icon": "resource:crystal-shard",
+            "color": "#38BDF8",
+            "tooltip": "Overclocked clock speed",
+            "visible_if": "param.clock > 100"
+          },
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "color": "#94A3B8",
+            "tooltip": "Underclocked clock speed",
+            "visible_if": "param.clock < 100"
+          }
+        ]
+      },
       "metrics": {
-        "power": {
-          "per_machine": "pwr"
-        },
         "peak_power": {
+          "enabled": "use_power_metric",
           "value": "ceil(max(0, node.machines - 1e-6)) * pwr"
         },
         "shards": {
@@ -616,20 +775,39 @@
     },
     "sf_water_extractor": {
       "notes": "Water Extractor: no node purity (fixed 120 m3/min at 100% clock); power scales by c^machine.power_exp * global.power_consumption_mult.mult; peak_power uses ceil(max(0, node.machines - 1e-6)). Sources: raw/satisfactory/en-US.json Build_WaterPump_C (v1.2.4.0), https://satisfactory.wiki.gg/wiki/Water_Extractor.",
+      "extends": "sf_base",
       "params": [
         "clock"
       ],
       "let": {
         "c": "param.clock / 100",
         "shards_per_machine": "clamp(ceil((param.clock - 100) / 50), 0, 3)",
-        "pwr": "machine.power * c ^ machine.power_exp * global.power_consumption_mult.mult"
+        "pwr": "machine.power * c ^ machine.power_exp * global.power_consumption_mult.mult",
+        "net_power": "pwr"
       },
       "craft_time": "recipe.time / (machine.speed * c)",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "icon": "resource:crystal-shard",
+            "color": "#38BDF8",
+            "tooltip": "Overclocked clock speed",
+            "visible_if": "param.clock > 100"
+          },
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "color": "#94A3B8",
+            "tooltip": "Underclocked clock speed",
+            "visible_if": "param.clock < 100"
+          }
+        ]
+      },
       "metrics": {
-        "power": {
-          "per_machine": "pwr"
-        },
         "peak_power": {
+          "enabled": "use_power_metric",
           "value": "ceil(max(0, node.machines - 1e-6)) * pwr"
         },
         "shards": {
@@ -639,23 +817,52 @@
     },
     "sf_resource_well": {
       "notes": "Resource Well Extractor + Pressurizer: extraction scales with satellite node purity (30/60/120 m3/min at 100%) and Pressurizer clock; Pressurizer 150 MW * c^exp * power_consumption_mult is split evenly across well_nodes satellite extractors for avg power and ceil-rounded per Pressurizer for peak_power and shards. Sources: raw/satisfactory/en-US.json Build_FrackingSmasher_C & Build_FrackingExtractor_C (v1.2.4.0), https://satisfactory.wiki.gg/wiki/Resource_Well_Pressurizer.",
+      "extends": "sf_base",
       "params": [
         "purity",
         "clock",
         "well_nodes"
       ],
+      "icon_badge": {
+        "param": "purity",
+        "position": "bottom_right"
+      },
       "let": {
         "c": "param.clock / 100",
         "shards_per_pressurizer": "clamp(ceil((param.clock - 100) / 50), 0, 3)",
         "pwr_pressurizer": "machine.power * c ^ machine.power_exp * global.power_consumption_mult.mult",
-        "pwr": "pwr_pressurizer / param.well_nodes"
+        "pwr": "pwr_pressurizer / param.well_nodes",
+        "net_power": "pwr"
       },
       "craft_time": "recipe.time / (machine.speed * param.purity.mult * c)",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "icon": "resource:crystal-shard",
+            "color": "#38BDF8",
+            "tooltip": "Overclocked clock speed",
+            "visible_if": "param.clock > 100"
+          },
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "color": "#94A3B8",
+            "tooltip": "Underclocked clock speed",
+            "visible_if": "param.clock < 100"
+          },
+          {
+            "expr": "param.well_nodes",
+            "format": "%.0f nodes",
+            "tooltip": "Satellite extractors sharing one Pressurizer",
+            "visible_if": "param.well_nodes != 6"
+          }
+        ]
+      },
       "metrics": {
-        "power": {
-          "per_machine": "pwr"
-        },
         "peak_power": {
+          "enabled": "use_power_metric",
           "value": "ceil(max(0, node.machines / param.well_nodes - 1e-6)) * pwr_pressurizer"
         },
         "shards": {
@@ -665,49 +872,80 @@
     },
     "sf_generator": {
       "notes": "Fuel-consuming power generators (Biomass Burner, Coal, Fuel, Nuclear): linear clock scaling for both power output (-machine.power * c) and fuel/water/waste rates (Satisfactory 1.0+ linear Nuclear scaling). Sources: raw/satisfactory/en-US.json (v1.2.4.0), https://satisfactory.wiki.gg/wiki/Clock_speed, /wiki/Nuclear_Power_Plant.",
+      "extends": "sf_base",
       "params": [
         "clock"
       ],
       "let": {
         "c": "param.clock / 100",
-        "shards_per_machine": "clamp(ceil((param.clock - 100) / 50), 0, 3)"
+        "shards_per_machine": "clamp(ceil((param.clock - 100) / 50), 0, 3)",
+        "net_power": "-machine.power * c"
       },
       "craft_time": "recipe.time / (machine.speed * c)",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "icon": "resource:crystal-shard",
+            "color": "#38BDF8",
+            "tooltip": "Overclocked clock speed",
+            "visible_if": "param.clock > 100"
+          },
+          {
+            "expr": "param.clock",
+            "format": "%.4g%%",
+            "color": "#94A3B8",
+            "tooltip": "Underclocked clock speed",
+            "visible_if": "param.clock < 100"
+          }
+        ]
+      },
       "metrics": {
-        "power": {
-          "per_machine": "-machine.power * c"
-        },
         "shards": {
           "value": "ceil(max(0, node.machines - 1e-6)) * shards_per_machine"
         }
       }
     },
     "sf_geothermal": {
-      "notes": "Geothermal Generator: average power output by geyser purity (100/200/400 MW avg = -200 * purity.mult), no overclocking, uses synthetic geothermal-geyser source item (V-NUM-4 requires >= 1 port). Sources: raw/satisfactory/en-US.json Build_GeneratorGeoThermal_C (v1.2.4.0), https://satisfactory.wiki.gg/wiki/Geothermal_Generator.",
+      "notes": "Geothermal Generator: average power output by geyser purity (100/200/400 MW avg = -200 * purity.mult), no overclocking. Emits rate-invariant MW power directly on out:0 (native_power_out = true) and never double-emits xout:power_out. Sources: raw/satisfactory/en-US.json Build_GeneratorGeoThermal_C (v1.2.4.0), https://satisfactory.wiki.gg/wiki/Geothermal_Generator.",
+      "extends": "sf_base",
       "params": [
         "purity"
       ],
+      "icon_badge": {
+        "param": "purity",
+        "position": "bottom_right"
+      },
+      "let": {
+        "native_power_out": "true",
+        "net_power": "-machine.power * param.purity.mult"
+      },
       "craft_time": "recipe.time",
-      "metrics": {
-        "power": {
-          "per_machine": "-machine.power * param.purity.mult"
-        }
-      }
+      "output_amount": "-net_power"
     },
     "sf_sink": {
       "notes": "AWESOME Sink: consumes solid items with mResourceSinkPoints > 0 at selected belt throughput (60 / rate_per_min s per item). An active Sink draws a full 30 MW * global.power_consumption_mult.mult per physical machine (ceil(max(0, node.machines - 1e-6))) regardless of belt utilization, and generates recipe.sink_points per item sunk. Sources: raw/satisfactory/en-US.json Build_ResourceSink_C (v1.2.4.0), https://satisfactory.wiki.gg/wiki/AWESOME_Sink.",
+      "extends": "sf_base",
       "params": [
         "belt_tier"
       ],
+      "icon_badge": {
+        "param": "belt_tier",
+        "position": "bottom_right"
+      },
       "let": {
-        "pwr": "machine.power * global.power_consumption_mult.mult"
+        "pwr": "machine.power * global.power_consumption_mult.mult",
+        "net_power": "pwr"
       },
       "craft_time": "60 / param.belt_tier.rate_per_min",
       "metrics": {
         "power": {
+          "enabled": "use_power_metric",
           "value": "ceil(max(0, node.machines - 1e-6)) * pwr"
         },
         "peak_power": {
+          "enabled": "use_power_metric",
           "value": "ceil(max(0, node.machines - 1e-6)) * pwr"
         },
         "sink_points": {
@@ -717,6 +955,7 @@
     },
     "sf_space_elevator": {
       "notes": "Space Elevator Phase 1-5 deliverable sinks: input quantities scale by global.space_elevator_cost_mult.mult (rounded to >= 1 item); post-solve completion_time_min = 1 / (node.crafts * 60) and completion_time_h = 1 / (node.crafts * 3600) report phase completion time at solved input flow. Sources: https://satisfactory.wiki.gg/wiki/Space_Elevator (Satisfactory v1.2.4.0).",
+      "extends": "sf_base",
       "params": [],
       "craft_time": "recipe.time",
       "input_amount": "max(1, round(port.amount * global.space_elevator_cost_mult.mult))",
@@ -730,6 +969,160 @@
       }
     }
   },
+  "recipe_picker": {
+    "tabs": {
+      "by": "machine"
+    },
+    "filters": [
+      {
+        "id": "alternate",
+        "label": "Alternate",
+        "type": "tristate",
+        "match": "recipe.is_alternate"
+      }
+    ],
+    "row_meta": [
+      {
+        "expr": "'Alternate'",
+        "visible_if": "recipe.is_alternate"
+      },
+      {
+        "label": "Avg",
+        "expr": "recipe.min_power + recipe.power_span / 2",
+        "format": "%.0f MW",
+        "visible_if": "recipe.power_span > 0"
+      },
+      {
+        "label": "Sink",
+        "expr": "recipe.sink_points",
+        "format": "%.0f pts",
+        "visible_if": "recipe.sink_points > 0"
+      }
+    ],
+    "sorts": [
+      {
+        "id": "sink_points",
+        "label": "Sink points",
+        "expr": "recipe.sink_points"
+      }
+    ]
+  },
+  "totals_sections": [
+    {
+      "kind": "metrics_summary",
+      "title": "Factory Metrics"
+    },
+    {
+      "kind": "resource_balance",
+      "title": "Items Balance",
+      "resource_kinds": [
+        "item"
+      ],
+      "show_inputs": true,
+      "show_outputs": true,
+      "show_excess": true
+    },
+    {
+      "kind": "resource_balance",
+      "title": "Fluids & Gases Balance",
+      "resource_kinds": [
+        "fluid",
+        "gas"
+      ],
+      "show_inputs": true,
+      "show_outputs": true,
+      "show_excess": true
+    },
+    {
+      "kind": "resource_balance",
+      "title": "Power Balance",
+      "default_open": true,
+      "visible_if": "global.power_mode != 'metric'",
+      "resource_kinds": [
+        "power"
+      ],
+      "show_inputs": true,
+      "show_outputs": true,
+      "show_excess": true
+    },
+    {
+      "kind": "group_breakdown",
+      "title": "Buildings",
+      "group_by": [
+        "machine.id"
+      ],
+      "filter": "true",
+      "count_rounding": "sum_ceil",
+      "row": {
+        "icon": "node_icon",
+        "label": "machine.name",
+        "show_exact": true,
+        "show_rounded": true,
+        "inline_metric": "power"
+      },
+      "tooltip": {
+        "metrics": "all",
+        "show_nodes": true
+      },
+      "sort": "rounded_desc"
+    }
+  ],
+  "panels": [
+    {
+      "id": "overclock_boost",
+      "title": "Overclock & Boost",
+      "default_open": false,
+      "sections": [
+        {
+          "kind": "node_list",
+          "title": "Overclocked / Underclocked",
+          "filter": "is_set(param.clock) && param.clock != 100",
+          "columns": [
+            "machine_count",
+            "param.clock",
+            "power",
+            "peak_power",
+            "shards"
+          ]
+        },
+        {
+          "kind": "node_list",
+          "title": "Somersloop Amplified",
+          "filter": "is_set(param.somersloops) && param.somersloops > 0",
+          "columns": [
+            "machine_count",
+            "param.somersloops",
+            "power",
+            "peak_power",
+            "sloops"
+          ]
+        },
+        {
+          "kind": "group_breakdown",
+          "title": "Resource Nodes by Purity",
+          "group_by": [
+            "machine.id",
+            "param.purity"
+          ],
+          "filter": "is_set(param.purity)",
+          "count_rounding": "sum_ceil",
+          "row": {
+            "icon": "node_icon",
+            "label": "machine.name",
+            "badge": "param.purity",
+            "show_exact": true,
+            "show_rounded": true,
+            "inline_metric": "power"
+          },
+          "tooltip": {
+            "metrics": "all",
+            "show_nodes": true
+          },
+          "sort": "rounded_desc"
+        }
+      ]
+    }
+  ],
   "include": [
     "resources.json",
     "machines.json",

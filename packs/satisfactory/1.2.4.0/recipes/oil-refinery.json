@@ -20,7 +20,10 @@
           "gold-ingot",
           6
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-coated-cable",
@@ -42,7 +45,10 @@
           "cable",
           9
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-copper-ingot-leached",
@@ -64,7 +70,10 @@
           "copper-ingot",
           22
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-diluted-packaged-fuel",
@@ -86,7 +95,10 @@
           "fuel",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-electro-aluminum-scrap",
@@ -112,7 +124,10 @@
           "water",
           7
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-heavy-oil-residue",
@@ -134,7 +149,10 @@
           "polymer-resin",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-iron-ingot-leached",
@@ -156,7 +174,10 @@
           "iron-ingot",
           10
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-plastic-1",
@@ -178,7 +199,10 @@
           "plastic",
           12
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-polyester-fabric",
@@ -200,7 +224,10 @@
           "fabric",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-polymer-resin",
@@ -222,7 +249,10 @@
           "heavy-oil-residue",
           2
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-pure-caterium-ingot",
@@ -244,7 +274,10 @@
           "gold-ingot",
           1
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-pure-copper-ingot",
@@ -266,7 +299,10 @@
           "copper-ingot",
           15
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-pure-iron-ingot",
@@ -288,7 +324,10 @@
           "iron-ingot",
           13
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-pure-quartz-crystal",
@@ -310,7 +349,10 @@
           "quartz-crystal",
           7
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-quartz-purified",
@@ -336,7 +378,10 @@
           "dissolved-silica",
           12
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-recycled-rubber",
@@ -358,7 +403,10 @@
           "rubber",
           12
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-sloppy-alumina",
@@ -380,7 +428,10 @@
           "alumina-solution",
           12
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-steamed-copper-sheet",
@@ -402,7 +453,10 @@
           "copper-sheet",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-turbo-heavy-fuel",
@@ -424,7 +478,10 @@
           "liquid-turbo-fuel",
           4
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-turbofuel",
@@ -468,7 +525,10 @@
           "cement",
           4
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alumina-solution",

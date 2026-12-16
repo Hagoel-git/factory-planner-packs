@@ -25,6 +25,22 @@
         "peak_power": 54.6928,
         "shards": 2,
         "sloops": 2
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "text": "150%",
+            "icon": "resource:crystal-shard",
+            "color": "#38BDF8",
+            "tooltip": "Overclocked clock speed"
+          },
+          {
+            "text": "x1",
+            "icon": "ui:somersloop",
+            "color": "#C084FC",
+            "tooltip": "Somersloops slotted"
+          }
+        ]
       }
     }
   },
@@ -188,6 +204,26 @@
         "power": 151.0988,
         "peak_power": 151.0988,
         "shards": 3
+      },
+      "icon": {
+        "badges": [
+          {
+            "position": "bottom_right",
+            "param": "purity",
+            "option_key": "pure",
+            "label": "2x",
+            "color": "#C36EF5"
+          }
+        ]
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "text": "250%",
+            "icon": "resource:crystal-shard",
+            "color": "#38BDF8"
+          }
+        ]
       }
     }
   },
@@ -242,6 +278,24 @@
         "power": 503.6626,
         "peak_power": 503.6626,
         "shards": 3
+      },
+      "icon": {
+        "badges": [
+          {
+            "position": "bottom_right",
+            "param": "purity",
+            "option_key": "pure"
+          }
+        ]
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "text": "250%",
+            "icon": "resource:crystal-shard",
+            "color": "#38BDF8"
+          }
+        ]
       }
     }
   },
@@ -331,10 +385,22 @@
       "status": "OK",
       "craft_time_s": 1,
       "ports": {
-        "out:0": 1
+        "out:0": 100,
+        "xout:power_out": false
       },
       "metrics": {
         "power": -300
+      },
+      "icon": {
+        "badges": [
+          {
+            "position": "bottom_right",
+            "param": "purity",
+            "option_key": "impure",
+            "label": "0.5x",
+            "color": "#E08038"
+          }
+        ]
       }
     }
   },
@@ -363,6 +429,16 @@
         "power": 60,
         "peak_power": 60,
         "sink_points": 23162672
+      },
+      "icon": {
+        "badges": [
+          {
+            "position": "bottom_right",
+            "param": "belt_tier",
+            "option_key": "mk4",
+            "label": "Mk.4"
+          }
+        ]
       }
     }
   },
@@ -410,6 +486,106 @@
         "power": 30,
         "peak_power": 30,
         "sink_points": 6
+      }
+    }
+  },
+  {
+    "name": "power_mode=resource constructor wires xin:power_in and hides power metric",
+    "recipe": "iron-plate",
+    "machine": "constructor-mk1",
+    "params": {
+      "clock": 150,
+      "somersloops": 1
+    },
+    "globals": {
+      "power_mode": "resource"
+    },
+    "machines": 1.5,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 4,
+      "ports": {
+        "in:0": 3,
+        "out:0": 4,
+        "xin:power_in": {
+          "active": true,
+          "resource": "power",
+          "amount": 109.3856
+        },
+        "xout:power_out": false
+      },
+      "metric_coeffs": {
+        "power": {
+          "enabled": false
+        }
+      },
+      "metrics": {
+        "shards": 2,
+        "sloops": 2
+      }
+    }
+  },
+  {
+    "name": "power_mode=both nuclear emits xout:power_out and keeps power metric",
+    "recipe": "burn-nuclear-nuclear-fuel-rod",
+    "machine": "generator-nuclear",
+    "params": {
+      "clock": 250
+    },
+    "globals": {
+      "power_mode": "both"
+    },
+    "machines": 2,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 120,
+      "ports": {
+        "in:0": 1,
+        "in:1": 1200,
+        "out:0": 50,
+        "xin:power_in": false,
+        "xout:power_out": {
+          "active": true,
+          "resource": "power",
+          "amount": 750000
+        }
+      },
+      "metrics": {
+        "power": -12500,
+        "shards": 6
+      }
+    }
+  },
+  {
+    "name": "power_mode=resource geothermal emits only native out:0 without double xout:power_out",
+    "recipe": "geothermal-power",
+    "machine": "generator-geo-thermal",
+    "params": {
+      "purity": "pure"
+    },
+    "globals": {
+      "power_mode": "resource"
+    },
+    "machines": 2,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1,
+      "ports": {
+        "out:0": {
+          "active": true,
+          "resource": "power",
+          "amount": 400
+        },
+        "xin:power_in": false,
+        "xout:power_out": false
+      },
+      "metric_coeffs": {
+        "power": {
+          "enabled": false
+        }
       }
     }
   }

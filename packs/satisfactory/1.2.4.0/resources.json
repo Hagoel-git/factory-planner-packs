@@ -369,18 +369,6 @@
       }
     },
     {
-      "id": "geothermal-geyser",
-      "name": "Geothermal Geyser",
-      "kind": "item",
-      "tags": [
-        "synthetic"
-      ],
-      "attrs": {
-        "is_fluid": false
-      },
-      "notes": "Synthetic marker resource required by GameData v4 V-NUM-4 so Geothermal Generator recipes have >= 1 port."
-    },
-    {
       "id": "gold-ingot",
       "name": "Caterium Ingot",
       "kind": "item",
@@ -859,6 +847,18 @@
       "attrs": {
         "is_fluid": false
       }
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "kind": "power",
+      "tags": [
+        "power"
+      ],
+      "attrs": {
+        "is_fluid": false
+      },
+      "notes": "Electric power (MW, rate-invariant). Emitted directly by Geothermal Generator (out:0) and wired on xin:power_in / xout:power_out when global.power_mode is resource or both."
     },
     {
       "id": "pressure-conversion-cube",

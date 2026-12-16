@@ -20,7 +20,10 @@
           "gold-ingot",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-coke-steel-ingot",
@@ -42,7 +45,10 @@
           "steel-ingot",
           20
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-copper-alloy-ingot",
@@ -64,7 +70,10 @@
           "copper-ingot",
           10
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-copper-ingot-tempered",
@@ -86,7 +95,10 @@
           "copper-ingot",
           12
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-ingot-iron",
@@ -108,7 +120,10 @@
           "iron-ingot",
           15
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-ingot-steel-1",
@@ -130,7 +145,10 @@
           "steel-ingot",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-ingot-steel-2",
@@ -152,7 +170,10 @@
           "steel-ingot",
           4
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-iron-ingot-basic",
@@ -174,7 +195,10 @@
           "iron-ingot",
           10
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-quartz-fused",
@@ -196,7 +220,10 @@
           "quartz-crystal",
           18
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-steel-beam-molded",
@@ -218,7 +245,10 @@
           "steel-plate",
           9
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-steel-casted-plate",
@@ -240,7 +270,10 @@
           "iron-plate",
           3
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "alternate-steel-pipe-molded",
@@ -262,7 +295,10 @@
           "steel-pipe",
           5
         ]
-      ]
+      ],
+      "attrs": {
+        "is_alternate": true
+      }
     },
     {
       "id": "ingot-aluminum",
