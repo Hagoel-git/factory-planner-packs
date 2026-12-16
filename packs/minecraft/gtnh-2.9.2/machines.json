@@ -22,6 +22,16 @@
       }
     },
     {
+      "id": "alchemic-chemistry-set",
+      "name": "Alchemic Chemistry Set",
+      "profile": "magic_misc",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
       "id": "alchemical-furnace",
       "name": "Alchemical Furnace",
       "profile": "magic_misc",
@@ -51,6 +61,26 @@
         "coil_mode": "ebf",
         "pollutes_multi": true,
         "base_pollution_per_s": 300
+      }
+    },
+    {
+      "id": "alveary",
+      "name": "Alveary",
+      "profile": "forestry_apiary",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "apiary_base_prod": 1.0
+      }
+    },
+    {
+      "id": "apiary",
+      "name": "Apiary",
+      "profile": "forestry_apiary",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 14,
+        "apiary_base_prod": 0.1
       }
     },
     {
@@ -112,6 +142,16 @@
       }
     },
     {
+      "id": "blood-binding-ritual",
+      "name": "Ritual of Binding",
+      "profile": "magic_misc",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
       "id": "boldarnator",
       "name": "Boldarnator",
       "profile": "gt_multiblock",
@@ -123,11 +163,81 @@
       }
     },
     {
-      "id": "botania-generating-flora",
-      "name": "Generating Flora",
+      "id": "botania-dandelifeon",
+      "name": "Dandelifeon",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-daybloom",
+      "name": "Daybloom",
       "profile": "magic_botania",
       "attrs": {
         "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-elven-portal",
+      "name": "Portal to Alfheim",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-endoflame",
+      "name": "Endoflame",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-entropinnyum",
+      "name": "Entropinnyum",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-gourmaryllis",
+      "name": "Gourmaryllis",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-hydroangeas",
+      "name": "Hydroangeas",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-kekimurus",
+      "name": "Kekimurus",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
         "max_tier": 14,
         "is_magic": true
       }
@@ -153,8 +263,108 @@
       }
     },
     {
+      "id": "botania-munchdew",
+      "name": "Munchdew",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-narslimmus",
+      "name": "Narslimmus",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-nightshade",
+      "name": "Nightshade",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-petal-apothecary",
+      "name": "Petal Apothecary",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
       "id": "botania-pure-daisy",
       "name": "Pure Daisy",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-rafflowsia",
+      "name": "Rafflowsia",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 3,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-rosa-arcana",
+      "name": "Rosa Arcana",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-runic-altar",
+      "name": "Runic Altar",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-spectrolus",
+      "name": "Spectrolus",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-terra-plate",
+      "name": "Terrestrial Agglomeration Plate",
+      "profile": "magic_botania",
+      "attrs": {
+        "min_tier": 2,
+        "max_tier": 14,
+        "is_magic": true
+      }
+    },
+    {
+      "id": "botania-thermalily",
+      "name": "Thermalily",
       "profile": "magic_botania",
       "attrs": {
         "min_tier": 1,
@@ -1101,6 +1311,16 @@
       }
     },
     {
+      "id": "godforge-smelting",
+      "name": "Forge of the Gods (Helioflare)",
+      "profile": "gt_godforge",
+      "attrs": {
+        "min_tier": 11,
+        "max_tier": 14,
+        "godforge_module": "smelting"
+      }
+    },
+    {
       "id": "htgr",
       "name": "High Temperature Gas-Cooled Reactor",
       "profile": "gt_htgr",
@@ -1127,6 +1347,15 @@
         "max_tier": 14,
         "pollutes_multi": true,
         "base_pollution_per_s": 2000
+      }
+    },
+    {
+      "id": "industrial-apiary",
+      "name": "Industrial Apiary",
+      "profile": "gt_industrial_apiary",
+      "attrs": {
+        "min_tier": 4,
+        "max_tier": 14
       }
     },
     {
@@ -1413,12 +1642,13 @@
     {
       "id": "large-fluid-extractor",
       "name": "Large Fluid Extractor",
-      "profile": "gt_multiblock",
+      "profile": "gt_coil_multi",
       "attrs": {
         "min_tier": 3,
         "max_tier": 14,
+        "coil_mode": "large_fluid_extractor",
         "parallel_per_tier": 8,
-        "dur_mod": 0.4,
+        "dur_mod": 0.6666666666666666,
         "eu_mod": 0.8
       }
     },
@@ -1595,6 +1825,15 @@
         "coil_mode": "ebf",
         "max_parallel": 256,
         "allows_laser": true
+      }
+    },
+    {
+      "id": "mega-apiary",
+      "name": "Mega Apiary",
+      "profile": "gt_mega_apiary",
+      "attrs": {
+        "min_tier": 6,
+        "max_tier": 14
       }
     },
     {
@@ -1881,6 +2120,15 @@
       }
     },
     {
+      "id": "space-pump",
+      "name": "Space Elevator Pumping Module",
+      "profile": "gt_space_pump",
+      "attrs": {
+        "min_tier": 9,
+        "max_tier": 13
+      }
+    },
+    {
       "id": "steam-alloy-smelter",
       "name": "Steam Alloy Smelter",
       "profile": "gt_steam",
@@ -2124,6 +2372,15 @@
       }
     },
     {
+      "id": "thtr",
+      "name": "Thorium High Temperature Reactor",
+      "profile": "gt_thtr",
+      "attrs": {
+        "min_tier": 5,
+        "max_tier": 8
+      }
+    },
+    {
       "id": "transcendent-plasma-mixer",
       "name": "Transcendent Plasma Mixer",
       "profile": "gt_multiblock",
@@ -2277,6 +2534,16 @@
         "min_tier": 9,
         "max_tier": 14,
         "waterline_base_eut": 3932160
+      }
+    },
+    {
+      "id": "witchery-oven",
+      "name": "Witches' Oven",
+      "profile": "magic_misc",
+      "attrs": {
+        "min_tier": 1,
+        "max_tier": 14,
+        "is_magic": true
       }
     },
     {

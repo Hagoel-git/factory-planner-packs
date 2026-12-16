@@ -70,9 +70,11 @@ def _resolve_java_item(
     amt = 1
 
     # CropsNHItemList.<name>.get(N)
-    m = re.search(r"CropsNHItemList\.([A-Za-z0-9_]+)\.get\((\d+)", expr)
+    m = re.search(r"CropsNHItemList\.([A-Za-z0-9_]+)\.get\((\d+)[Ll]?", expr)
     if m:
         field, amt = m.group(1), int(m.group(2))
+        if field == "thunderLeaf" and "i~cropsnh~materialLeaf~19" in nesql.items:
+            return "i~cropsnh~materialLeaf~19", amt
         # Match by camelCase -> words in localized name or internal name
         words = re.sub(r"([A-Z])", r" \1", field).strip().lower()
         # Try exact localized match first
@@ -123,9 +125,11 @@ def _resolve_java_item(
             return nesql.item_group_stacks[ig][0][0], amt
 
     # ItemList.<name>.get(N)
-    m = re.search(r"ItemList\.([A-Za-z0-9_]+)\.get\((\d+)", expr)
+    m = re.search(r"ItemList\.([A-Za-z0-9_]+)\.get\((\d+)[Ll]?", expr)
     if m:
         field, amt = m.group(1), int(m.group(2))
+        if field == "IC2_Resin" and "i~IC2~itemHarz~0" in nesql.items:
+            return "i~IC2~itemHarz~0", amt
         words = field.replace("_", " ").lower()
         if words in by_loc_lower:
             return by_loc_lower[words], amt
@@ -181,7 +185,13 @@ def extract_cropsnh_recipes(
     stats = {"crops_scanned": 0, "crops_emitted": 0, "crops_skipped_non_harvestable": 0, "crops_unresolved_drops": 0}
 
     for fpath in files:
-        if "/abstracts/" in fpath or fpath.endswith("CropWeed.java") or fpath.endswith("CropMigrator.java"):
+        if (
+            "/abstracts/" in fpath
+            or fpath.endswith("CropWeed.java")
+            or fpath.endswith("CropMigrator.java")
+            or fpath.endswith("CropSlimyBonsai.java")
+            or fpath.endswith("CropNautraGlowshroom.java")
+        ):
             stats["crops_skipped_non_harvestable"] += 1
             continue
         stats["crops_scanned"] += 1
@@ -192,6 +202,7 @@ def extract_cropsnh_recipes(
         cls_name = Path(fpath).stem
         crop_id = m_super.group(1) if m_super else re.sub(r"^Crop", "", cls_name)
         is_stone_lily = "extends CropBaseStoneLily" in txt
+        is_natura_glowshroom = "extends CropNautraGlowshroom" in txt
         if is_stone_lily and not crop_id.lower().endswith("lily"):
             crop_id = crop_id + "Lily"
         display_name = re.sub(r"([a-z])([A-Z])", r"\1 \2", crop_id).replace("_", " ").strip()
@@ -203,6 +214,8 @@ def extract_cropsnh_recipes(
             tier = int(m_tier.group(1))
         elif is_stone_lily:
             tier = 1
+        elif is_natura_glowshroom:
+            tier = 3
         else:
             tier = 2
 
@@ -210,20 +223,20 @@ def extract_cropsnh_recipes(
         m_gd = re.search(r"public\s+int\s+getGrowthDuration\s*\(\s*\)\s*\{\s*return\s+([^;]+);", txt)
         if m_gd:
             gd_expr = m_gd.group(1).strip()
-            m_num = re.match(r"^(\d+)$", gd_expr)
+            m_num = re.match(r"^([0-9_]+)$", gd_expr)
             if m_num:
-                growth_dur = int(m_num.group(1))
+                growth_dur = int(m_num.group(1).replace("_", ""))
             elif "600" in gd_expr:
                 growth_dur = 600 * tier
             else:
                 growth_dur = 600 * tier
-        elif is_stone_lily:
+        elif is_stone_lily or is_natura_glowshroom:
             growth_dur = 600
         else:
             growth_dur = 600 * tier
 
         # Drop chance (CropCard default: 1.0f)
-        m_dc = re.search(r"public\s+float\s+getDropChance\s*\(\s*\)\s*\{\s*return\s+([0-9.]+)f?\s*;", txt)
+        m_dc = re.search(r"public\s+float\s+getDropChance\s*\(\s*\)\s*\{\s*return\s+([0-9.]+)[fF]?\s*;", txt)
         drop_chance = float(m_dc.group(1)) if m_dc else 1.0
 
         # Liked biomes
@@ -241,17 +254,55 @@ def extract_cropsnh_recipes(
             min_seed_bed_tier = max(2, _VOLTAGE_INDEX_MAP.get(m_vt.group(1), 2))
         machines = ["industrial-farm"] if machine_only else ["crop-manager", "industrial-farm"]
 
+        # Local int constants & ItemStack variable definitions for resolving addDrop(...)
+        int_consts: dict[str, int] = {
+            "Constants.FLOWER_DYE_DROP_CHANCE": 7500,
+            "Constants.FLOWER_ITEM_DROP_CHANCE": 2500,
+        }
+        for cm in re.finditer(r"(?:final\s+)?int\s+([A-Za-z0-9_]+)\s*=\s*([0-9_]+)\s*;", txt):
+            int_consts[cm.group(1)] = int(cm.group(2).replace("_", ""))
+
+        local_stacks: dict[str, str] = {}
+        for lm in re.finditer(r"(?:final\s+)?ItemStack\s+([A-Za-z0-9_]+)\s*=\s*([^;]+);", txt):
+            local_stacks[lm.group(1)] = lm.group(2).strip()
+
         # Extract drops: this.addDrop(expr, weight);
         outs: list[dict[str, Any]] = []
-        for dm in re.finditer(r"this\.addDrop\s*\(\s*(.+?)\s*,\s*([0-9_]+)\s*\)\s*;", txt, re.DOTALL):
-            d_expr = dm.group(1)
-            weight_bp = int(dm.group(2).replace("_", ""))
+        seen_rids: set[str] = set()
+        for dm in re.finditer(r"this\.addDrop\s*\(\s*(.+?)\s*,\s*([A-Za-z0-9_.]+)\s*\)\s*;", txt, re.DOTALL):
+            d_expr = dm.group(1).strip()
+            w_tok = dm.group(2).strip()
+            if w_tok in int_consts:
+                weight_bp = int_consts[w_tok]
+            elif re.match(r"^[0-9_]+$", w_tok):
+                weight_bp = int(w_tok.replace("_", ""))
+            else:
+                continue
+            # Expand local ItemStack variable (e.g. `oreBerries.copy()` -> `CropsNHUtils.getModItem(...)`)
+            m_var = re.match(r"^([A-Za-z0-9_]+)(?:\.copy\(\s*\))?$", d_expr)
+            if m_var and m_var.group(1) in local_stacks:
+                d_expr = local_stacks[m_var.group(1)]
+            # Expand simple int constants inside expr (e.g. DROP_COUNT -> 1)
+            for cname, cval in int_consts.items():
+                if "." not in cname and cname in d_expr:
+                    d_expr = re.sub(rf"\b{re.escape(cname)}\b", str(cval), d_expr)
             prob = max(0.0001, min(1.0, weight_bp / 10000.0))
             iid, amt = _resolve_java_item(d_expr, nesql, by_mod_iname_dmg, by_loc_lower)
             if iid:
                 rid = registry.get_or_register_item(iid)
-                if rid:
+                if rid and rid not in seen_rids:
+                    seen_rids.add(rid)
                     outs.append({"resource": rid, "amount": amt, "chance": round(prob, 4)})
+
+        # CropNautraGlowshroom subclasses pass shroomMeta to super(name, color1, color2, shroomMeta)
+        if not outs and is_natura_glowshroom:
+            m_gm = re.search(r"super\s*\([^;]+,\s*(\d+)\s*\)\s*;", txt)
+            if m_gm:
+                iid = by_mod_iname_dmg.get(("natura", "glowshroom", int(m_gm.group(1))))
+                if iid:
+                    rid = registry.get_or_register_item(iid)
+                    if rid:
+                        outs.append({"resource": rid, "amount": 1, "chance": 1.0})
 
         # Stone lilies often drop stone dust derived from materialName
         if not outs and is_stone_lily:

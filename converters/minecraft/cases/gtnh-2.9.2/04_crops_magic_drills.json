@@ -99,20 +99,20 @@
     }
   },
   {
-    "name": "06: magic_blood_altar Tier 3 + 4 Speed Runes (+100% rate -> 40 LP/t -> 25s)",
-    "recipe": "blood-altar-activationcrystal-54864d",
+    "name": "06: magic_blood_altar Tier 4 Blood Diamond + 4 Speed Runes (+100% rate -> 40 LP/t -> 15s)",
+    "recipe": "blood-altar-blood-diamond-f645d1",
     "machine": "blood-altar",
-    "params": { "altar_tier": "t3", "speed_runes": 4 },
+    "params": { "altar_tier": "t4", "speed_runes": 4 },
     "machines": 1,
     "tol": 1e-3,
     "expect": {
       "status": "OK",
-      "craft_time_s": 25.0
+      "craft_time_s": 15.0
     }
   },
   {
     "name": "07: magic_blood_altar WARNING when altar tier < min_altar_tier",
-    "recipe": "blood-altar-activationcrystal-54864d",
+    "recipe": "blood-altar-blood-diamond-f645d1",
     "machine": "blood-altar",
     "params": { "altar_tier": "t1", "speed_runes": 0 },
     "machines": 1,
@@ -121,7 +121,7 @@
   {
     "name": "08: magic_botania Endoflame Charcoal (1200 Mana in 40s)",
     "recipe": "botania-endoflame-charcoal",
-    "machine": "botania-generating-flora",
+    "machine": "botania-endoflame",
     "params": {},
     "machines": 1,
     "tol": 1e-4,
@@ -217,8 +217,8 @@
     }
   },
   {
-    "name": "15: gt_eec Extreme Entity Crusher EV Looting 4 (1920 EU/t, 2.75s for 20HP/9dmg)",
-    "recipe": "eec-m-adventurebackpack-rideablespider-bbf19a",
+    "name": "15: gt_eec Extreme Entity Crusher EV Looting 4 (1920 EU/t, 2.75s for Spider)",
+    "recipe": "eec-spider-7d09d4",
     "machine": "extreme-entity-crusher",
     "params": {
       "eec_ritual_mode": false,
@@ -237,7 +237,7 @@
   },
   {
     "name": "16: gt_eec Extreme Entity Crusher Ritual Mode (480 EU/t, 20s)",
-    "recipe": "eec-m-adventurebackpack-rideablespider-bbf19a",
+    "recipe": "eec-spider-7d09d4",
     "machine": "extreme-entity-crusher",
     "params": {
       "eec_ritual_mode": true,
@@ -252,6 +252,361 @@
       "status": "OK",
       "craft_time_s": 20.0,
       "metric_coeffs": { "power": 480.0 }
+    }
+  },
+  {
+    "name": "17: Thaumcraft Crucible consumes real essentia-* resources",
+    "recipe": "thaumcraft-7594f69953",
+    "machine": "thaumcraft-crucible",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": {
+        "in:1": { "resource": "essentia-lucrum", "amount": 2.0 },
+        "in:2": { "resource": "essentia-metallum", "amount": 2.0 }
+      }
+    }
+  },
+  {
+    "name": "18: Thaumcraft Runic Matrix Infusion consumes real essentia-* resources",
+    "recipe": "thaumcraft-00038f114e",
+    "machine": "runic-matrix",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK"
+    }
+  },
+  {
+    "name": "19: Thaumcraft Arcane Worktable consumes real vis-* resources",
+    "recipe": "thaumcraft-004b78324b",
+    "machine": "arcane-workbench",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": {
+        "in:4": { "resource": "vis-aer", "amount": 45.0 },
+        "in:5": { "resource": "vis-ordo", "amount": 45.0 }
+      }
+    }
+  },
+  {
+    "name": "20: Botania Thermalily Lava (18,000 Mana in 345s incl. cooldown)",
+    "recipe": "botania-thermalily-lava",
+    "machine": "botania-thermalily",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 345.0,
+      "ports": { "out:0": 18000.0 }
+    }
+  },
+  {
+    "name": "21: Botania Entropinnyum TNT (6,500 Mana)",
+    "recipe": "botania-entropinnyum-tnt",
+    "machine": "botania-entropinnyum",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "out:0": 6500.0 }
+    }
+  },
+  {
+    "name": "22: Botania Rosa Arcana Liquid XP (1000 L -> 2,500 Mana in 2.5s)",
+    "recipe": "botania-rosa-arcana-xp",
+    "machine": "botania-rosa-arcana",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 2.5,
+      "ports": { "out:0": 2500.0 }
+    }
+  },
+  {
+    "name": "23: Botania Terrestrial Agglomeration Plate (500,000 Mana -> Terrasteel)",
+    "recipe": "botania-terra-plate-terrasteel",
+    "machine": "botania-terra-plate",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "in:3": { "resource": "mana-botania", "amount": 500000.0 } }
+    }
+  },
+  {
+    "name": "24: Botania Runic Altar Rune of Water (5,200 Mana -> 2 Runes)",
+    "recipe": "botania-rune-rune-of-water-36400d",
+    "machine": "botania-runic-altar",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "out:0": 2.0 }
+    }
+  },
+  {
+    "name": "25: Blood Magic Alchemic Chemistry Set (Simple Catalyst)",
+    "recipe": "blood-alchemy-simple-catalyst-2a524e",
+    "machine": "alchemic-chemistry-set",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 5.0
+    }
+  },
+  {
+    "name": "26: Blood Magic Ritual of Binding (Bound Pickaxe)",
+    "recipe": "blood-binding-bound-pickaxe-1d6bdc",
+    "machine": "blood-binding-ritual",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "in:1": { "resource": "fluid-life-essence", "amount": 5000.0 } }
+    }
+  },
+  {
+    "name": "27: WitcheryExtras Witches' Oven (Birch Sapling -> Breath of the Goddess)",
+    "recipe": "witchery-oven-breath-of-the-goddess-82f31a",
+    "machine": "witchery-oven",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 10.0
+    }
+  },
+  {
+    "name": "28: Essentia Smelting Honey Comb -> 2 Vinculum Essentia",
+    "recipe": "essentia-smelt-110277677b",
+    "machine": "alchemical-furnace",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "out:0": { "resource": "essentia-vinculum", "amount": 2.0 } }
+    }
+  },
+  {
+    "name": "29: Essentia Smelting Gold Nugget -> 1 Metallum Essentia",
+    "recipe": "essentia-smelt-067b5871b4",
+    "machine": "alchemical-furnace",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "ports": { "out:0": { "resource": "essentia-metallum", "amount": 1.0 } }
+    }
+  },
+  {
+    "name": "30: Botania Endoflame Alumentum (6,000 Mana in 200s)",
+    "recipe": "botania-endoflame-alumentum",
+    "machine": "botania-endoflame",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 200.0,
+      "ports": { "out:0": 6000.0 }
+    }
+  },
+  {
+    "name": "31: Botania Gourmaryllis Delighted Meal Feast (6,400 Mana in 5s)",
+    "recipe": "botania-gourmaryllis-delighted-meal-75e3a6",
+    "machine": "botania-gourmaryllis",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 5.0,
+      "ports": { "out:0": 6400.0 }
+    }
+  },
+  {
+    "name": "32: Botania Spectrolus Full 16-Color Wool Cycle (4,800 Mana in 16s)",
+    "recipe": "botania-spectrolus-full-16-color-cycle",
+    "machine": "botania-spectrolus",
+    "params": {},
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 16.0,
+      "ports": { "out:0": 4800.0 }
+    }
+  },
+  {
+    "name": "33: gt_eec Redcap Sapper EV Looting 4 (Coal, Greed Shard, Diamond, Gold Nugget, Air Shard)",
+    "recipe": "eec-twilightforest-redcap-sapper-99c48b",
+    "machine": "extreme-entity-crusher",
+    "params": {
+      "eec_ritual_mode": false,
+      "eec_voltage_tier": "ev",
+      "eec_weapon_damage": 9,
+      "eec_looting": 4,
+      "eec_infernal": false
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 2.75,
+      "metric_coeffs": { "power": 1920.0 },
+      "ports": {
+        "out:0": { "resource": "item-minecraft-coal", "amount": 3.0 },
+        "out:2": { "resource": "item-forbiddenmagic-nethershard-6", "amount": 0.2 },
+        "out:6": { "resource": "item-minecraft-diamond", "amount": 0.01 },
+        "out:7": { "resource": "item-minecraft-gold_nugget", "amount": 0.15 },
+        "out:12": { "resource": "item-thaumcraft-itemshard", "amount": 0.0375 }
+      }
+    }
+  },
+  {
+    "name": "34: forestry_apiary Naquadah Bee (3 frames, Fastest 1.7x, Jubilant)",
+    "recipe": "bee-gregtech-bee-speciesnaquadah-1d0cd9",
+    "machine": "apiary",
+    "params": {
+      "bee_speed": "fastest",
+      "apiary_frames": 3,
+      "bee_jubilant": true
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 27.5,
+      "ports": {
+        "out:0": 0.579197,
+        "out:1": 0.237965
+      }
+    }
+  },
+  {
+    "name": "35: gt_industrial_apiary Naquadah Bee (8 Prod, Accel 4 = 16x, Fastest 1.7x)",
+    "recipe": "bee-gregtech-bee-speciesnaquadah-1d0cd9",
+    "machine": "industrial-apiary",
+    "params": {
+      "ind_apiary_accel": 4,
+      "ind_apiary_upgrades": "prod_8",
+      "bee_speed": "fastest",
+      "bee_jubilant": true
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1.71875,
+      "metric_coeffs": { "power": 10784.0 },
+      "ports": {
+        "out:0": 1.761206,
+        "out:1": 0.761206
+      }
+    }
+  },
+  {
+    "name": "36: gt_mega_apiary Naquadah Bee (ZPM 4A = 16 Queens, Royal Jelly 3x, Fastest 1.7x)",
+    "recipe": "bee-gregtech-bee-speciesnaquadah-1d0cd9",
+    "machine": "mega-apiary",
+    "params": {
+      "mega_apiary_voltage_tier": "zpm",
+      "mega_apiary_amps": "4a",
+      "mega_apiary_bees": 0,
+      "mega_apiary_royal_jelly": true,
+      "bee_speed": "fastest"
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 5.0,
+      "metric_coeffs": { "power": 519045.0 },
+      "ports": {
+        "xin:mega_apiary_royal_jelly": { "resource": "item-forestry-royaljelly", "amount": 640.0 },
+        "out:0": 983.7134,
+        "out:1": 425.1679
+      }
+    }
+  },
+  {
+    "name": "37: gt_space_pump Space Pumping Module Mk-III Chlorobenzene (64P, 1s)",
+    "recipe": "space-pump-t2-g1-96a28d",
+    "machine": "space-pump",
+    "params": {
+      "se_pump_tier": "mk3",
+      "parallel_limit": 0
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1.0,
+      "metric_coeffs": { "power": 125829120.0 },
+      "ports": { "out:0": 57344000.0 }
+    }
+  },
+  {
+    "name": "38: gt_thtr Thorium High Temperature Reactor 100% fill (3375 TRISO -> 52 balls + 47 pebbles)",
+    "recipe": "gt-thtr-triso-pebble",
+    "machine": "thtr",
+    "params": {
+      "reactor_fill_pct": 100
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 32400.0,
+      "metric_coeffs": { "power": 3840.0 },
+      "ports": {
+        "in:0": 3375.0,
+        "out:0": 52.0,
+        "out:1": 47.0,
+        "xout:thtr_hot_coolant_out": 3110400000.0
+      }
+    }
+  },
+  {
+    "name": "39: cropsnh Sticky Cane (newly resolved ItemList.IC2_Resin -> Sticky Resin)",
+    "recipe": "cropsnh-stickycane-6fb498",
+    "machine": "crop-manager",
+    "params": {
+      "crops_planted": 120,
+      "cm_tier": "hv",
+      "crop_growth": 31,
+      "crop_gain": 31,
+      "crop_resistance": 31,
+      "crop_biome": "optimal_2",
+      "sky_access": true,
+      "cm_hydration": "water",
+      "cm_fertilizer": "liquid_fertilizer",
+      "cm_weed_ex": "auto"
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "metrics": { "crop_nutrients": 275.0 }
     }
   }
 ]

@@ -68,6 +68,7 @@ PINNED_FLUID_IDS: dict[str, str] = {
 }
 
 PINNED_ITEM_IDS: dict[str, str] = {
+    "i~Forestry~royalJelly~0": "item-forestry-royaljelly",
     "i~cropsnh~fertilizer~0": "item-cropsnh-fertilizer",
     "i~miscutils~item.BasicAgrichemItem~13": "item-empty-catalyst-carrier",
     "i~miscutils~itemLavaFilter~0": "item-lava-filter",

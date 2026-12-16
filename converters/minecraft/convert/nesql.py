@@ -99,6 +99,8 @@ class NESQLData:
     mob_infos: dict[str, tuple[str, bool, bool]] = field(default_factory=dict)
     # mob_info_id -> (mob_id, soul_vial_usable, always_infernal)
     mob_drops: dict[str, list[tuple[str, bool, bool, float, int, str]]] = field(default_factory=lambda: defaultdict(list))
+    food_items: set[str] = field(default_factory=set)  # item_ids identified as edible foods via Spice of Life / Nutrition tooltips
+    food_tier_labels: dict[str, str] = field(default_factory=dict)  # item_id -> HungerOverhaul tier label (Morsel, Snack, Light meal, ...)
 
 
 _WANTED_TABLES = {
@@ -114,6 +116,7 @@ _WANTED_TABLES = {
     "ITEM",
     "ITEM_GROUP",
     "ITEM_GROUP_ITEM_STACKS",
+    "ITEM_TOOLTIP",
     "MOB",
     "MOB_INFO",
     "MOB_INFO_DROPS",
@@ -153,6 +156,16 @@ def load_nesql(script_path: Path) -> NESQLData:
                 # ID, IMAGE_FILE_PATH, INTERNAL_NAME, ITEM_DAMAGE, ITEM_ID, LOCALIZED_NAME,
                 # MAX_DAMAGE, MAX_STACK_SIZE, MOD_ID, NBT, UNLOCALIZED_NAME
                 data.items[vals[0]] = (vals[1], vals[2], vals[3], vals[5], vals[8], vals[9], vals[10])
+            elif table == "ITEM_TOOLTIP":
+                # ITEM_ID, TOOLTIP, TOOLTIP_ORDER
+                tip = vals[1]
+                if tip:
+                    if "Diminishing returns start after" in tip:
+                        data.food_items.add(vals[0])
+                    elif vals[2] == 1:
+                        tl = tip.lower()
+                        if any(k in tl for k in ("morsel", "snack", "meal", "feast")):
+                            data.food_tier_labels[vals[0]] = tl
             elif table == "FLUID":
                 # ID, DENSITY, FLUID_ID, GASEOUS, IMAGE_FILE_PATH, INTERNAL_NAME, LOCALIZED_NAME,
                 # LUMINOSITY, MOD_ID, NBT, TEMPERATURE, UNLOCALIZED_NAME, VISCOSITY

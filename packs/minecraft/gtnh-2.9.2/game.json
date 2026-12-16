@@ -21,29 +21,33 @@
     "fluid": {
       "label": "Fluid",
       "display_unit": "L",
-      "display_scale": 1
+      "display_scale": 1,
+      "color": "#3B82F6"
     },
     "essentia": {
       "label": "Essentia",
       "display_unit": "",
-      "display_scale": 1
+      "display_scale": 1,
+      "color": "#A855F7"
     },
     "vis": {
       "label": "Vis",
-      "display_unit": "cv/t",
+      "display_unit": "Vis",
       "display_scale": 1,
-      "rate_invariant": true
+      "color": "#C084FC"
     },
     "mana": {
       "label": "Mana",
       "display_unit": "Mana",
-      "display_scale": 1
+      "display_scale": 1,
+      "color": "#06B6D4"
     },
     "power": {
       "label": "Power",
       "display_unit": "EU/t",
       "display_scale": 1,
-      "rate_invariant": true
+      "rate_invariant": true,
+      "color": "#F59E0B"
     }
   },
   "attributes": {
@@ -189,6 +193,10 @@
         "default": false
       },
       "boiler_time_mult": {
+        "type": "number",
+        "default": 1
+      },
+      "apiary_base_prod": {
         "type": "number",
         "default": 1
       }
@@ -488,7 +496,7 @@
       },
       "altar_lp": {
         "type": "number",
-        "default": 1000
+        "default": 0
       },
       "altar_consumption_rate": {
         "type": "number",
@@ -501,6 +509,14 @@
       "always_infernal": {
         "type": "bool",
         "default": false
+      },
+      "infernality_allowed": {
+        "type": "bool",
+        "default": true
+      },
+      "bee_default_speed": {
+        "type": "number",
+        "default": 0.3
       }
     },
     "port": {
@@ -573,6 +589,14 @@
         "default": "none"
       },
       "is_lootable": {
+        "type": "bool",
+        "default": false
+      },
+      "looting_chance_per_level": {
+        "type": "number",
+        "default": 0
+      },
+      "is_specialty": {
         "type": "bool",
         "default": false
       },
@@ -754,112 +778,128 @@
           "label": "All Tiers",
           "attrs": {
             "t": 99
-          }
+          },
+          "badge_color": "#94A3B8"
         },
         {
           "key": "steam",
           "label": "Steam / Primitive",
           "attrs": {
             "t": 0
-          }
+          },
+          "badge_color": "#CD7F32"
         },
         {
           "key": "lv",
           "label": "LV",
           "attrs": {
             "t": 1
-          }
+          },
+          "badge_color": "#4ADE80"
         },
         {
           "key": "mv",
           "label": "MV",
           "attrs": {
             "t": 2
-          }
+          },
+          "badge_color": "#F59E0B"
         },
         {
           "key": "hv",
           "label": "HV",
           "attrs": {
             "t": 3
-          }
+          },
+          "badge_color": "#FACC15"
         },
         {
           "key": "ev",
           "label": "EV",
           "attrs": {
             "t": 4
-          }
+          },
+          "badge_color": "#64748B"
         },
         {
           "key": "iv",
           "label": "IV",
           "attrs": {
             "t": 5
-          }
+          },
+          "badge_color": "#60A5FA"
         },
         {
           "key": "luv",
           "label": "LuV",
           "attrs": {
             "t": 6
-          }
+          },
+          "badge_color": "#E879F9"
         },
         {
           "key": "zpm",
           "label": "ZPM",
           "attrs": {
             "t": 7
-          }
+          },
+          "badge_color": "#22D3EE"
         },
         {
           "key": "uv",
           "label": "UV",
           "attrs": {
             "t": 8
-          }
+          },
+          "badge_color": "#10B981"
         },
         {
           "key": "uhv",
           "label": "UHV",
           "attrs": {
             "t": 9
-          }
+          },
+          "badge_color": "#DC2626"
         },
         {
           "key": "uev",
           "label": "UEV",
           "attrs": {
             "t": 10
-          }
+          },
+          "badge_color": "#9333EA"
         },
         {
           "key": "uiv",
           "label": "UIV",
           "attrs": {
             "t": 11
-          }
+          },
+          "badge_color": "#2563EB"
         },
         {
           "key": "umv",
           "label": "UMV",
           "attrs": {
             "t": 12
-          }
+          },
+          "badge_color": "#F43F5E"
         },
         {
           "key": "uxv",
           "label": "UXV",
           "attrs": {
             "t": 13
-          }
+          },
+          "badge_color": "#9F1239"
         },
         {
           "key": "max",
           "label": "MAX",
           "attrs": {
             "t": 14
-          }
+          },
+          "badge_color": "#F8FAFC"
         }
       ]
     },
@@ -909,7 +949,8 @@
             "t": 0,
             "v": 8,
             "vp": 7
-          }
+          },
+          "badge_color": "#94A3B8"
         },
         {
           "key": "lv",
@@ -919,7 +960,8 @@
             "t": 1,
             "v": 32,
             "vp": 30
-          }
+          },
+          "badge_color": "#4ADE80"
         },
         {
           "key": "mv",
@@ -929,7 +971,8 @@
             "t": 2,
             "v": 128,
             "vp": 120
-          }
+          },
+          "badge_color": "#F59E0B"
         },
         {
           "key": "hv",
@@ -939,7 +982,8 @@
             "t": 3,
             "v": 512,
             "vp": 480
-          }
+          },
+          "badge_color": "#FACC15"
         },
         {
           "key": "ev",
@@ -949,7 +993,8 @@
             "t": 4,
             "v": 2048,
             "vp": 1920
-          }
+          },
+          "badge_color": "#64748B"
         },
         {
           "key": "iv",
@@ -959,7 +1004,8 @@
             "t": 5,
             "v": 8192,
             "vp": 7680
-          }
+          },
+          "badge_color": "#60A5FA"
         },
         {
           "key": "luv",
@@ -969,7 +1015,8 @@
             "t": 6,
             "v": 32768,
             "vp": 30720
-          }
+          },
+          "badge_color": "#E879F9"
         },
         {
           "key": "zpm",
@@ -979,7 +1026,8 @@
             "t": 7,
             "v": 131072,
             "vp": 122880
-          }
+          },
+          "badge_color": "#22D3EE"
         },
         {
           "key": "uv",
@@ -989,7 +1037,8 @@
             "t": 8,
             "v": 524288,
             "vp": 491520
-          }
+          },
+          "badge_color": "#10B981"
         },
         {
           "key": "uhv",
@@ -999,7 +1048,8 @@
             "t": 9,
             "v": 2097152,
             "vp": 1966080
-          }
+          },
+          "badge_color": "#DC2626"
         },
         {
           "key": "uev",
@@ -1009,7 +1059,8 @@
             "t": 10,
             "v": 8388608,
             "vp": 7864320
-          }
+          },
+          "badge_color": "#9333EA"
         },
         {
           "key": "uiv",
@@ -1019,7 +1070,8 @@
             "t": 11,
             "v": 33554432,
             "vp": 31457280
-          }
+          },
+          "badge_color": "#2563EB"
         },
         {
           "key": "umv",
@@ -1029,7 +1081,8 @@
             "t": 12,
             "v": 134217728,
             "vp": 125829120
-          }
+          },
+          "badge_color": "#F43F5E"
         },
         {
           "key": "uxv",
@@ -1039,7 +1092,8 @@
             "t": 13,
             "v": 536870912,
             "vp": 503316480
-          }
+          },
+          "badge_color": "#9F1239"
         },
         {
           "key": "max",
@@ -1049,7 +1103,8 @@
             "t": 14,
             "v": 2147483640,
             "vp": 2013265912
-          }
+          },
+          "badge_color": "#F8FAFC"
         }
       ]
     },
@@ -1068,7 +1123,9 @@
           "tooltip": "Standard steam rate and speed",
           "attrs": {
             "t": 1
-          }
+          },
+          "badge_color": "#CD7F32",
+          "badge_label": "Bronze"
         },
         {
           "key": "steel",
@@ -1076,7 +1133,9 @@
           "tooltip": "2x speed and 2x steam rate per tick",
           "attrs": {
             "t": 2
-          }
+          },
+          "badge_color": "#94A3B8",
+          "badge_label": "HP"
         }
       ]
     },
@@ -1319,7 +1378,9 @@
           "attrs": {
             "tier": 0,
             "heat": 1801
-          }
+          },
+          "badge_color": "#D97706",
+          "badge_label": "1801K"
         },
         {
           "key": "kanthal",
@@ -1327,7 +1388,9 @@
           "attrs": {
             "tier": 1,
             "heat": 2701
-          }
+          },
+          "badge_color": "#EAB308",
+          "badge_label": "2701K"
         },
         {
           "key": "nichrome",
@@ -1335,7 +1398,9 @@
           "attrs": {
             "tier": 2,
             "heat": 3601
-          }
+          },
+          "badge_color": "#94A3B8",
+          "badge_label": "3601K"
         },
         {
           "key": "tpv_alloy",
@@ -1343,7 +1408,9 @@
           "attrs": {
             "tier": 3,
             "heat": 4501
-          }
+          },
+          "badge_color": "#64748B",
+          "badge_label": "4501K"
         },
         {
           "key": "hss_g",
@@ -1351,7 +1418,9 @@
           "attrs": {
             "tier": 4,
             "heat": 5401
-          }
+          },
+          "badge_color": "#60A5FA",
+          "badge_label": "5401K"
         },
         {
           "key": "hss_s",
@@ -1359,7 +1428,9 @@
           "attrs": {
             "tier": 5,
             "heat": 6301
-          }
+          },
+          "badge_color": "#38BDF8",
+          "badge_label": "6301K"
         },
         {
           "key": "naquadah",
@@ -1367,7 +1438,9 @@
           "attrs": {
             "tier": 6,
             "heat": 7201
-          }
+          },
+          "badge_color": "#22C55E",
+          "badge_label": "7201K"
         },
         {
           "key": "naquadah_alloy",
@@ -1375,7 +1448,9 @@
           "attrs": {
             "tier": 7,
             "heat": 8101
-          }
+          },
+          "badge_color": "#10B981",
+          "badge_label": "8101K"
         },
         {
           "key": "trinium",
@@ -1383,7 +1458,9 @@
           "attrs": {
             "tier": 8,
             "heat": 9001
-          }
+          },
+          "badge_color": "#C084FC",
+          "badge_label": "9001K"
         },
         {
           "key": "electrum_flux",
@@ -1391,7 +1468,9 @@
           "attrs": {
             "tier": 9,
             "heat": 9901
-          }
+          },
+          "badge_color": "#FACC15",
+          "badge_label": "9901K"
         },
         {
           "key": "awakened_draconium",
@@ -1399,7 +1478,9 @@
           "attrs": {
             "tier": 10,
             "heat": 10801
-          }
+          },
+          "badge_color": "#F97316",
+          "badge_label": "10801K"
         },
         {
           "key": "infinity",
@@ -1407,7 +1488,9 @@
           "attrs": {
             "tier": 11,
             "heat": 11701
-          }
+          },
+          "badge_color": "#EC4899",
+          "badge_label": "11701K"
         },
         {
           "key": "hypogen",
@@ -1415,7 +1498,9 @@
           "attrs": {
             "tier": 12,
             "heat": 12601
-          }
+          },
+          "badge_color": "#EF4444",
+          "badge_label": "12601K"
         },
         {
           "key": "eternal",
@@ -1423,7 +1508,9 @@
           "attrs": {
             "tier": 13,
             "heat": 13501
-          }
+          },
+          "badge_color": "#F8FAFC",
+          "badge_label": "13501K"
         }
       ]
     },
@@ -1635,70 +1722,90 @@
           "label": "HV Glass",
           "attrs": {
             "t": 3
-          }
+          },
+          "badge_color": "#FACC15",
+          "badge_label": "HV"
         },
         {
           "key": "ev",
           "label": "EV Glass",
           "attrs": {
             "t": 4
-          }
+          },
+          "badge_color": "#64748B",
+          "badge_label": "EV"
         },
         {
           "key": "iv",
           "label": "IV Glass",
           "attrs": {
             "t": 5
-          }
+          },
+          "badge_color": "#60A5FA",
+          "badge_label": "IV"
         },
         {
           "key": "luv",
           "label": "LuV Glass",
           "attrs": {
             "t": 6
-          }
+          },
+          "badge_color": "#E879F9",
+          "badge_label": "LuV"
         },
         {
           "key": "zpm",
           "label": "ZPM Glass",
           "attrs": {
             "t": 7
-          }
+          },
+          "badge_color": "#22D3EE",
+          "badge_label": "ZPM"
         },
         {
           "key": "uv",
           "label": "UV Glass",
           "attrs": {
             "t": 8
-          }
+          },
+          "badge_color": "#10B981",
+          "badge_label": "UV"
         },
         {
           "key": "uhv",
           "label": "UHV Glass",
           "attrs": {
             "t": 9
-          }
+          },
+          "badge_color": "#DC2626",
+          "badge_label": "UHV"
         },
         {
           "key": "uev",
           "label": "UEV Glass",
           "attrs": {
             "t": 10
-          }
+          },
+          "badge_color": "#9333EA",
+          "badge_label": "UEV"
         },
         {
           "key": "uiv",
           "label": "UIV Glass",
           "attrs": {
             "t": 11
-          }
+          },
+          "badge_color": "#2563EB",
+          "badge_label": "UIV"
         },
         {
           "key": "umv",
           "label": "UMV Glass",
           "attrs": {
             "t": 12
-          }
+          },
+          "badge_color": "#F43F5E",
+          "badge_label": "UMV"
         }
       ]
     },
@@ -1850,98 +1957,126 @@
           "label": "LV Casing (T1)",
           "attrs": {
             "t": 1
-          }
+          },
+          "badge_color": "#4ADE80",
+          "badge_label": "LV"
         },
         {
           "key": "mv",
           "label": "MV Casing (T2)",
           "attrs": {
             "t": 2
-          }
+          },
+          "badge_color": "#F59E0B",
+          "badge_label": "MV"
         },
         {
           "key": "hv",
           "label": "HV Casing (T3)",
           "attrs": {
             "t": 3
-          }
+          },
+          "badge_color": "#FACC15",
+          "badge_label": "HV"
         },
         {
           "key": "ev",
           "label": "EV Casing (T4)",
           "attrs": {
             "t": 4
-          }
+          },
+          "badge_color": "#64748B",
+          "badge_label": "EV"
         },
         {
           "key": "iv",
           "label": "IV Casing (T5)",
           "attrs": {
             "t": 5
-          }
+          },
+          "badge_color": "#60A5FA",
+          "badge_label": "IV"
         },
         {
           "key": "luv",
           "label": "LuV Casing (T6)",
           "attrs": {
             "t": 6
-          }
+          },
+          "badge_color": "#E879F9",
+          "badge_label": "LuV"
         },
         {
           "key": "zpm",
           "label": "ZPM Casing (T7)",
           "attrs": {
             "t": 7
-          }
+          },
+          "badge_color": "#22D3EE",
+          "badge_label": "ZPM"
         },
         {
           "key": "uv",
           "label": "UV Casing (T8)",
           "attrs": {
             "t": 8
-          }
+          },
+          "badge_color": "#10B981",
+          "badge_label": "UV"
         },
         {
           "key": "uhv",
           "label": "UHV Casing (T9)",
           "attrs": {
             "t": 9
-          }
+          },
+          "badge_color": "#DC2626",
+          "badge_label": "UHV"
         },
         {
           "key": "uev",
           "label": "UEV Casing (T10)",
           "attrs": {
             "t": 10
-          }
+          },
+          "badge_color": "#9333EA",
+          "badge_label": "UEV"
         },
         {
           "key": "uiv",
           "label": "UIV Casing (T11)",
           "attrs": {
             "t": 11
-          }
+          },
+          "badge_color": "#2563EB",
+          "badge_label": "UIV"
         },
         {
           "key": "umv",
           "label": "UMV Casing (T12)",
           "attrs": {
             "t": 12
-          }
+          },
+          "badge_color": "#F43F5E",
+          "badge_label": "UMV"
         },
         {
           "key": "uxv",
           "label": "UXV Casing (T13)",
           "attrs": {
             "t": 13
-          }
+          },
+          "badge_color": "#9F1239",
+          "badge_label": "UXV"
         },
         {
           "key": "max",
           "label": "MAX Casing (T14)",
           "attrs": {
             "t": 14
-          }
+          },
+          "badge_color": "#F8FAFC",
+          "badge_label": "MAX"
         }
       ]
     },
@@ -2021,7 +2156,9 @@
             "v": 2097152,
             "max_p": 4,
             "dur_mod": 1
-          }
+          },
+          "badge_color": "#DC2626",
+          "badge_label": "Mk-I"
         },
         {
           "key": "mk2",
@@ -2032,7 +2169,9 @@
             "v": 33554432,
             "max_p": 16,
             "dur_mod": 0.6666666666666666
-          }
+          },
+          "badge_color": "#2563EB",
+          "badge_label": "Mk-II"
         },
         {
           "key": "mk3",
@@ -2043,7 +2182,9 @@
             "v": 536870912,
             "max_p": 64,
             "dur_mod": 0.5
-          }
+          },
+          "badge_color": "#9F1239",
+          "badge_label": "Mk-III"
         }
       ]
     },
@@ -2072,7 +2213,9 @@
             "t": 1,
             "v": 524288,
             "max_p": 2
-          }
+          },
+          "badge_color": "#10B981",
+          "badge_label": "Mk-I"
         },
         {
           "key": "mk2",
@@ -2082,7 +2225,9 @@
             "t": 2,
             "v": 2097152,
             "max_p": 4
-          }
+          },
+          "badge_color": "#DC2626",
+          "badge_label": "Mk-II"
         },
         {
           "key": "mk3",
@@ -2092,7 +2237,9 @@
             "t": 3,
             "v": 8388608,
             "max_p": 8
-          }
+          },
+          "badge_color": "#9333EA",
+          "badge_label": "Mk-III"
         }
       ]
     },
@@ -2237,7 +2384,9 @@
             "t": 6,
             "v": 32768,
             "startup_cap": 160000000
-          }
+          },
+          "badge_color": "#E879F9",
+          "badge_label": "Mk I"
         },
         {
           "key": "mk2",
@@ -2248,7 +2397,9 @@
             "t": 7,
             "v": 131072,
             "startup_cap": 320000000
-          }
+          },
+          "badge_color": "#22D3EE",
+          "badge_label": "Mk II"
         },
         {
           "key": "mk3",
@@ -2259,7 +2410,9 @@
             "t": 8,
             "v": 524288,
             "startup_cap": 640000000
-          }
+          },
+          "badge_color": "#10B981",
+          "badge_label": "Mk III"
         },
         {
           "key": "mk4",
@@ -2270,7 +2423,9 @@
             "t": 9,
             "v": 2097152,
             "startup_cap": 5120000000
-          }
+          },
+          "badge_color": "#DC2626",
+          "badge_label": "Mk IV"
         },
         {
           "key": "mk5",
@@ -2281,7 +2436,9 @@
             "t": 10,
             "v": 8388608,
             "startup_cap": 20480000000
-          }
+          },
+          "badge_color": "#9333EA",
+          "badge_label": "Mk V"
         }
       ]
     },
@@ -3837,84 +3994,108 @@
           "label": "MV Seed Bed",
           "attrs": {
             "t": 2
-          }
+          },
+          "badge_color": "#F59E0B",
+          "badge_label": "MV"
         },
         {
           "key": "hv",
           "label": "HV Seed Bed",
           "attrs": {
             "t": 3
-          }
+          },
+          "badge_color": "#FACC15",
+          "badge_label": "HV"
         },
         {
           "key": "ev",
           "label": "EV Seed Bed",
           "attrs": {
             "t": 4
-          }
+          },
+          "badge_color": "#64748B",
+          "badge_label": "EV"
         },
         {
           "key": "iv",
           "label": "IV Seed Bed",
           "attrs": {
             "t": 5
-          }
+          },
+          "badge_color": "#60A5FA",
+          "badge_label": "IV"
         },
         {
           "key": "luv",
           "label": "LuV Seed Bed",
           "attrs": {
             "t": 6
-          }
+          },
+          "badge_color": "#E879F9",
+          "badge_label": "LuV"
         },
         {
           "key": "zpm",
           "label": "ZPM Seed Bed",
           "attrs": {
             "t": 7
-          }
+          },
+          "badge_color": "#22D3EE",
+          "badge_label": "ZPM"
         },
         {
           "key": "uv",
           "label": "UV Seed Bed",
           "attrs": {
             "t": 8
-          }
+          },
+          "badge_color": "#10B981",
+          "badge_label": "UV"
         },
         {
           "key": "uhv",
           "label": "UHV Seed Bed",
           "attrs": {
             "t": 9
-          }
+          },
+          "badge_color": "#DC2626",
+          "badge_label": "UHV"
         },
         {
           "key": "uev",
           "label": "UEV Seed Bed",
           "attrs": {
             "t": 10
-          }
+          },
+          "badge_color": "#9333EA",
+          "badge_label": "UEV"
         },
         {
           "key": "uiv",
           "label": "UIV Seed Bed",
           "attrs": {
             "t": 11
-          }
+          },
+          "badge_color": "#2563EB",
+          "badge_label": "UIV"
         },
         {
           "key": "umv",
           "label": "UMV Seed Bed",
           "attrs": {
             "t": 12
-          }
+          },
+          "badge_color": "#F43F5E",
+          "badge_label": "UMV"
         },
         {
           "key": "uxv",
           "label": "UXV Seed Bed",
           "attrs": {
             "t": 13
-          }
+          },
+          "badge_color": "#9F1239",
+          "badge_label": "UXV"
         }
       ]
     },
@@ -4171,42 +4352,54 @@
           "label": "Tier 1",
           "attrs": {
             "t": 1
-          }
+          },
+          "badge_color": "#7F1D1D",
+          "badge_label": "T1"
         },
         {
           "key": "t2",
           "label": "Tier 2",
           "attrs": {
             "t": 2
-          }
+          },
+          "badge_color": "#991B1B",
+          "badge_label": "T2"
         },
         {
           "key": "t3",
           "label": "Tier 3",
           "attrs": {
             "t": 3
-          }
+          },
+          "badge_color": "#B91C1C",
+          "badge_label": "T3"
         },
         {
           "key": "t4",
           "label": "Tier 4",
           "attrs": {
             "t": 4
-          }
+          },
+          "badge_color": "#DC2626",
+          "badge_label": "T4"
         },
         {
           "key": "t5",
           "label": "Tier 5",
           "attrs": {
             "t": 5
-          }
+          },
+          "badge_color": "#EF4444",
+          "badge_label": "T5"
         },
         {
           "key": "t6",
           "label": "Tier 6",
           "attrs": {
             "t": 6
-          }
+          },
+          "badge_color": "#F87171",
+          "badge_label": "T6"
         }
       ]
     },
@@ -4234,7 +4427,9 @@
             "mk": 1,
             "min_tier": 2,
             "base_time": 960
-          }
+          },
+          "badge_color": "#F59E0B",
+          "badge_label": "Mk I"
         },
         {
           "key": "mk2",
@@ -4243,7 +4438,9 @@
             "mk": 2,
             "min_tier": 3,
             "base_time": 800
-          }
+          },
+          "badge_color": "#FACC15",
+          "badge_label": "Mk II"
         },
         {
           "key": "mk3",
@@ -4252,7 +4449,9 @@
             "mk": 3,
             "min_tier": 4,
             "base_time": 640
-          }
+          },
+          "badge_color": "#64748B",
+          "badge_label": "Mk III"
         },
         {
           "key": "mk4",
@@ -4261,7 +4460,9 @@
             "mk": 4,
             "min_tier": 5,
             "base_time": 480
-          }
+          },
+          "badge_color": "#60A5FA",
+          "badge_label": "Mk IV"
         }
       ]
     },
@@ -4289,7 +4490,9 @@
             "mk": 1,
             "min_tier": 2,
             "range": 1
-          }
+          },
+          "badge_color": "#F59E0B",
+          "badge_label": "Mk I"
         },
         {
           "key": "mk2",
@@ -4298,7 +4501,9 @@
             "mk": 2,
             "min_tier": 3,
             "range": 2
-          }
+          },
+          "badge_color": "#FACC15",
+          "badge_label": "Mk II"
         },
         {
           "key": "mk3",
@@ -4307,7 +4512,9 @@
             "mk": 3,
             "min_tier": 4,
             "range": 4
-          }
+          },
+          "badge_color": "#64748B",
+          "badge_label": "Mk III"
         },
         {
           "key": "mk4",
@@ -4316,7 +4523,9 @@
             "mk": 4,
             "min_tier": 5,
             "range": 8
-          }
+          },
+          "badge_color": "#60A5FA",
+          "badge_label": "Mk IV"
         }
       ]
     },
@@ -4339,7 +4548,9 @@
           "attrs": {
             "t": 6,
             "mult": 1
-          }
+          },
+          "badge_color": "#E879F9",
+          "badge_label": "Mk I"
         },
         {
           "key": "mk2",
@@ -4347,7 +4558,9 @@
           "attrs": {
             "t": 7,
             "mult": 2
-          }
+          },
+          "badge_color": "#22D3EE",
+          "badge_label": "Mk II"
         },
         {
           "key": "mk3",
@@ -4355,7 +4568,9 @@
           "attrs": {
             "t": 8,
             "mult": 3
-          }
+          },
+          "badge_color": "#10B981",
+          "badge_label": "Mk III"
         }
       ]
     },
@@ -4401,6 +4616,182 @@
           "label": "Oganesson (64x, 2 L/s)",
           "attrs": {
             "mult": 64
+          }
+        }
+      ]
+    },
+    "bee_speeds": {
+      "notes": "Forestry, MagicBees, and GregTech bee work speed alleles from GTNH 2.9.2 bee_speed_alleles.json.",
+      "attrs": {
+        "speed": {
+          "type": "number",
+          "default": 0
+        }
+      },
+      "options": [
+        {
+          "key": "default",
+          "label": "Species Default",
+          "attrs": {
+            "speed": 0
+          }
+        },
+        {
+          "key": "slowest",
+          "label": "Slowest (0.3x)",
+          "attrs": {
+            "speed": 0.3
+          }
+        },
+        {
+          "key": "slower",
+          "label": "Slower (0.6x)",
+          "attrs": {
+            "speed": 0.6
+          }
+        },
+        {
+          "key": "slow",
+          "label": "Slow (0.8x)",
+          "attrs": {
+            "speed": 0.8
+          }
+        },
+        {
+          "key": "normal",
+          "label": "Normal (1.0x)",
+          "attrs": {
+            "speed": 1.0
+          }
+        },
+        {
+          "key": "fast",
+          "label": "Fast (1.2x)",
+          "attrs": {
+            "speed": 1.2
+          }
+        },
+        {
+          "key": "faster",
+          "label": "Faster (1.4x)",
+          "attrs": {
+            "speed": 1.4
+          }
+        },
+        {
+          "key": "fastest",
+          "label": "Fastest (1.7x)",
+          "attrs": {
+            "speed": 1.7
+          }
+        },
+        {
+          "key": "blinding",
+          "label": "Blinding (2.0x)",
+          "attrs": {
+            "speed": 2.0
+          }
+        },
+        {
+          "key": "accelerated",
+          "label": "Accelerated (4.0x)",
+          "attrs": {
+            "speed": 4.0
+          }
+        }
+      ]
+    },
+    "ind_apiary_upgrades": {
+      "notes": "GregTech Industrial Apiary production upgrades (GTApiaryUpgrade.java:L30-L39, GTApiaryModifier.java:L10).",
+      "attrs": {
+        "prod": {
+          "type": "number",
+          "default": 2.0
+        },
+        "eu_mult": {
+          "type": "number",
+          "default": 1.0
+        }
+      },
+      "options": [
+        {
+          "key": "none",
+          "label": "None (Base 2.0x)",
+          "attrs": {
+            "prod": 2.0,
+            "eu_mult": 1.0
+          }
+        },
+        {
+          "key": "prod_1",
+          "label": "1 Production Upgrade (4.8x)",
+          "attrs": {
+            "prod": 4.8,
+            "eu_mult": 1.4
+          }
+        },
+        {
+          "key": "prod_2",
+          "label": "2 Production Upgrades (5.76x)",
+          "attrs": {
+            "prod": 5.76,
+            "eu_mult": 1.96
+          }
+        },
+        {
+          "key": "prod_3",
+          "label": "3 Production Upgrades (6.91x)",
+          "attrs": {
+            "prod": 6.912,
+            "eu_mult": 2.744
+          }
+        },
+        {
+          "key": "prod_4",
+          "label": "4 Production Upgrades (8.29x)",
+          "attrs": {
+            "prod": 8.2944,
+            "eu_mult": 3.8416
+          }
+        },
+        {
+          "key": "prod_5",
+          "label": "5 Production Upgrades (9.95x)",
+          "attrs": {
+            "prod": 9.95328,
+            "eu_mult": 5.37824
+          }
+        },
+        {
+          "key": "prod_6",
+          "label": "6 Production Upgrades (11.94x)",
+          "attrs": {
+            "prod": 11.943936,
+            "eu_mult": 7.529536
+          }
+        },
+        {
+          "key": "prod_7",
+          "label": "7 Production Upgrades (14.33x)",
+          "attrs": {
+            "prod": 14.3327232,
+            "eu_mult": 10.5413504
+          }
+        },
+        {
+          "key": "prod_8",
+          "label": "8 Production Upgrades (17.20x)",
+          "attrs": {
+            "prod": 17.19926784,
+            "eu_mult": 14.75789056
+          }
+        },
+        {
+          "key": "speed8_upgraded",
+          "label": "8x Accel + 8 Prod Upgraded (17.20x)",
+          "attrs": {
+            "prod": 17.19926784,
+            "eu_mult": 14.75
           }
         }
       ]
@@ -6124,7 +6515,7 @@
       "tooltip": "Enable Infernal mob drops at 8x power cost",
       "type": "bool",
       "default": false,
-      "visible_if": "!param.eec_ritual_mode",
+      "visible_if": "!param.eec_ritual_mode && recipe.infernality_allowed && !recipe.always_infernal",
       "ui": {
         "widget": "checkbox",
         "placement": "panel",
@@ -6140,6 +6531,120 @@
         "widget": "checkbox",
         "placement": "panel",
         "group": "Crusher"
+      }
+    },
+    "bee_speed": {
+      "label": "Bee Speed Trait",
+      "tooltip": "Work speed gene of the queen (or use the species default speed)",
+      "type": "enum",
+      "option_set": "bee_speeds",
+      "default": "fastest",
+      "ui": {
+        "widget": "combo",
+        "placement": "panel",
+        "group": "Bee Genetics"
+      }
+    },
+    "bee_jubilant": {
+      "label": "Jubilant (Specialties)",
+      "tooltip": "Enable specialty comb/item production (requires matching climate/conditions)",
+      "type": "bool",
+      "default": true,
+      "ui": {
+        "widget": "checkbox",
+        "placement": "panel",
+        "group": "Bee Genetics"
+      }
+    },
+    "apiary_frames": {
+      "label": "Production Frames",
+      "tooltip": "Number of 2x production frames installed (0-3; multiplies housing modifier by 2^n)",
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "default": 3,
+      "ui": {
+        "widget": "stepper",
+        "placement": "panel",
+        "group": "Apiary"
+      }
+    },
+    "ind_apiary_upgrades": {
+      "label": "Production Upgrades",
+      "tooltip": "Number of Production Upgrades installed (0-8, or 8x Acceleration + 8 Production Upgraded)",
+      "type": "enum",
+      "option_set": "ind_apiary_upgrades",
+      "default": "prod_8",
+      "ui": {
+        "widget": "combo",
+        "placement": "panel",
+        "group": "Upgrades"
+      }
+    },
+    "ind_apiary_accel": {
+      "label": "Speed Upgrade Level",
+      "tooltip": "Acceleration upgrade tier (0 = 1x up to 8 = 256x speed; increases EU/t)",
+      "type": "int",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 0,
+      "ui": {
+        "widget": "stepper",
+        "placement": "body",
+        "group": "Upgrades"
+      }
+    },
+    "mega_apiary_voltage_tier": {
+      "label": "Voltage Tier",
+      "tooltip": "Energy hatch voltage tier (minimum LuV; 1 LuV amp per queen slot)",
+      "type": "enum",
+      "option_set": "gt_tiers",
+      "default": "luv",
+      "allowed_if": "option.t >= 6",
+      "ui": {
+        "widget": "combo",
+        "placement": "body",
+        "group": "Power"
+      }
+    },
+    "mega_apiary_amps": {
+      "label": "Energy Hatches / Amps",
+      "tooltip": "Total energy hatch amperage supplying the Mega Apiary (scales queen slots and exact voltage tier)",
+      "type": "enum",
+      "option_set": "gt_hatch_amps",
+      "default": "4a",
+      "allowed_if": "!option.is_laser",
+      "ui": {
+        "widget": "combo",
+        "placement": "panel",
+        "group": "Power"
+      }
+    },
+    "mega_apiary_bees": {
+      "label": "Queens Inserted (0 = Full)",
+      "tooltip": "Number of queens of this species inside the Mega Apiary (0 fills all available slots for the hatch tier)",
+      "type": "int",
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "default": 0,
+      "ui": {
+        "widget": "stepper",
+        "placement": "panel",
+        "group": "Apiary"
+      }
+    },
+    "mega_apiary_royal_jelly": {
+      "label": "Royal Jelly Boost (+200%)",
+      "tooltip": "Consume 40 Royal Jelly per queen per 5 s cycle to triple output (3x)",
+      "type": "bool",
+      "default": false,
+      "ui": {
+        "widget": "checkbox",
+        "placement": "panel",
+        "group": "Apiary"
       }
     }
   },
@@ -6163,8 +6668,7 @@
       "unit": "",
       "format": "%.0f",
       "display": [
-        "tooltip",
-        "totals"
+        "tooltip"
       ],
       "aggregate": "sum",
       "split_sign": false,
@@ -6175,8 +6679,7 @@
       "unit": "gibbl",
       "format": "%.4g",
       "display": [
-        "tooltip",
-        "totals"
+        "tooltip"
       ],
       "aggregate": "sum",
       "split_sign": true,
@@ -6189,8 +6692,7 @@
       "unit": "",
       "format": "%.4g",
       "display": [
-        "tooltip",
-        "totals"
+        "tooltip"
       ],
       "aggregate": "sum",
       "split_sign": true,
@@ -6310,7 +6812,28 @@
       "craft_time": "dur_ticks / game.ticks_per_second",
       "output_enabled": "!machine.output_slot_tier_gate || port.min_tier <= tier",
       "input_amount": "port.amount * port.chance",
-      "output_amount": "port.amount * port.chance"
+      "output_amount": "port.amount * port.chance",
+      "icon_param": "voltage_tier",
+      "node_view": {
+        "header_badges": [
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "voltage_tier"
+          },
+          {
+            "kind": "text",
+            "label": "OC",
+            "expr": "oc",
+            "format": "%.0fx",
+            "visible_if": "oc > 0"
+          }
+        ]
+      }
     },
     "gt_steam": {
       "extends": "gt_base",
@@ -6344,7 +6867,21 @@
           "amount": "steam_per_tick * dur_ticks",
           "enabled": "steam_per_tick > 0"
         }
-      ]
+      ],
+      "icon_param": "steam_tier",
+      "node_view": {
+        "header_badges": [
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "steam_tier"
+          }
+        ]
+      }
     },
     "gt_multiblock": {
       "extends": "gt_base",
@@ -6426,7 +6963,27 @@
       "craft_time": "dur_ticks / game.ticks_per_second",
       "output_enabled": "machine.output_slot_limit <= 0 || port.index < machine.output_slot_limit",
       "input_amount": "port.amount * port.chance * final_p",
-      "output_amount": "port.amount * port.chance * final_p"
+      "output_amount": "port.amount * port.chance * final_p",
+      "node_view": {
+        "header_badges": [
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "multi_voltage_tier"
+          },
+          {
+            "kind": "text",
+            "label": "Parallels",
+            "expr": "final_p",
+            "format": "%.0f",
+            "visible_if": "final_p > 1"
+          }
+        ]
+      }
     },
     "gt_coil_multi": {
       "extends": "gt_multiblock",
@@ -6442,8 +6999,8 @@
         "heat_surplus": "if(uses_heat_mech, max(0, machine_heat - recipe.coil_heat), 0)",
         "heat_disc": "if(uses_heat_mech, 0.95 ^ floor(heat_surplus / 900), 1)",
         "heat_oc_cap": "if(uses_heat_mech, floor(heat_surplus / 1800), 0)",
-        "eu_mod": "if(machine.coil_mode == 'oil_cracker', 1 - min(0.1 * (param.heating_coil.tier + 1), 0.5), machine.eu_mod)",
-        "dur_mod": "if(machine.coil_mode == 'pyrolyse', 2 / (1 + param.heating_coil.tier), machine.dur_mod)",
+        "eu_mod": "if(machine.coil_mode == 'oil_cracker', 1 - min(0.1 * (param.heating_coil.tier + 1), 0.5), if(machine.coil_mode == 'large_fluid_extractor', 0.8 * (0.9 ^ param.heating_coil.tier), machine.eu_mod))",
+        "dur_mod": "if(machine.coil_mode == 'pyrolyse', 2 / (1 + param.heating_coil.tier), if(machine.coil_mode == 'large_fluid_extractor', 1 / (1.5 + 0.1 * param.heating_coil.tier), machine.dur_mod))",
         "max_p_machine": "if(machine.coil_mode == 'multi_smelter', 8 * (2 ^ param.heating_coil.tier), if(machine.parallel_per_tier > 0, machine.parallel_per_tier * max(1, eff_tier), machine.max_parallel))",
         "max_batch_p_cap": "if(machine.coil_mode == 'multi_smelter', floor(avail_eut / 4), -1)",
         "eu_in": "if(machine.coil_mode == 'multi_smelter', min(lookup('gt_vp', tier), eu_t_raw), eu_t_raw)"
@@ -6462,7 +7019,34 @@
           "amount": "10 * craft_time",
           "enabled": "machine.coil_mode == 'volcanus'"
         }
-      ]
+      ],
+      "icon_badge": {
+        "param": "heating_coil",
+        "position": "bottom_right"
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "param": "heating_coil"
+          },
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "multi_voltage_tier"
+          },
+          {
+            "kind": "text",
+            "label": "Parallels",
+            "expr": "final_p",
+            "format": "%.0f",
+            "visible_if": "final_p > 1"
+          }
+        ]
+      }
     },
     "gt_exothermic_hearth": {
       "extends": "gt_coil_multi",
@@ -6717,7 +7301,8 @@
       ],
       "craft_time": "dur_ticks / game.ticks_per_second",
       "input_amount": "port.amount * port.chance * final_p",
-      "output_amount": "port.amount * port.chance * final_p"
+      "output_amount": "port.amount * port.chance * final_p",
+      "icon_param": "se_assembler_tier"
     },
     "gt_space_miner": {
       "extends": "gt_base",
@@ -6795,11 +7380,13 @@
           "enabled": "comp_per_s > 0",
           "per_machine": "comp_per_s"
         }
-      }
+      },
+      "icon_param": "se_miner_tier"
     },
     "gt_space_pump": {
       "extends": "gt_base",
       "notes": "Space Elevator Pumping Module Mk-I..Mk-III (TileEntityModulePump.java:L60, L214-L268, L405-L638): fixed 1,966,080 EU/t (VP[9]) per parallel, 20 ticks/batch unit (steady-state rate invariant to batch size).",
+      "icon_param": "se_pump_tier",
       "params": [
         "se_pump_tier",
         "parallel_limit"
@@ -6864,7 +7451,20 @@
       ],
       "craft_time": "eff_cycle_ticks / game.ticks_per_second",
       "input_amount": "port.amount * port.chance * final_p",
-      "output_amount": "port.amount * port.chance * final_p"
+      "output_amount": "port.amount * port.chance * final_p",
+      "node_view": {
+        "header_badges": [
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "multi_voltage_tier"
+          }
+        ]
+      }
     },
     "gt_research_station": {
       "extends": "gt_base",
@@ -6928,7 +7528,17 @@
       ],
       "craft_time": "dur_ticks / game.ticks_per_second",
       "input_amount": "port.amount * port.chance",
-      "output_amount": "port.amount * port.chance"
+      "output_amount": "port.amount * port.chance",
+      "icon_param": "fusion_mk",
+      "node_view": {
+        "header_badges": [],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "fusion_mk"
+          }
+        ]
+      }
     },
     "gt_compact_fusion": {
       "extends": "gt_base",
@@ -6979,7 +7589,24 @@
       ],
       "craft_time": "dur_ticks / game.ticks_per_second",
       "input_amount": "port.amount * port.chance * final_p",
-      "output_amount": "port.amount * port.chance * final_p"
+      "output_amount": "port.amount * port.chance * final_p",
+      "icon_param": "compact_mk",
+      "node_view": {
+        "header_badges": [],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "compact_mk"
+          },
+          {
+            "kind": "text",
+            "label": "Parallels",
+            "expr": "final_p",
+            "format": "%.0f",
+            "visible_if": "final_p > 1"
+          }
+        ]
+      }
     },
     "gt_dtpf": {
       "extends": "gt_coil_multi",
@@ -7335,7 +7962,23 @@
       ],
       "craft_time": "max(1 / game.ticks_per_second, total_eu / (eu_out * game.ticks_per_second))",
       "input_amount": "port.amount * port.chance",
-      "output_amount": "if(port.is_power_out, eu_out * craft_time, port.amount * port.chance)"
+      "output_amount": "if(port.is_power_out, eu_out * craft_time, port.amount * port.chance)",
+      "icon_param": "generator_tier",
+      "node_view": {
+        "header_badges": [],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "generator_tier"
+          },
+          {
+            "kind": "text",
+            "label": "Eff",
+            "expr": "eff_pct",
+            "format": "%.0f%%"
+          }
+        ]
+      }
     },
     "gt_engine_multi": {
       "extends": "gt_base",
@@ -7977,6 +8620,20 @@
           "enabled": "true",
           "value": "nutrients_scaled"
         }
+      },
+      "icon_param": "cm_tier",
+      "node_view": {
+        "header_badges": [
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "crops_planted"
+          }
+        ]
       }
     },
     "cropsnh_industrial_farm": {
@@ -8085,6 +8742,19 @@
           "enabled": "true",
           "value": "nutrients_scaled"
         }
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "crops_planted"
+          }
+        ]
       }
     },
     "gt_eig": {
@@ -8239,7 +8909,16 @@
       ],
       "craft_time": "dur_ticks / game.ticks_per_second",
       "input_amount": "port.amount * port.chance",
-      "output_amount": "port.amount * port.chance"
+      "output_amount": "port.amount * port.chance",
+      "node_view": {
+        "header_badges": [],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "altar_tier"
+          }
+        ]
+      }
     },
     "magic_botania": {
       "extends": "gt_base",
@@ -8290,7 +8969,8 @@
           "amount": "2000",
           "enabled": "true"
         }
-      ]
+      ],
+      "icon_param": "drill_mk"
     },
     "gt_fluid_drill": {
       "extends": "gt_base",
@@ -8317,7 +8997,8 @@
       ],
       "craft_time": "dur_ticks / game.ticks_per_second",
       "input_amount": "port.amount * port.chance",
-      "output_amount": "param.base_chunk_yield * param.active_chunks * speed"
+      "output_amount": "param.base_chunk_yield * param.active_chunks * speed",
+      "icon_param": "oil_drill_mk"
     },
     "gt_inf_fluid_drill": {
       "extends": "gt_base",
@@ -8387,7 +9068,8 @@
           "amount": "1",
           "enabled": "param.noble_gas_boost == 'oganesson'"
         }
-      ]
+      ],
+      "icon_param": "void_miner_mk"
     },
     "gt_eec": {
       "extends": "gt_base",
@@ -8401,7 +9083,7 @@
       ],
       "let": {
         "is_ritual": "param.eec_ritual_mode",
-        "is_inf": "!is_ritual && (recipe.always_infernal || param.eec_infernal)",
+        "is_inf": "!is_ritual && (recipe.always_infernal || (recipe.infernality_allowed && param.eec_infernal))",
         "base_eut": "if(is_ritual, 480, if(is_inf, 15360, 1920))",
         "avail_eut": "param.eec_voltage_tier.v",
         "base_dur": "if(is_ritual, 400, max(55, floor(recipe.mob_max_health / param.eec_weapon_damage * 10)))",
@@ -8420,7 +9102,7 @@
       ],
       "craft_time": "dur_ticks / game.ticks_per_second",
       "input_amount": "port.amount * port.chance",
-      "output_amount": "if(port.is_lootable, port.amount * (port.chance + eff_looting * 0.5) * oc_mult, port.amount * port.chance * oc_mult)",
+      "output_amount": "if(port.is_lootable, port.amount * (port.chance + eff_looting * 0.5) * oc_mult, if(port.looting_chance_per_level > 0, port.amount * eff_looting * port.looting_chance_per_level * oc_mult, port.amount * port.chance * oc_mult))",
       "extra_ports": [
         {
           "id": "eec_xp",
@@ -8436,9 +9118,341 @@
           "amount": "16000",
           "enabled": "is_ritual"
         }
-      ]
+      ],
+      "node_view": {
+        "header_badges": [],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "eec_voltage_tier"
+          },
+          {
+            "kind": "text",
+            "label": "Mult",
+            "expr": "oc_mult",
+            "format": "%.0fx",
+            "visible_if": "oc_mult > 1"
+          }
+        ]
+      }
+    },
+    "forestry_apiary": {
+      "extends": "gt_base",
+      "notes": "Forestry Apiary & Alveary (GTNH ForestryMC Bee.getFinalChance: min(1, 2.8 * (100*c)^0.52 * (p+t)^0.52 * s^0.37 / 100), t=1, 550t bee cycle, pure-bred primary c + secondary c/2 + specialty when jubilant).",
+      "params": [
+        "bee_speed",
+        "apiary_frames",
+        "bee_jubilant"
+      ],
+      "let": {
+        "bee_s": "if(param.bee_speed.speed > 0, param.bee_speed.speed, recipe.bee_default_speed)",
+        "prod_mod": "machine.apiary_base_prod * (2 ^ param.apiary_frames) + 1.0",
+        "t_mod": "1.0",
+        "eu_in": "0"
+      },
+      "craft_time": "550 / game.ticks_per_second",
+      "input_amount": "port.amount * port.chance",
+      "output_amount": "if(port.is_specialty, if(param.bee_jubilant, port.amount * min(1, 2.8 * ((port.chance * 100) ^ 0.52) * ((prod_mod + t_mod) ^ 0.52) * (bee_s ^ 0.37) / 100), 0), port.amount * (min(1, 2.8 * ((port.chance * 100) ^ 0.52) * ((prod_mod + t_mod) ^ 0.52) * (bee_s ^ 0.37) / 100) + min(1, 2.8 * ((port.chance * 50) ^ 0.52) * ((prod_mod + t_mod) ^ 0.52) * (bee_s ^ 0.37) / 100)))"
+    },
+    "gt_industrial_apiary": {
+      "extends": "gt_base",
+      "notes": "GregTech Industrial Apiary (MTEIndustrialApiary.java:L101-L102, L317-L354, L405-L421; GTApiaryUpgrade.java:L22-L39): t=8, prod_mod = upgrade.prod + 1, used_div = 2^accel, EU/t = floor(37 * eu_mult * div) + speed_tier_surcharge.",
+      "params": [
+        "ind_apiary_accel",
+        "ind_apiary_upgrades",
+        "bee_speed",
+        "bee_jubilant"
+      ],
+      "let": {
+        "bee_s": "if(param.bee_speed.speed > 0, param.bee_speed.speed, recipe.bee_default_speed)",
+        "prod_mod": "param.ind_apiary_upgrades.prod + 1.0",
+        "t_mod": "8.0",
+        "used_div": "2 ^ param.ind_apiary_accel",
+        "eu_in": "floor(37 * param.ind_apiary_upgrades.eu_mult * used_div) + if(param.ind_apiary_accel == 0, 0, if(param.ind_apiary_accel == 1, 32, 32 * (4 ^ (param.ind_apiary_accel - 1))))"
+      },
+      "craft_time": "(550 / used_div) / game.ticks_per_second",
+      "input_amount": "port.amount * port.chance",
+      "output_amount": "if(port.is_specialty, if(param.bee_jubilant, port.amount * min(1, 2.8 * ((port.chance * 100) ^ 0.52) * ((prod_mod + t_mod) ^ 0.52) * (bee_s ^ 0.37) / 100), 0), port.amount * (min(1, 2.8 * ((port.chance * 100) ^ 0.52) * ((prod_mod + t_mod) ^ 0.52) * (bee_s ^ 0.37) / 100) + min(1, 2.8 * ((port.chance * 50) ^ 0.52) * ((prod_mod + t_mod) ^ 0.52) * (bee_s ^ 0.37) / 100)))",
+      "node_view": {
+        "header_badges": [],
+        "rows": [
+          {
+            "kind": "text",
+            "label": "Speed",
+            "expr": "used_div",
+            "format": "%.0fx",
+            "visible_if": "used_div > 1"
+          }
+        ]
+      }
+    },
+    "gt_mega_apiary": {
+      "extends": "gt_base",
+      "notes": "KubaTech Mega Apiary (MTEMegaIndustrialApiary.java:L145-L154, L562-L567, L650-L679, L820-L825, L909-L917, L988-L1027): LuV+ energy hatch, 100t (5s) cycle, 64x bee speed, 8 prod upgrades (18.19926784), always jubilant, optional Royal Jelly (+200%, 40/bee).",
+      "params": [
+        "mega_apiary_voltage_tier",
+        "mega_apiary_amps",
+        "mega_apiary_bees",
+        "mega_apiary_royal_jelly",
+        "bee_speed"
+      ],
+      "let": {
+        "bee_s": "if(param.bee_speed.speed > 0, param.bee_speed.speed, recipe.bee_default_speed)",
+        "avail_eut": "param.mega_apiary_voltage_tier.v * param.mega_apiary_amps.amps",
+        "max_slots": "max(1, floor(avail_eut / 32768))",
+        "bees": "if(param.mega_apiary_bees <= 0, max_slots, min(param.mega_apiary_bees, max_slots))",
+        "v_tier_exact": "log(avail_eut / 8, 4)",
+        "prod_mod": "18.19926784",
+        "boosted": "if(param.mega_apiary_royal_jelly, 3.0, 1.0)",
+        "cycles_per_op": "(6400 / 550) * boosted * bees",
+        "eu_in": "floor(32768 * max_slots * 0.99)"
+      },
+      "craft_time": "100 / game.ticks_per_second",
+      "input_amount": "port.amount * port.chance",
+      "output_amount": "if(port.is_specialty, port.amount * cycles_per_op * min(1, 2.8 * ((port.chance * 100) ^ 0.52) * ((prod_mod + v_tier_exact) ^ 0.52) * (bee_s ^ 0.37) / 100), port.amount * cycles_per_op * (min(1, 2.8 * ((port.chance * 100) ^ 0.52) * ((prod_mod + v_tier_exact) ^ 0.52) * (bee_s ^ 0.37) / 100) + min(1, 2.8 * ((port.chance * 50) ^ 0.52) * ((prod_mod + v_tier_exact) ^ 0.52) * (bee_s ^ 0.37) / 100)))",
+      "extra_ports": [
+        {
+          "id": "mega_apiary_royal_jelly",
+          "dir": "in",
+          "resource": "item-forestry-royaljelly",
+          "amount": "40 * bees",
+          "enabled": "param.mega_apiary_royal_jelly"
+        }
+      ],
+      "node_view": {
+        "header_badges": [],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "mega_apiary_voltage_tier"
+          },
+          {
+            "kind": "text",
+            "label": "Queens",
+            "expr": "bees",
+            "format": "%.0f"
+          }
+        ]
+      }
     }
   },
+  "recipe_picker": {
+    "tabs": {
+      "by": "machine"
+    },
+    "filters": [
+      {
+        "id": "max_tier",
+        "label": "Max Tier",
+        "type": "enum",
+        "option_set": "gt_tiers",
+        "allow_none": true,
+        "match": "recipe.min_tier <= option.t"
+      },
+      {
+        "id": "min_tier",
+        "label": "Min Tier",
+        "type": "enum",
+        "option_set": "gt_tiers",
+        "allow_none": true,
+        "match": "recipe.min_tier >= option.t"
+      },
+      {
+        "id": "magic",
+        "label": "Magic",
+        "type": "tristate",
+        "match": "recipe.is_magic"
+      },
+      {
+        "id": "recycling",
+        "label": "Recycling",
+        "type": "tristate",
+        "match": "recipe.is_recycling"
+      }
+    ],
+    "row_meta": [
+      {
+        "label": "EU/t",
+        "expr": "recipe.eut",
+        "format": "%.0f EU/t",
+        "visible_if": "recipe.eut > 0"
+      },
+      {
+        "label": "Heat",
+        "expr": "recipe.coil_heat",
+        "format": "%.0f K",
+        "visible_if": "recipe.coil_heat > 0"
+      },
+      {
+        "label": "LP",
+        "expr": "recipe.altar_lp",
+        "format": "%.0f LP",
+        "visible_if": "recipe.altar_lp > 0"
+      }
+    ],
+    "sorts": [
+      {
+        "id": "eut",
+        "label": "EU/t",
+        "expr": "recipe.eut"
+      },
+      {
+        "id": "min_tier",
+        "label": "Voltage Tier",
+        "expr": "recipe.min_tier"
+      },
+      {
+        "id": "duration",
+        "label": "Duration",
+        "expr": "recipe.time"
+      },
+      {
+        "id": "coil_heat",
+        "label": "Coil Heat",
+        "expr": "recipe.coil_heat"
+      }
+    ]
+  },
+  "totals_sections": [
+    {
+      "kind": "metrics_summary",
+      "title": "Power",
+      "metrics": [
+        "power"
+      ]
+    },
+    {
+      "kind": "resource_balance",
+      "title": "Resource Balance",
+      "show_inputs": true,
+      "show_outputs": true,
+      "show_excess": true
+    },
+    {
+      "kind": "group_breakdown",
+      "title": "Electric Singleblocks",
+      "group_by": [
+        "machine.id",
+        "param.voltage_tier"
+      ],
+      "filter": "is_set(param.voltage_tier)",
+      "count_rounding": "sum_ceil",
+      "row": {
+        "icon": "node_icon",
+        "label": "machine.name",
+        "badge": "param.voltage_tier",
+        "show_exact": true,
+        "show_rounded": true,
+        "inline_metric": "power"
+      },
+      "tooltip": {
+        "metrics": [
+          "power",
+          "pollution"
+        ],
+        "show_nodes": true
+      },
+      "sort": "rounded_desc"
+    },
+    {
+      "kind": "group_breakdown",
+      "title": "Multiblocks",
+      "group_by": [
+        "machine.id",
+        "param.multi_voltage_tier"
+      ],
+      "filter": "is_set(param.multi_voltage_tier)",
+      "count_rounding": "sum_ceil",
+      "row": {
+        "icon": "node_icon",
+        "label": "machine.name",
+        "badge": "param.multi_voltage_tier",
+        "show_exact": true,
+        "show_rounded": true,
+        "inline_metric": "power"
+      },
+      "tooltip": {
+        "metrics": [
+          "power",
+          "pollution",
+          "computation"
+        ],
+        "show_nodes": true
+      },
+      "sort": "rounded_desc"
+    },
+    {
+      "kind": "group_breakdown",
+      "title": "Generators",
+      "group_by": [
+        "machine.id",
+        "param.generator_tier"
+      ],
+      "filter": "is_set(param.generator_tier)",
+      "count_rounding": "sum_ceil",
+      "row": {
+        "icon": "node_icon",
+        "label": "machine.name",
+        "badge": "param.generator_tier",
+        "show_exact": true,
+        "show_rounded": true,
+        "inline_metric": "power"
+      },
+      "tooltip": {
+        "metrics": [
+          "power",
+          "pollution"
+        ],
+        "show_nodes": true
+      },
+      "sort": "rounded_desc"
+    },
+    {
+      "kind": "group_breakdown",
+      "title": "Steam, Magic & Specialized Machines",
+      "group_by": [
+        "machine.id",
+        "param.steam_tier",
+        "param.fusion_mk",
+        "param.compact_mk",
+        "param.drill_mk",
+        "param.oil_drill_mk",
+        "param.void_miner_mk",
+        "param.cm_tier",
+        "param.eig_tier",
+        "param.tgs_tier",
+        "param.eec_voltage_tier",
+        "param.mega_apiary_voltage_tier",
+        "param.se_assembler_tier",
+        "param.se_miner_tier",
+        "param.se_pump_tier",
+        "param.altar_tier"
+      ],
+      "filter": "!is_set(param.voltage_tier) && !is_set(param.multi_voltage_tier) && !is_set(param.generator_tier)",
+      "count_rounding": "sum_ceil",
+      "row": {
+        "icon": "node_icon",
+        "label": "machine.name",
+        "show_exact": true,
+        "show_rounded": true,
+        "inline_metric": "power"
+      },
+      "tooltip": {
+        "metrics": "all",
+        "show_nodes": true
+      },
+      "sort": "rounded_desc"
+    },
+    {
+      "kind": "metrics_summary",
+      "title": "Pollution & Computation",
+      "default_open": false,
+      "metrics": [
+        "pollution",
+        "computation"
+      ]
+    }
+  ],
   "include": [
     "waivers.json",
     "machines.json",
@@ -8450,6 +9464,8 @@
     "resources/items-mods.json",
     "resources/mana.json",
     "resources/power.json",
+    "resources/vis.json",
+    "recipes/apiary.json",
     "recipes/avaritia.json",
     "recipes/blood-magic.json",
     "recipes/botania.json",
@@ -8560,9 +9576,11 @@
     "recipes/gt-solartower.json",
     "recipes/gt-spaceassembler.json",
     "recipes/gt-spacemining.json",
+    "recipes/gt-spacepumping.json",
     "recipes/gt-tc.json",
     "recipes/gt-thermalboiler.json",
     "recipes/gt-thermalcentrifuge.json",
+    "recipes/gt-thtr.json",
     "recipes/gt-transcendentplasmamixerrecipes.json",
     "recipes/gt-treefarm.json",
     "recipes/gt-unpackager.json",
@@ -8577,6 +9595,7 @@
     "recipes/ore-drilling.json",
     "recipes/thaumcraft.json",
     "recipes/thaumcraft-essentia.json",
-    "recipes/thaumcraft-essentia-smelting.json"
+    "recipes/thaumcraft-essentia-smelting.json",
+    "recipes/witchery.json"
   ]
 }

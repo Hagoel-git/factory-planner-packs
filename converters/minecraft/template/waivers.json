@@ -225,6 +225,16 @@
       "rule": "V-W-1",
       "match": "options/void_miner_gases/*",
       "reason": "Void Miner noble gas boost options include an abstract None option and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/bee_speeds/*",
+      "reason": "Bee genetic work speed trait options are text-only dropdown labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/ind_apiary_upgrades/*",
+      "reason": "Industrial Apiary production upgrade presets include an abstract None option and are text-only labels"
     }
   ]
 }
