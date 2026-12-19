@@ -196,5 +196,113 @@
       "craft_time_s": 10000.0,
       "metric_coeffs": { "power": -420.0 }
     }
+  },
+  {
+    "name": "19: gt_small_coal_boiler Small Coal Boiler Bronze (Coal 1600t -> 368s, 120 L/s Steam, 20 gibbl/s)",
+    "recipe": "gt-small-boiler-item-minecraft-coal",
+    "machine": "small-coal-boiler",
+    "globals": { "max_unlocked_tier": "steam", "enable_pollution": true },
+    "params": { "steam_tier": "bronze" },
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 368.0,
+      "inputs": { "fluid-water": 276.0 },
+      "outputs": { "fluid-steam": 44160.0 },
+      "metric_coeffs": { "pollution": 20.0 }
+    }
+  },
+  {
+    "name": "20: gt_small_coal_boiler High Pressure Coal Boiler Steel (Coal 1600t -> 164s, 300 L/s Steam, 30 gibbl/s)",
+    "recipe": "gt-small-boiler-item-minecraft-coal",
+    "machine": "small-coal-boiler",
+    "globals": { "max_unlocked_tier": "steam", "enable_pollution": true },
+    "params": { "steam_tier": "steel" },
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 164.0,
+      "inputs": { "fluid-water": 307.5 },
+      "outputs": { "fluid-steam": 49200.0 },
+      "metric_coeffs": { "pollution": 30.0 }
+    }
+  },
+  {
+    "name": "21: gt_lava_boiler High Pressure Lava Boiler (1000L Lava -> 350s, 600 L/s Steam + 1 Obsidian)",
+    "recipe": "gt-lava-boiler-lava",
+    "machine": "lava-boiler",
+    "globals": { "max_unlocked_tier": "steam", "enable_pollution": true },
+    "params": {},
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 350.0,
+      "inputs": { "fluid-minecraft-lava": 1000.0, "fluid-water": 1312.5 },
+      "outputs": { "fluid-steam": 210000.0, "item-minecraft-obsidian": 1.0 },
+      "metric_coeffs": { "pollution": 20.0 }
+    }
+  },
+  {
+    "name": "22: gt_solar_boiler Simple Solar Boiler Bronze fresh (120 L/s) & calcified (40 L/s)",
+    "recipe": "gt-solar-boiler-water",
+    "machine": "solar-boiler",
+    "globals": { "max_unlocked_tier": "steam" },
+    "params": { "steam_tier": "bronze", "solar_calcified": true },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1.0,
+      "inputs": { "fluid-water": 0.25 },
+      "outputs": { "fluid-steam": 40.0 }
+    }
+  },
+  {
+    "name": "23: gt_solar_boiler Advanced Solar Boiler Steel with Distilled Water (360 L/s, no calcification)",
+    "recipe": "gt-solar-boiler-distilled-water",
+    "machine": "solar-boiler",
+    "globals": { "max_unlocked_tier": "steam" },
+    "params": { "steam_tier": "steel" },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1.0,
+      "inputs": { "fluid-distilled-water": 2.25 },
+      "outputs": { "fluid-steam": 360.0 }
+    }
+  },
+  {
+    "name": "24: rc_boiler Railcraft Solid Boiler 36 LP Charcoal (7,200 L/s Steam, 4.938s/charcoal)",
+    "recipe": "rc-solid-boiler-item-minecraft-coal-1",
+    "machine": "railcraft-solid-boiler",
+    "globals": { "max_unlocked_tier": "steam" },
+    "params": { "rc_boiler_pressure": "lp", "rc_boiler_size": "36" },
+    "machines": 1,
+    "tol": 1e-2,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 4.9383,
+      "inputs": { "fluid-water": 222.222 },
+      "outputs": { "fluid-steam": 35555.556 }
+    }
+  },
+  {
+    "name": "25: rc_boiler Railcraft Liquid Boiler 36 HP Creosote Oil (28,800 L/s Steam, 7.729s per 1000L)",
+    "recipe": "rc-liquid-boiler-fluid-railcraft-creosote",
+    "machine": "railcraft-liquid-boiler",
+    "globals": { "max_unlocked_tier": "steam" },
+    "params": { "rc_boiler_pressure": "hp", "rc_boiler_size": "36" },
+    "machines": 1,
+    "tol": 1e-1,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 7.7295,
+      "inputs": { "fluid-railcraft-creosote": 1000.0, "fluid-water": 1391.304 },
+      "outputs": { "fluid-steam": 222608.696 }
+    }
   }
 ]

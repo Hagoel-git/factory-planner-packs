@@ -20,11 +20,16 @@ if __name__ == "__main__" and __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     from converters.minecraft.convert.extract_crops import extract_cropsnh_recipes, extract_eig_recipes
     from converters.minecraft.convert.extract_special import (
+        extract_bee_recipes,
         extract_eec_recipes,
+        extract_essentia_smelting_recipes,
         extract_fluid_drilling_recipes,
         extract_magic_mod_recipes,
         extract_ore_drilling_recipes,
+        extract_space_pumping_recipes,
+        extract_steam_boiler_recipes,
         extract_thaumcraft_aspects_and_smelting,
+        extract_thtr_recipes,
     )
     from converters.minecraft.convert.filters import apply_bloat_and_cosmetic_filters, merge_duplicate_ports
     from converters.minecraft.convert.ids import (
@@ -44,11 +49,16 @@ if __name__ == "__main__" and __package__ is None:
 else:
     from .extract_crops import extract_cropsnh_recipes, extract_eig_recipes
     from .extract_special import (
+        extract_bee_recipes,
         extract_eec_recipes,
+        extract_essentia_smelting_recipes,
         extract_fluid_drilling_recipes,
         extract_magic_mod_recipes,
         extract_ore_drilling_recipes,
+        extract_space_pumping_recipes,
+        extract_steam_boiler_recipes,
         extract_thaumcraft_aspects_and_smelting,
+        extract_thtr_recipes,
     )
     from .filters import apply_bloat_and_cosmetic_filters, merge_duplicate_ports
     from .ids import (
@@ -236,8 +246,12 @@ def _add_steam_turbine_recipes(registry: ResourceRegistry) -> list[dict[str, Any
 def convert_nesql_recipes(
     nesql: NESQLData,
     registry: ResourceRegistry,
+    aspect_item_to_essentia: dict[str, str] | None = None,
+    aspect_item_to_vis: dict[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Convert all eligible NESQL recipes into intermediate recipe dicts with D9 unification."""
+    aspect_item_to_essentia = aspect_item_to_essentia or {}
+    aspect_item_to_vis = aspect_item_to_vis or {}
     skipped = Counter()
     unmapped_maps = Counter()
     unified_by_sig: dict[str, dict[str, Any]] = {}
@@ -277,7 +291,15 @@ def convert_nesql_recipes(
             iid, sz, choice_tag = registry.resolve_item_group(ig_id)
             if not iid:
                 continue
-            res_id = registry.get_or_register_item(iid)
+            # Wire Thaumcraft aspectrecipeindex inputs directly to essentia-* / vis-* resources
+            if iid in aspect_item_to_essentia:
+                is_arcane = canon_map in ("rt~thaumcraft~crafting~shaped", "rt~thaumcraft~crafting~shapeless")
+                res_id = aspect_item_to_vis.get(iid) if is_arcane else None
+                if not res_id:
+                    res_id = aspect_item_to_essentia[iid]
+                choice_tag = None
+            else:
+                res_id = registry.get_or_register_item(iid)
             if not res_id:
                 continue
             if sz <= 0:
@@ -531,7 +553,10 @@ def convert_nesql_recipes(
         else:
             # Non-GT recipe (Vanilla, Thaumcraft, Avaritia)
             if canon_map == "rt~minecraft~furnace":
-                time_ticks = 200
+                # GT5u FurnaceBackend.java:L41-L42 (4 EU/t, 128t for Electric/Steam/Multi/Godforge furnaces;
+                # vanilla Furnace overrides craft_time to 200t = 10 s in vanilla_station)
+                time_ticks = 128
+                r_attrs["eut"] = 4
             elif canon_map.startswith("rt~thaumcraft~"):
                 time_ticks = 40
                 r_attrs["is_magic"] = True
@@ -708,31 +733,69 @@ def main() -> int:
         return 1
 
     print("[4/7] Converting NESQL recipes + extracting CropsNH, Drills, EEC & Magic...")
-    nesql_recipes, nesql_stats = convert_nesql_recipes(nesql, registry)
+    tc_centrifuge_recipes, aspect_to_essentia_id, aspect_item_to_essentia, aspect_item_to_vis, tc_stats = (
+        extract_thaumcraft_aspects_and_smelting(nesql, registry)
+    )
+    nesql_recipes, nesql_stats = convert_nesql_recipes(
+        nesql,
+        registry,
+        aspect_item_to_essentia=aspect_item_to_essentia,
+        aspect_item_to_vis=aspect_item_to_vis,
+    )
     turbine_recipes = _add_steam_turbine_recipes(registry)
+    steam_boiler_recipes, steam_boiler_stats = extract_steam_boiler_recipes(nesql, registry)
     crops_recipes, crops_stats = extract_cropsnh_recipes(raw_root / "mod-src/CropsNH-2.0.142", nesql, registry)
     eig_recipes = extract_eig_recipes(nesql, registry)
     ore_drill_recipes = extract_ore_drilling_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.277", nesql, registry)
     fluid_drill_recipes = extract_fluid_drilling_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.277", nesql, registry)
-    eec_recipes = extract_eec_recipes(nesql, registry)
-    tc_recipes, _aspect_map, tc_stats = extract_thaumcraft_aspects_and_smelting(nesql, registry)
+    space_pump_recipes = extract_space_pumping_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.277", nesql, registry)
+    thtr_recipes = extract_thtr_recipes(nesql, registry)
+    eec_recipes = extract_eec_recipes(
+        nesql,
+        registry,
+        mobsinfo_dir=raw_root / "config/mobsinfo",
+        eec_dump_path=raw_root / "eec_mob_drops.json",
+    )
+    bee_recipes = extract_bee_recipes(
+        nesql,
+        registry,
+        bees_dump_path=raw_root / "bees_dump.json",
+    )
     magic_recipes, magic_stats = extract_magic_mod_recipes(raw_root / "mod-src", nesql, registry)
 
-    all_recipes = (
+    all_non_smelt = (
         nesql_recipes
         + turbine_recipes
+        + steam_boiler_recipes
         + crops_recipes
         + eig_recipes
         + ore_drill_recipes
         + fluid_drill_recipes
+        + space_pump_recipes
+        + thtr_recipes
         + eec_recipes
-        + tc_recipes
+        + bee_recipes
+        + tc_centrifuge_recipes
         + magic_recipes
     )
-    print(f"      Pre-filter recipes: {len(all_recipes)} (NESQL={len(nesql_recipes)}, CropsNH={len(crops_recipes)}, EIG={len(eig_recipes)}, OreDrill={len(ore_drill_recipes)}, FluidDrill={len(fluid_drill_recipes)}, EEC={len(eec_recipes)}, TC={len(tc_recipes)}, Magic={len(magic_recipes)})")
-
     print("[5/7] Applying D3 combinatorial bloat & D4 cosmetic reachability filters...")
-    filtered_recipes, filter_stats = apply_bloat_and_cosmetic_filters(all_recipes, registry.resources, pinned_ids)
+    filtered_recipes, filter_stats = apply_bloat_and_cosmetic_filters(all_non_smelt, registry.resources, pinned_ids)
+
+    # Emit Essentia Smelting for ALL clean non-NBT ASPECT_ENTRY items reachable in the pack
+    reachable_rids = set(pinned_ids)
+    for r in filtered_recipes:
+        for p in r.get("in", []):
+            reachable_rids.add(p["resource"])
+        for p in r.get("out", []):
+            reachable_rids.add(p["resource"])
+        for s in r.get("setup", []):
+            reachable_rids.add(s)
+    essentia_smelt_recipes = extract_essentia_smelting_recipes(
+        nesql, registry, aspect_to_essentia_id, reachable_rids
+    )
+    tc_stats["essentia_smelting"] = len(essentia_smelt_recipes)
+    filtered_recipes.extend(essentia_smelt_recipes)
+    print(f"      Pre-filter recipes: {len(all_non_smelt) + len(essentia_smelt_recipes)} (NESQL={len(nesql_recipes)}, CropsNH={len(crops_recipes)}, EIG={len(eig_recipes)}, OreDrill={len(ore_drill_recipes)}, FluidDrill={len(fluid_drill_recipes)}, SpacePump={len(space_pump_recipes)}, THTR={len(thtr_recipes)}, EEC={len(eec_recipes)}, Bees={len(bee_recipes)}, TC={len(tc_centrifuge_recipes) + len(essentia_smelt_recipes)}, Magic={len(magic_recipes)})")
 
     # Deduplicate recipe IDs deterministically if any collision occurs across subsystems
     seen_rec_ids: set[str] = set()
@@ -876,11 +939,15 @@ def main() -> int:
         "subsystems": {
             "nesql_recipes_pre_filter": len(nesql_recipes),
             "steam_turbine_recipes": len(turbine_recipes),
+            "steam_boilers": steam_boiler_stats,
             "cropsnh": crops_stats,
             "eig_recipes": len(eig_recipes),
             "ore_drill_recipes": len(ore_drill_recipes),
             "fluid_drill_recipes": len(fluid_drill_recipes),
+            "space_pump_recipes": len(space_pump_recipes),
+            "thtr_recipes": len(thtr_recipes),
             "eec_recipes": len(eec_recipes),
+            "bee_recipes": len(bee_recipes),
             "thaumcraft": tc_stats,
             "magic_mods": magic_stats,
         },
