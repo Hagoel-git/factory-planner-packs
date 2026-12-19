@@ -90,6 +90,32 @@
       "metrics": {
         "power": 30.0,
         "footprint": 9.0
+      },
+      "icon": {
+        "icon_id": "silicon-crucible",
+        "badges": [
+          {
+            "position": "top_right",
+            "param": "overdrive",
+            "option_key": "dome",
+            "label": "2.5x",
+            "color": "#FF9C5A"
+          }
+        ]
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "text": "2.5x",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier"
+          },
+          {
+            "text": "167.5%",
+            "color": "#4ADE80",
+            "tooltip": "Tile placement efficiency bonus"
+          }
+        ]
       }
     }
   },
@@ -170,6 +196,33 @@
       "metrics": {
         "power": 225.0,
         "footprint": 9.0
+      },
+      "icon": {
+        "icon_id": "surge-crucible",
+        "badges": [
+          {
+            "position": "top_right",
+            "param": "overdrive",
+            "option_key": "dome",
+            "label": "2.5x",
+            "color": "#FF9C5A"
+          }
+        ]
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "text": "2.5x",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier"
+          },
+          {
+            "text": "50%",
+            "icon": "resource:heat",
+            "color": "#F59E0B",
+            "tooltip": "Reduced heat supply"
+          }
+        ]
       }
     }
   },
@@ -249,6 +302,13 @@
       "metrics": {
         "power": 30.0,
         "footprint": 9.0
+      },
+      "icon": {
+        "icon_id": "oxidation-chamber",
+        "badges": []
+      },
+      "node_view": {
+        "header_badges": []
       }
     }
   },
@@ -319,6 +379,24 @@
       "metrics": {
         "power": 180.0,
         "footprint": 16.0
+      },
+      "icon": {
+        "icon_id": "blast-drill",
+        "badges": []
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "text": "Boost 3.24x",
+            "color": "#38BDF8",
+            "tooltip": "Optional booster active"
+          },
+          {
+            "text": "12 tiles",
+            "color": "#94A3B8",
+            "tooltip": "Ore tiles covered under drill"
+          }
+        ]
       }
     }
   },
@@ -401,6 +479,20 @@
       "metrics": {
         "power": 60.0,
         "footprint": 9.0
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "text": "Boost 1.6x",
+            "color": "#38BDF8",
+            "tooltip": "Optional booster active"
+          },
+          {
+            "text": "200%",
+            "color": "#4ADE80",
+            "tooltip": "Wall tile efficiency bonus"
+          }
+        ]
       }
     }
   },
@@ -437,6 +529,27 @@
       "metrics": {
         "power": 0.0,
         "footprint": 4.0
+      },
+      "icon": {
+        "icon_id": "reinforced-pump",
+        "badges": [
+          {
+            "position": "bottom_right",
+            "param": "pump_floor",
+            "option_key": "deep-water",
+            "label": "1.5x",
+            "color": "#2B7DE9"
+          }
+        ]
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "text": "3 tiles",
+            "color": "#94A3B8",
+            "tooltip": "Liquid tiles covered under pump"
+          }
+        ]
       }
     }
   },
@@ -820,6 +933,62 @@
           "value": -96.0
         },
         "footprint": 9.0
+      }
+    }
+  },
+  {
+    "name": "water-extractor: salt floor 70% + projector 1.5x shows overdrive corner badge and amber reduced-efficiency badge",
+    "recipe": "water-extractor",
+    "machine": "water-extractor",
+    "params": {
+      "tile_preset": "water-salt",
+      "overdrive": "projector"
+    },
+    "globals": {},
+    "machines": 1.0,
+    "tol": 1e-5,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 0.6666666666666666,
+      "ports": {
+        "out:0": {
+          "active": true,
+          "resource": "water",
+          "amount": 4.62
+        }
+      },
+      "metric_coeffs": {
+        "power": 135.0
+      },
+      "metrics": {
+        "power": 135.0,
+        "footprint": 4.0
+      },
+      "icon": {
+        "icon_id": "water-extractor",
+        "badges": [
+          {
+            "position": "top_right",
+            "param": "overdrive",
+            "option_key": "projector",
+            "label": "1.5x",
+            "color": "#FFD37F"
+          }
+        ]
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "text": "1.5x",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier"
+          },
+          {
+            "text": "70%",
+            "color": "#F59E0B",
+            "tooltip": "Reduced floor efficiency"
+          }
+        ]
       }
     }
   }

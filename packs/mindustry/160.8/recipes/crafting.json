@@ -7,7 +7,10 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 120,
+        "heat_req": 24
       },
       "out": [
         [
@@ -23,7 +26,9 @@
       "time": 80,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 24
       },
       "in": [
         [
@@ -49,7 +54,10 @@
       "time": 33.75,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 120,
+        "heat_req": 40
       },
       "out": [
         [
@@ -75,7 +83,9 @@
       "time": 30,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 42
       },
       "in": [
         [
@@ -97,7 +107,9 @@
       "time": 120,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 60
       },
       "in": [
         [
@@ -123,7 +135,9 @@
       "time": 100,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 80
       },
       "in": [
         {
@@ -148,7 +162,10 @@
       "time": 20,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 120,
+        "heat_req": 20
       },
       "out": [
         [
@@ -174,7 +191,9 @@
       "time": 15,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 240
       },
       "in": [
         [
@@ -216,7 +235,9 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 60
       },
       "in": [
         [
@@ -242,7 +263,8 @@
       "time": 90,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting"
       },
       "in": [
         [
@@ -264,7 +286,9 @@
       "time": 30,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 36
       },
       "in": [
         [
@@ -290,7 +314,9 @@
       "time": 10,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 60
       },
       "in": [
         [
@@ -312,7 +338,9 @@
       "time": 30,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 108
       },
       "in": [
         [
@@ -338,7 +366,10 @@
       "time": 30,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 480,
+        "heat_req": 32
       },
       "out": [
         [
@@ -368,7 +399,9 @@
       "time": 120,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 300
       },
       "in": [
         [
@@ -394,7 +427,9 @@
       "time": 60,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 180
       },
       "in": [
         [
@@ -420,7 +455,9 @@
       "time": 40,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 30
       },
       "in": [
         [
@@ -442,7 +479,9 @@
       "time": 80,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 12
       },
       "in": [
         [
@@ -472,7 +511,9 @@
       "time": 35,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 66
       },
       "in": [
         [
@@ -510,7 +551,9 @@
       "time": 50,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 300
       },
       "in": [
         [
@@ -536,7 +579,9 @@
       "time": 90,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 240
       },
       "in": [
         [
@@ -566,7 +611,9 @@
       "time": 40,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 30
       },
       "in": [
         [
@@ -592,7 +639,9 @@
       "time": 120,
       "attrs": {
         "planet": "both",
-        "is_debug": true
+        "is_debug": true,
+        "group": "crafting",
+        "base_power": 2
       },
       "in": [
         [
@@ -618,7 +667,9 @@
       "time": 20,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 42
       },
       "in": [
         [
@@ -640,7 +691,10 @@
       "time": 45,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 90,
+        "heat_req": 40
       },
       "out": [
         [
@@ -666,7 +720,9 @@
       "time": 75,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "crafting",
+        "base_power": 240
       },
       "in": [
         [

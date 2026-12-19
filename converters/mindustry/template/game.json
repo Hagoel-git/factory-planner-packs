@@ -24,34 +24,42 @@
     "liquid": {
       "label": "Liquid",
       "display_unit": "",
-      "display_scale": 1
+      "display_scale": 1,
+      "color": "#4FA8E8"
     },
     "gas": {
       "label": "Gas",
       "display_unit": "",
-      "display_scale": 1
+      "display_scale": 1,
+      "color": "#B388EB"
     },
     "heat": {
       "label": "Heat",
       "display_unit": "Heat",
       "display_scale": 1,
-      "notes": "Erekir heat flux modeled as a solver resource at /s scale (HeatProducer.java, HeatCrafter.java, VariableReactor.java, v160.8)."
+      "rate_invariant": true,
+      "color": "#FF7A45",
+      "notes": "Erekir heat flux modeled as a rate-invariant solver resource (HeatProducer.java, HeatCrafter.java, VariableReactor.java, v160.8)."
     },
     "unit": {
       "label": "Unit",
       "display_unit": "",
-      "display_scale": 1
+      "display_scale": 1,
+      "color": "#7BE087"
     },
     "payload": {
       "label": "Block Payload",
       "display_unit": "",
-      "display_scale": 1
+      "display_scale": 1,
+      "color": "#A3B1C6"
     },
     "power": {
       "label": "Power",
-      "display_unit": "u",
+      "display_unit": "u/s",
       "display_scale": 1,
-      "notes": "Exact generated power output (u/s when project rate is /s) for 0-port generators (solar-panel, solar-panel-large, thermal-generator) to satisfy V-NUM-4 intuitively."
+      "rate_invariant": true,
+      "color": "#FFD37F",
+      "notes": "Rate-invariant instantaneous power (u/s, Pal.accent #FFD37F) used on 0-port generators (solar-power, thermal-generator) and switchable solver power ports."
     }
   },
   "attributes": {
@@ -142,6 +150,10 @@
       }
     },
     "recipe": {
+      "group": {
+        "type": "string",
+        "default": "crafting"
+      },
       "planet": {
         "type": "string",
         "default": "both"
@@ -149,6 +161,14 @@
       "is_debug": {
         "type": "bool",
         "default": false
+      },
+      "base_power": {
+        "type": "number",
+        "default": 0
+      },
+      "heat_req": {
+        "type": "number",
+        "default": 0
       },
       "hardness": {
         "type": "number",
@@ -194,15 +214,22 @@
       "options": [
         {
           "key": "all",
-          "label": "All (Mixtech)"
+          "label": "All (Mixtech)",
+          "tooltip": "Show blocks and recipes from both Serpulo and Erekir."
         },
         {
           "key": "serpulo",
-          "label": "Serpulo"
+          "label": "Serpulo",
+          "tooltip": "Show Serpulo and shared blocks and recipes.",
+          "badge_label": "Serpulo",
+          "badge_color": "#7457CE"
         },
         {
           "key": "erekir",
-          "label": "Erekir"
+          "label": "Erekir",
+          "tooltip": "Show Erekir and shared blocks and recipes.",
+          "badge_label": "Erekir",
+          "badge_color": "#FF8947"
         }
       ]
     },
@@ -212,15 +239,18 @@
       "options": [
         {
           "key": "metric",
-          "label": "Metric only (Summary & Tooltips)"
+          "label": "Metric only",
+          "tooltip": "Track power in tooltips and Totals without wiring power pins."
         },
         {
           "key": "resource",
-          "label": "Solver resource (Power ports)"
+          "label": "Resource (solver)",
+          "tooltip": "Wire power pins (u/s) so the solver auto-sizes power generators."
         },
         {
           "key": "both",
-          "label": "Both (Ports + Summary metric)"
+          "label": "Both",
+          "tooltip": "Track power metrics and wire power pins (u/s) simultaneously."
         }
       ]
     },
@@ -236,6 +266,8 @@
         {
           "key": "none",
           "label": "None (1.0x)",
+          "tooltip": "No overdrive boost (1.0x speed and power).",
+          "badge_label": "1x",
           "attrs": {
             "mult": 1
           }
@@ -243,6 +275,9 @@
         {
           "key": "projector",
           "label": "Overdrive Projector (1.5x)",
+          "tooltip": "Overdrive Projector: 1.5x speed, continuous liquid flow, and power.",
+          "badge_label": "1.5x",
+          "badge_color": "#FFD37F",
           "attrs": {
             "mult": 1.5
           }
@@ -250,6 +285,9 @@
         {
           "key": "projector-phase",
           "label": "Overdrive Projector + Phase (2.25x)",
+          "tooltip": "Phase-boosted Overdrive Projector: 2.25x speed, continuous liquid flow, and power.",
+          "badge_label": "2.25x",
+          "badge_color": "#F4BA6E",
           "attrs": {
             "mult": 2.25
           }
@@ -257,6 +295,9 @@
         {
           "key": "dome",
           "label": "Overdrive Dome (2.5x)",
+          "tooltip": "Overdrive Dome: 2.5x speed, continuous liquid flow, and power.",
+          "badge_label": "2.5x",
+          "badge_color": "#FF9C5A",
           "attrs": {
             "mult": 2.5
           }
@@ -275,6 +316,9 @@
         {
           "key": "standard",
           "label": "Standard Floor (1.0x)",
+          "tooltip": "Standard shallow liquid floor (1.0x pump speed).",
+          "badge_label": "1x",
+          "badge_color": "#4FA8E8",
           "attrs": {
             "mult": 1
           }
@@ -282,6 +326,9 @@
         {
           "key": "deep-water",
           "label": "Deep Water / Deep Tainted (1.5x)",
+          "tooltip": "Deep Water or Deep Tainted Water floor (1.5x pump speed).",
+          "badge_label": "1.5x",
+          "badge_color": "#2B7DE9",
           "attrs": {
             "mult": 1.5
           }
@@ -289,6 +336,9 @@
         {
           "key": "pooled-cryofluid",
           "label": "Pooled Cryofluid (0.5x)",
+          "tooltip": "Pooled Cryofluid floor (0.5x pump speed).",
+          "badge_label": "0.5x",
+          "badge_color": "#6ECDF5",
           "attrs": {
             "mult": 0.5
           }
@@ -311,6 +361,8 @@
         {
           "key": "crucible-normal",
           "label": "Normal Floor (100%)",
+          "tooltip": "No heat attribute bonus (100% speed and yield).",
+          "badge_label": "100%",
           "attrs": {
             "tile_attr": "heat",
             "eff": 100
@@ -319,6 +371,9 @@
         {
           "key": "crucible-hotrock",
           "label": "Hotrock x9 (167.5%)",
+          "tooltip": "9 Hotrock tiles under Silicon Crucible (167.5% speed and yield).",
+          "badge_label": "167.5%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "heat",
             "eff": 167.5
@@ -327,6 +382,9 @@
         {
           "key": "crucible-magmarock",
           "label": "Magmarock / Slag x9 (200%)",
+          "tooltip": "9 Magmarock or Slag tiles under Silicon Crucible (200% max speed and yield).",
+          "badge_label": "200%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "heat",
             "eff": 200
@@ -335,6 +393,8 @@
         {
           "key": "cultivator-normal",
           "label": "Normal Floor (100%)",
+          "tooltip": "No spore attribute bonus (100% cultivation speed).",
+          "badge_label": "100%",
           "attrs": {
             "tile_attr": "spores",
             "eff": 100
@@ -343,6 +403,9 @@
         {
           "key": "cultivator-darksand-tainted",
           "label": "Darksand Tainted Water x4 (140%)",
+          "tooltip": "4 Darksand Tainted Water tiles under Cultivator (140% speed).",
+          "badge_label": "140%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "spores",
             "eff": 140
@@ -351,6 +414,9 @@
         {
           "key": "cultivator-moss",
           "label": "Moss / Tainted Water x4 (160%)",
+          "tooltip": "4 Moss or Tainted Water tiles under Cultivator (160% speed).",
+          "badge_label": "160%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "spores",
             "eff": 160
@@ -359,6 +425,9 @@
         {
           "key": "cultivator-spore-moss",
           "label": "Spore Moss x4 (220%)",
+          "tooltip": "4 Spore Moss tiles under Cultivator (220% speed).",
+          "badge_label": "220%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "spores",
             "eff": 220
@@ -367,6 +436,8 @@
         {
           "key": "water-normal",
           "label": "Normal Ground (100%)",
+          "tooltip": "Standard ground (100% water extraction).",
+          "badge_label": "100%",
           "attrs": {
             "tile_attr": "water",
             "eff": 100
@@ -375,6 +446,9 @@
         {
           "key": "water-mud",
           "label": "Mud (200%)",
+          "tooltip": "Mud floor (200% water extraction).",
+          "badge_label": "200%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "water",
             "eff": 200
@@ -383,6 +457,9 @@
         {
           "key": "water-ice",
           "label": "Ice / Red Ice (140%)",
+          "tooltip": "Ice or Red Ice floor (140% water extraction).",
+          "badge_label": "140%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "water",
             "eff": 140
@@ -391,6 +468,9 @@
         {
           "key": "water-ice-snow",
           "label": "Ice Snow (130%)",
+          "tooltip": "Ice Snow floor (130% water extraction).",
+          "badge_label": "130%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "water",
             "eff": 130
@@ -399,6 +479,9 @@
         {
           "key": "water-snow",
           "label": "Snow (120%)",
+          "tooltip": "Snow floor (120% water extraction).",
+          "badge_label": "120%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "water",
             "eff": 120
@@ -407,6 +490,9 @@
         {
           "key": "water-grass",
           "label": "Grass (110%)",
+          "tooltip": "Grass floor (110% water extraction).",
+          "badge_label": "110%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "water",
             "eff": 110
@@ -415,6 +501,9 @@
         {
           "key": "water-basalt",
           "label": "Basalt / Char (75%)",
+          "tooltip": "Basalt or Char floor (75% water extraction).",
+          "badge_label": "75%",
+          "badge_color": "#F59E0B",
           "attrs": {
             "tile_attr": "water",
             "eff": 75
@@ -423,6 +512,9 @@
         {
           "key": "water-salt",
           "label": "Salt (70%)",
+          "tooltip": "Salt floor (70% water extraction).",
+          "badge_label": "70%",
+          "badge_color": "#F59E0B",
           "attrs": {
             "tile_attr": "water",
             "eff": 70
@@ -431,6 +523,9 @@
         {
           "key": "water-hotrock",
           "label": "Hotrock (50%)",
+          "tooltip": "Hotrock floor (50% water extraction).",
+          "badge_label": "50%",
+          "badge_color": "#F59E0B",
           "attrs": {
             "tile_attr": "water",
             "eff": 50
@@ -439,6 +534,9 @@
         {
           "key": "water-magmarock",
           "label": "Magmarock (25%)",
+          "tooltip": "Magmarock floor (25% water extraction).",
+          "badge_label": "25%",
+          "badge_color": "#F59E0B",
           "attrs": {
             "tile_attr": "water",
             "eff": 25
@@ -447,6 +545,9 @@
         {
           "key": "oil-shale",
           "label": "Shale (200%)",
+          "tooltip": "Shale floor (200% oil extraction).",
+          "badge_label": "200%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "oil",
             "eff": 200
@@ -455,6 +556,9 @@
         {
           "key": "oil-darksand",
           "label": "Dark Sand (150%)",
+          "tooltip": "Dark Sand floor (150% oil extraction).",
+          "badge_label": "150%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "oil",
             "eff": 150
@@ -463,6 +567,9 @@
         {
           "key": "oil-sand",
           "label": "Sand (70%)",
+          "tooltip": "Sand floor (70% oil extraction).",
+          "badge_label": "70%",
+          "badge_color": "#F59E0B",
           "attrs": {
             "tile_attr": "oil",
             "eff": 70
@@ -471,6 +578,9 @@
         {
           "key": "oil-salt",
           "label": "Salt (30%)",
+          "tooltip": "Salt floor (30% oil extraction).",
+          "badge_label": "30%",
+          "badge_color": "#F59E0B",
           "attrs": {
             "tile_attr": "oil",
             "eff": 30
@@ -479,6 +589,8 @@
         {
           "key": "wall-stone",
           "label": "Stone / Regolith / Rhyolite Wall (100%)",
+          "tooltip": "Standard stone wall (100% sand crushing speed).",
+          "badge_label": "100%",
           "attrs": {
             "tile_attr": "sand",
             "eff": 100
@@ -487,6 +599,9 @@
         {
           "key": "wall-dune",
           "label": "Dune / Sand Wall (200%)",
+          "tooltip": "Dune or Sand wall (200% sand crushing speed).",
+          "badge_label": "200%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "sand",
             "eff": 200
@@ -495,6 +610,9 @@
         {
           "key": "wall-red-yellow",
           "label": "Red / Yellow Stone Wall (150%)",
+          "tooltip": "Red or Yellow Stone wall (150% sand crushing speed).",
+          "badge_label": "150%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "sand",
             "eff": 150
@@ -503,6 +621,9 @@
         {
           "key": "wall-beryllic",
           "label": "Beryllic Stone Wall (120%)",
+          "tooltip": "Beryllic Stone wall (120% sand crushing speed).",
+          "badge_label": "120%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "sand",
             "eff": 120
@@ -511,6 +632,9 @@
         {
           "key": "wall-carbon",
           "label": "Carbon Wall (70%)",
+          "tooltip": "Carbon wall (70% sand crushing speed).",
+          "badge_label": "70%",
+          "badge_color": "#F59E0B",
           "attrs": {
             "tile_attr": "sand",
             "eff": 70
@@ -519,6 +643,9 @@
         {
           "key": "wall-ferric",
           "label": "Ferric Stone Wall (50%)",
+          "tooltip": "Ferric Stone wall (50% sand crushing speed).",
+          "badge_label": "50%",
+          "badge_color": "#F59E0B",
           "attrs": {
             "tile_attr": "sand",
             "eff": 50
@@ -527,6 +654,9 @@
         {
           "key": "thermal-hotrock",
           "label": "Hotrock x4 (200%)",
+          "tooltip": "4 Hotrock tiles under Thermal Generator (200% = 216 u/s).",
+          "badge_label": "200%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "thermal",
             "eff": 200
@@ -535,6 +665,9 @@
         {
           "key": "thermal-magmarock",
           "label": "Magmarock x4 (300%)",
+          "tooltip": "4 Magmarock tiles under Thermal Generator (300% = 324 u/s).",
+          "badge_label": "300%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "thermal",
             "eff": 300
@@ -543,6 +676,9 @@
         {
           "key": "thermal-slag",
           "label": "Molten Slag x4 (340%)",
+          "tooltip": "4 Molten Slag tiles under Thermal Generator (340% = 367.2 u/s).",
+          "badge_label": "340%",
+          "badge_color": "#4ADE80",
           "attrs": {
             "tile_attr": "thermal",
             "eff": 340
@@ -551,6 +687,9 @@
         {
           "key": "custom",
           "label": "Custom / Mixed Tiles...",
+          "tooltip": "Enter a custom placement efficiency percentage for mixed tiles.",
+          "badge_label": "Custom",
+          "badge_color": "#94A3B8",
           "attrs": {
             "tile_attr": "any",
             "eff": 100
@@ -582,14 +721,14 @@
       }
     },
     "power_mode": {
-      "label": "Power modeling",
-      "tooltip": "Track power as a summary metric only (cleaner graph), as an explicit solver resource with power ports on every machine (auto-sizes power plants), or both.",
+      "label": "Power mode",
+      "tooltip": "Display power as a metric, wire it as a solver resource (u/s) to auto-size power generators, or both.",
       "type": "enum",
       "option_set": "power_modes",
       "default": "metric",
       "ui": {
         "widget": "combo",
-        "group": "Scope"
+        "group": "Power"
       }
     },
     "solar_mult": {
@@ -877,11 +1016,18 @@
   },
   "profiles": {
     "mindustry_base": {
-      "notes": "Shared Mindustry 160.8 base profile: planet/debug picker visibility, Overdrive timeScale (BuildingComp.java:delta, PowerGraph.java:100,112), fixed-rate liquid support (ConsumeLiquid.java:31), switchable power resource ports + power metric via global.power_mode, and footprint metric.",
+      "notes": "Shared Mindustry 160.8 base profile: planet/debug picker visibility, Overdrive timeScale (BuildingComp.java:delta, PowerGraph.java:100,112), fixed-rate liquid support (ConsumeLiquid.java:31), switchable power resource ports + power metric via global.power_mode, overdrive icon_badge & header_badges, and footprint metric.",
       "visible_if": "(global.show_debug || !machine.is_debug) && (global.planet == 'all' || machine.planet == 'both' || machine.planet == global.planet)",
       "recipe_visible_if": "(global.show_debug || !recipe.is_debug) && (global.planet == 'all' || recipe.planet == 'both' || recipe.planet == global.planet)",
       "params": [
         "overdrive"
+      ],
+      "icon_badge": [
+        {
+          "param": "overdrive",
+          "position": "top_right",
+          "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+        }
       ],
       "let": {
         "od": "if(machine.can_overdrive, param.overdrive.mult, 1)",
@@ -893,6 +1039,17 @@
       "craft_time": "recipe.time / (machine.speed * od)",
       "input_amount": "if(port.fixed_rate, port.amount * od * craft_time, port.amount * port.chance)",
       "output_amount": "port.amount * port.chance",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.overdrive.mult",
+            "format": "%.3gx",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier",
+            "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+          }
+        ]
+      },
       "extra_ports": [
         {
           "id": "power_in",
@@ -934,7 +1091,32 @@
         "tile_eff": "if(param.tile_preset == 'custom', param.tile_efficiency, param.tile_preset.eff) / 100"
       },
       "craft_time": "recipe.time / (machine.speed * od * tile_eff)",
-      "output_amount": "port.amount * port.chance * if(machine.scales_yield, tile_eff, 1)"
+      "output_amount": "port.amount * port.chance * if(machine.scales_yield, tile_eff, 1)",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.overdrive.mult",
+            "format": "%.3gx",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier",
+            "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+          },
+          {
+            "expr": "tile_eff * 100",
+            "format": "%.4g%%",
+            "color": "#4ADE80",
+            "tooltip": "Tile placement efficiency bonus",
+            "visible_if": "tile_eff > 1"
+          },
+          {
+            "expr": "tile_eff * 100",
+            "format": "%.4g%%",
+            "color": "#F59E0B",
+            "tooltip": "Reduced tile placement efficiency",
+            "visible_if": "tile_eff < 1"
+          }
+        ]
+      }
     },
     "mindustry_heat_crafter": {
       "extends": "mindustry_base",
@@ -947,6 +1129,25 @@
         "supplied_heat": "machine.heat_req * heat_eff"
       },
       "craft_time": "recipe.time / (machine.speed * od * heat_eff)",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.overdrive.mult",
+            "format": "%.3gx",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier",
+            "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+          },
+          {
+            "expr": "param.heat_pct",
+            "format": "%.4g%%",
+            "icon": "resource:heat",
+            "color": "#F59E0B",
+            "tooltip": "Reduced heat supply",
+            "visible_if": "param.heat_pct < 100"
+          }
+        ]
+      },
       "extra_ports": [
         {
           "id": "heat",
@@ -982,6 +1183,31 @@
         "base_time_s": "((machine.drill_time + machine.hardness_mult * recipe.hardness) / dmult) / game.ticks_per_second"
       },
       "craft_time": "base_time_s / (machine.speed * od * tiles * boost)",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.overdrive.mult",
+            "format": "%.3gx",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier",
+            "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+          },
+          {
+            "expr": "machine.boost_mult",
+            "format": "Boost %.3gx",
+            "color": "#38BDF8",
+            "tooltip": "Optional booster active",
+            "visible_if": "param.boosted && machine.boost_rate > 0"
+          },
+          {
+            "expr": "tiles",
+            "format": "%.0f tiles",
+            "color": "#94A3B8",
+            "tooltip": "Ore tiles covered under drill",
+            "visible_if": "tiles < machine.max_tiles"
+          }
+        ]
+      },
       "extra_ports": [
         {
           "id": "liquid",
@@ -1013,6 +1239,38 @@
         "base_time_s": "(machine.drill_time / machine.size) / game.ticks_per_second"
       },
       "craft_time": "base_time_s / (machine.speed * od * tile_eff * boost)",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.overdrive.mult",
+            "format": "%.3gx",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier",
+            "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+          },
+          {
+            "expr": "machine.boost_mult",
+            "format": "Boost %.3gx",
+            "color": "#38BDF8",
+            "tooltip": "Optional booster active",
+            "visible_if": "param.boosted && machine.boost_rate > 0"
+          },
+          {
+            "expr": "tile_eff * 100",
+            "format": "%.4g%%",
+            "color": "#4ADE80",
+            "tooltip": "Wall tile efficiency bonus",
+            "visible_if": "tile_eff > 1"
+          },
+          {
+            "expr": "tile_eff * 100",
+            "format": "%.4g%%",
+            "color": "#F59E0B",
+            "tooltip": "Reduced wall tile efficiency",
+            "visible_if": "tile_eff < 1"
+          }
+        ]
+      },
       "extra_ports": [
         {
           "id": "liquid",
@@ -1038,11 +1296,41 @@
         "pump_tiles_9",
         "pump_floor"
       ],
+      "icon_badge": [
+        {
+          "param": "overdrive",
+          "position": "top_right",
+          "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+        },
+        {
+          "param": "pump_floor",
+          "position": "bottom_right",
+          "visible_if": "param.pump_floor != 'standard'"
+        }
+      ],
       "let": {
         "tiles": "if(machine.max_tiles == 9, param.pump_tiles_9, if(machine.max_tiles == 4, param.pump_tiles_4, 1))",
         "floor_mult": "param.pump_floor.mult"
       },
       "output_amount": "port.amount * port.chance * machine.pump_rate * tiles * floor_mult",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.overdrive.mult",
+            "format": "%.3gx",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier",
+            "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+          },
+          {
+            "expr": "tiles",
+            "format": "%.0f tiles",
+            "color": "#94A3B8",
+            "tooltip": "Liquid tiles covered under pump",
+            "visible_if": "tiles < machine.max_tiles"
+          }
+        ]
+      },
       "extra_ports": [
         {
           "id": "liquid",
@@ -1063,11 +1351,36 @@
       "let": {
         "tile_eff": "if(param.tile_preset == 'custom', param.tile_efficiency, param.tile_preset.eff) / 100"
       },
-      "output_amount": "port.amount * port.chance * tile_eff"
+      "output_amount": "port.amount * port.chance * tile_eff",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.overdrive.mult",
+            "format": "%.3gx",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier",
+            "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+          },
+          {
+            "expr": "tile_eff * 100",
+            "format": "%.4g%%",
+            "color": "#4ADE80",
+            "tooltip": "Floor efficiency bonus",
+            "visible_if": "tile_eff > 1"
+          },
+          {
+            "expr": "tile_eff * 100",
+            "format": "%.4g%%",
+            "color": "#F59E0B",
+            "tooltip": "Reduced floor efficiency",
+            "visible_if": "tile_eff < 1"
+          }
+        ]
+      }
     },
     "mindustry_solar": {
       "extends": "mindustry_base",
-      "notes": "Shared SolarGenerator profile (solar-panel, solar-panel-large; SolarGenerator.java:28-33, PowerGraph.java:100, v160.8). Outputs exact generated power (u/s when project rate is /s) on out:0; native_power_out=true prevents duplicating xout:power_out.",
+      "notes": "Shared SolarGenerator profile (solar-panel, solar-panel-large; SolarGenerator.java:28-33, PowerGraph.java:100, v160.8). Outputs exact generated power (u/s, rate-invariant) on out:0; native_power_out=true prevents duplicating xout:power_out.",
       "let": {
         "net_power": "machine.power * global.solar_mult * od",
         "native_power_out": "true"
@@ -1086,7 +1399,32 @@
         "net_power": "machine.power * tile_eff * od",
         "native_power_out": "true"
       },
-      "output_amount": "abs(machine.power) * tile_eff"
+      "output_amount": "abs(machine.power) * tile_eff",
+      "node_view": {
+        "header_badges": [
+          {
+            "expr": "param.overdrive.mult",
+            "format": "%.3gx",
+            "color": "#FFD37F",
+            "tooltip": "Overdrive speed multiplier",
+            "visible_if": "machine.can_overdrive && param.overdrive != 'none'"
+          },
+          {
+            "expr": "tile_eff * 100",
+            "format": "%.4g%%",
+            "color": "#4ADE80",
+            "tooltip": "Thermal floor efficiency",
+            "visible_if": "tile_eff > 1"
+          },
+          {
+            "expr": "tile_eff * 100",
+            "format": "%.4g%%",
+            "color": "#F59E0B",
+            "tooltip": "Reduced thermal floor efficiency",
+            "visible_if": "tile_eff < 1"
+          }
+        ]
+      }
     },
     "mindustry_unit": {
       "extends": "mindustry_base",
@@ -1097,5 +1435,277 @@
       "craft_time": "recipe.time / (machine.speed * od * global.unit_build_speed)",
       "input_amount": "if(port.no_cost_scale, port.amount * port.chance, if(port.fixed_rate, port.amount * od * craft_time * global.unit_cost_mult, port.amount * port.chance * global.unit_cost_mult))"
     }
-  }
+  },
+  "recipe_picker": {
+    "tabs": {
+      "custom": [
+        {
+          "id": "crafting",
+          "label": "Crafting",
+          "icon_machine": "silicon-smelter",
+          "match": "recipe.group == 'crafting'"
+        },
+        {
+          "id": "extraction",
+          "label": "Extraction",
+          "icon_machine": "laser-drill",
+          "match": "recipe.group == 'extraction'"
+        },
+        {
+          "id": "heat",
+          "label": "Heat",
+          "icon_machine": "electric-heater",
+          "match": "recipe.group == 'heat'"
+        },
+        {
+          "id": "power",
+          "label": "Power",
+          "icon_machine": "impact-reactor",
+          "match": "recipe.group == 'power'"
+        },
+        {
+          "id": "units",
+          "label": "Units",
+          "icon_machine": "ground-factory",
+          "match": "recipe.group == 'units'"
+        }
+      ]
+    },
+    "filters": [
+      {
+        "id": "planet",
+        "label": "Planet",
+        "type": "enum",
+        "option_set": "planets",
+        "allow_none": true,
+        "match": "option.key == 'all' || recipe.planet == 'both' || recipe.planet == option.key"
+      },
+      {
+        "id": "needs_heat",
+        "label": "Needs Heat",
+        "type": "tristate",
+        "match": "recipe.heat_req > 0"
+      }
+    ],
+    "row_meta": [
+      {
+        "expr": "'Serpulo'",
+        "visible_if": "global.planet == 'all' && recipe.planet == 'serpulo'"
+      },
+      {
+        "expr": "'Erekir'",
+        "visible_if": "global.planet == 'all' && recipe.planet == 'erekir'"
+      },
+      {
+        "label": "Gen",
+        "expr": "-recipe.base_power",
+        "format": "%.0f u/s",
+        "visible_if": "recipe.base_power < 0"
+      },
+      {
+        "label": "Power",
+        "expr": "recipe.base_power",
+        "format": "%.0f u/s",
+        "visible_if": "recipe.base_power > 0"
+      },
+      {
+        "label": "Heat",
+        "expr": "recipe.heat_req",
+        "format": "%.0f",
+        "visible_if": "recipe.heat_req > 0"
+      },
+      {
+        "label": "Hardness",
+        "expr": "recipe.hardness",
+        "format": "%.0f",
+        "visible_if": "recipe.hardness > 0"
+      },
+      {
+        "expr": "'Debug'",
+        "visible_if": "recipe.is_debug"
+      }
+    ],
+    "sorts": [
+      {
+        "id": "power_gen",
+        "label": "Power output",
+        "expr": "-recipe.base_power"
+      },
+      {
+        "id": "power_draw",
+        "label": "Power draw",
+        "expr": "recipe.base_power"
+      },
+      {
+        "id": "heat_req",
+        "label": "Heat required",
+        "expr": "recipe.heat_req"
+      },
+      {
+        "id": "duration",
+        "label": "Craft time",
+        "expr": "recipe.time"
+      }
+    ]
+  },
+  "totals_sections": [
+    {
+      "kind": "metrics_summary",
+      "title": "Factory Metrics"
+    },
+    {
+      "kind": "resource_balance",
+      "title": "Items Balance",
+      "resource_kinds": [
+        "item"
+      ],
+      "show_inputs": true,
+      "show_outputs": true,
+      "show_excess": true
+    },
+    {
+      "kind": "resource_balance",
+      "title": "Liquids & Gases Balance",
+      "resource_kinds": [
+        "liquid",
+        "gas"
+      ],
+      "show_inputs": true,
+      "show_outputs": true,
+      "show_excess": true
+    },
+    {
+      "kind": "resource_balance",
+      "title": "Heat Balance",
+      "default_open": true,
+      "visible_if": "global.planet != 'serpulo'",
+      "resource_kinds": [
+        "heat"
+      ],
+      "show_inputs": true,
+      "show_outputs": true,
+      "show_excess": true
+    },
+    {
+      "kind": "resource_balance",
+      "title": "Units & Payloads",
+      "resource_kinds": [
+        "unit",
+        "payload"
+      ],
+      "show_inputs": true,
+      "show_outputs": true,
+      "show_excess": true
+    },
+    {
+      "kind": "resource_balance",
+      "title": "Power Balance",
+      "default_open": true,
+      "visible_if": "global.power_mode != 'metric'",
+      "resource_kinds": [
+        "power"
+      ],
+      "show_inputs": true,
+      "show_outputs": true,
+      "show_excess": true
+    },
+    {
+      "kind": "group_breakdown",
+      "title": "Buildings",
+      "group_by": [
+        "machine.id"
+      ],
+      "filter": "true",
+      "count_rounding": "sum_ceil",
+      "row": {
+        "icon": "node_icon",
+        "label": "machine.name",
+        "show_exact": true,
+        "show_rounded": true,
+        "inline_metric": "power"
+      },
+      "tooltip": {
+        "metrics": "all",
+        "show_nodes": true
+      },
+      "sort": "rounded_desc"
+    }
+  ],
+  "panels": [
+    {
+      "id": "boosts_and_placement",
+      "title": "Boosts, Heat & Placement",
+      "default_open": false,
+      "sections": [
+        {
+          "kind": "node_list",
+          "title": "Overdriven Buildings",
+          "filter": "machine.can_overdrive && is_set(param.overdrive) && param.overdrive != 'none'",
+          "columns": [
+            "machine_count",
+            "param.overdrive",
+            "power",
+            "footprint"
+          ]
+        },
+        {
+          "kind": "node_list",
+          "title": "Boosted Extractors",
+          "filter": "is_set(param.boosted) && param.boosted",
+          "columns": [
+            "machine_count",
+            "power",
+            "footprint"
+          ]
+        },
+        {
+          "kind": "node_list",
+          "title": "Heat-Powered Buildings",
+          "visible_if": "global.planet != 'serpulo'",
+          "filter": "machine.heat_req > 0",
+          "columns": [
+            "machine_count",
+            "param.heat_pct",
+            "power",
+            "footprint"
+          ]
+        },
+        {
+          "kind": "group_breakdown",
+          "title": "Tile-Dependent Placements",
+          "group_by": [
+            "machine.id",
+            "param.tile_preset"
+          ],
+          "filter": "is_set(param.tile_preset)",
+          "count_rounding": "sum_ceil",
+          "row": {
+            "icon": "node_icon",
+            "label": "machine.name",
+            "badge": "param.tile_preset",
+            "show_exact": true,
+            "show_rounded": true,
+            "inline_metric": "power"
+          },
+          "tooltip": {
+            "metrics": "all",
+            "show_nodes": true
+          },
+          "sort": "rounded_desc"
+        },
+        {
+          "kind": "globals_group",
+          "title": "Map Rules & Scope",
+          "default_open": false,
+          "globals": [
+            "planet",
+            "power_mode",
+            "solar_mult",
+            "unit_build_speed",
+            "unit_cost_mult"
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -7,7 +7,8 @@ Reads authentic game assets from:
   - raw/mindustry/heat-unit.png (Mindustry heat icon provided in raw/mindustry/)
   - packs/mindustry/160.8/{resources,machines}.json
 
-Writes resized/composited square PNGs (<= 64x64, V-ICON-1 compliant) into:
+Writes resized/composited square PNGs (<= 64x64 for resources/options,
+<= 128x128 for machines, V-ICON-1 compliant) into:
   - .tmp_icons/mindustry/160.8/{resources,machines,options}/
 
 Uses Python 3 stdlib + system ImageMagick (`magick`). Never fabricates dummy PNGs;
@@ -108,8 +109,8 @@ def png_dimensions(path: Path) -> tuple[int, int]:
     return struct.unpack(">II", hdr[16:24])
 
 
-def build_square_png(magick_bin: str, layers: list[Path], out_path: Path) -> None:
-    """Composite layers centered on a transparent square canvas, area-downscale to <= 64x64, strip metadata."""
+def build_square_png(magick_bin: str, layers: list[Path], out_path: Path, max_size: int = 64) -> None:
+    """Composite layers centered on a transparent square canvas, area-downscale to <= max_size, strip metadata."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     max_w = 0
     max_h = 0
@@ -118,12 +119,12 @@ def build_square_png(magick_bin: str, layers: list[Path], out_path: Path) -> Non
         max_w = max(max_w, w)
         max_h = max(max_h, h)
     canvas = max(max_w, max_h)
-    target = min(canvas, 64)
+    target = min(canvas, max_size)
 
     cmd: list[str] = [magick_bin, "-size", f"{canvas}x{canvas}", "xc:none"]
     for lp in layers:
         cmd.extend([str(lp), "-gravity", "center", "-compose", "over", "-composite"])
-    if canvas > 64:
+    if canvas > max_size:
         cmd.extend(["-filter", "Box", "-resize", f"{target}x{target}!"])
     cmd.extend(["-strip", "-define", "png:exclude-chunk=date,time", f"PNG32:{out_path}"])
     subprocess.run(cmd, check=True)
@@ -205,7 +206,7 @@ def main() -> int:
         build_square_png(magick_bin, [src], out_path)
         counts["resources"] += 1
 
-    # 2. Machine icons (with authentic multi-layer compositing)
+    # 2. Machine icons (with authentic multi-layer compositing, up to 128x128)
     for m in machines:
         mid = m["id"]
         suffixes = BLOCK_LAYER_STACKS.get(mid, [""])
@@ -215,7 +216,7 @@ def main() -> int:
             if key not in blocks_map:
                 raise RuntimeError(f"Missing layer sprite {key!r} for machine {mid!r}")
             layers.append(blocks_map[key])
-        build_square_png(magick_bin, layers, OUT_ICONS / "machines" / f"{mid}.png")
+        build_square_png(magick_bin, layers, OUT_ICONS / "machines" / f"{mid}.png", max_size=128)
         counts["machines"] += 1
 
     # 3. Authentic option icons for overdrive_tiers (projector, projector-phase, dome)

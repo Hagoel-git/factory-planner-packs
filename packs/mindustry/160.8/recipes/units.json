@@ -7,7 +7,9 @@
       "time": 600,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 180
       },
       "in": [
         {
@@ -40,7 +42,9 @@
       "time": 600,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 180
       },
       "in": [
         {
@@ -73,7 +77,9 @@
       "time": 600,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 180
       },
       "in": [
         {
@@ -106,7 +112,9 @@
       "time": 600,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 180
       },
       "in": [
         {
@@ -139,7 +147,9 @@
       "time": 600,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 180
       },
       "in": [
         {
@@ -172,7 +182,9 @@
       "time": 600,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 180
       },
       "in": [
         {
@@ -205,7 +217,9 @@
       "time": 600,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 180
       },
       "in": [
         {
@@ -238,7 +252,9 @@
       "time": 900,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 72
       },
       "in": [
         [
@@ -260,7 +276,9 @@
       "time": 2100,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 72
       },
       "in": [
         [
@@ -286,7 +304,9 @@
       "time": 144,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 150
       },
       "in": [
         [
@@ -308,7 +328,9 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 150
       },
       "in": [
         [
@@ -334,7 +356,9 @@
       "time": 180,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 150
       },
       "in": [
         [
@@ -356,7 +380,9 @@
       "time": 5400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 780
       },
       "in": [
         {
@@ -400,7 +426,9 @@
       "time": 5400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 780
       },
       "in": [
         {
@@ -444,7 +472,9 @@
       "time": 5400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 780
       },
       "in": [
         {
@@ -488,7 +518,9 @@
       "time": 5400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 780
       },
       "in": [
         {
@@ -532,7 +564,9 @@
       "time": 5400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 780
       },
       "in": [
         {
@@ -576,7 +610,9 @@
       "time": 5400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 780
       },
       "in": [
         {
@@ -620,7 +656,9 @@
       "time": 5400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 780
       },
       "in": [
         {
@@ -664,7 +702,9 @@
       "time": 600,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 72
       },
       "in": [
         [
@@ -690,7 +730,9 @@
       "time": 900,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 72
       },
       "in": [
         [
@@ -716,7 +758,9 @@
       "time": 2400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 72
       },
       "in": [
         [
@@ -747,7 +791,9 @@
       "attrs": {
         "planet": "erekir",
         "is_debug": false,
-        "extra_power": 210
+        "extra_power": 210,
+        "group": "units",
+        "base_power": 390
       },
       "in": [
         [
@@ -780,7 +826,9 @@
       "time": 4200,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 180
       },
       "in": [
         [
@@ -813,7 +861,9 @@
       "time": 2400,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 90
       },
       "in": [
         [
@@ -839,7 +889,9 @@
       "time": 2700,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 150
       },
       "in": [
         {
@@ -879,7 +931,9 @@
       "time": 1800,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 360
       },
       "in": [
         {
@@ -916,7 +970,9 @@
       "time": 1800,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 360
       },
       "in": [
         {
@@ -953,7 +1009,9 @@
       "time": 1800,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 360
       },
       "in": [
         {
@@ -990,7 +1048,9 @@
       "time": 1800,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 360
       },
       "in": [
         {
@@ -1027,7 +1087,9 @@
       "time": 1800,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 360
       },
       "in": [
         {
@@ -1064,7 +1126,9 @@
       "time": 1800,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 360
       },
       "in": [
         {
@@ -1101,7 +1165,9 @@
       "time": 1800,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 360
       },
       "in": [
         {
@@ -1138,7 +1204,9 @@
       "time": 2100,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 72
       },
       "in": [
         [
@@ -1164,7 +1232,9 @@
       "time": 2700,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 72
       },
       "in": [
         [
@@ -1190,7 +1260,9 @@
       "time": 3600,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 270
       },
       "in": [
         {
@@ -1230,7 +1302,9 @@
       "time": 3600,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 270
       },
       "in": [
         {
@@ -1270,7 +1344,9 @@
       "time": 3600,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 270
       },
       "in": [
         {
@@ -1311,7 +1387,9 @@
       "attrs": {
         "planet": "erekir",
         "is_debug": false,
-        "extra_power": 210
+        "extra_power": 210,
+        "group": "units",
+        "base_power": 360
       },
       "in": [
         [
@@ -1344,7 +1422,9 @@
       "time": 3600,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 150
       },
       "in": [
         [
@@ -1377,7 +1457,9 @@
       "time": 2400,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 90
       },
       "in": [
         [
@@ -1403,7 +1485,9 @@
       "time": 3000,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 150
       },
       "in": [
         {
@@ -1444,7 +1528,9 @@
       "attrs": {
         "planet": "erekir",
         "is_debug": false,
-        "extra_power": 210
+        "extra_power": 210,
+        "group": "units",
+        "base_power": 360
       },
       "in": [
         [
@@ -1477,7 +1563,9 @@
       "time": 3000,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 150
       },
       "in": [
         [
@@ -1510,7 +1598,9 @@
       "time": 2100,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 90
       },
       "in": [
         [
@@ -1536,7 +1626,9 @@
       "time": 1800,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 180
       },
       "in": [
         {
@@ -1576,7 +1668,9 @@
       "time": 14400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 1500
       },
       "in": [
         {
@@ -1624,7 +1718,9 @@
       "time": 14400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 1500
       },
       "in": [
         {
@@ -1672,7 +1768,9 @@
       "time": 14400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 1500
       },
       "in": [
         {
@@ -1720,7 +1818,9 @@
       "time": 14400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 1500
       },
       "in": [
         {
@@ -1768,7 +1868,9 @@
       "time": 14400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 1500
       },
       "in": [
         {
@@ -1816,7 +1918,9 @@
       "time": 14400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 1500
       },
       "in": [
         {
@@ -1864,7 +1968,9 @@
       "time": 14400,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "units",
+        "base_power": 1500
       },
       "in": [
         {

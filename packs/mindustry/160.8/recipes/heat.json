@@ -7,7 +7,9 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "heat",
+        "base_power": 100
       },
       "out": [
         [
@@ -23,7 +25,8 @@
       "time": 600,
       "attrs": {
         "planet": "both",
-        "is_debug": true
+        "is_debug": true,
+        "group": "heat"
       },
       "out": [
         [
@@ -53,7 +56,9 @@
       "time": 120,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "heat",
+        "base_power": 30
       },
       "out": [
         [
@@ -83,7 +88,8 @@
       "time": 480,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "heat"
       },
       "out": [
         [
@@ -105,7 +111,8 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "heat"
       },
       "out": [
         [

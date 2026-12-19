@@ -1742,6 +1742,33 @@ def main() -> int:
             "out": [make_short_port("power", 1.0)],
         })
 
+    # 3c. Enrich recipes with picker metadata (group, base_power, heat_req)
+    machines_by_cat: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    machines_by_id: dict[str, dict[str, Any]] = {}
+    for m in machines:
+        machines_by_id[m["id"]] = m
+        for cat in m.get("categories", []):
+            machines_by_cat[cat].append(m)
+
+    for shard_name, shard_recs in recipes_by_shard.items():
+        for rec in shard_recs:
+            rec_attrs = rec.setdefault("attrs", {})
+            rec_attrs["group"] = shard_name
+            if "category" in rec:
+                compat_macs = machines_by_cat.get(rec["category"], [])
+            else:
+                compat_macs = [machines_by_id[mid] for mid in rec.get("machines", []) if mid in machines_by_id]
+            if len(compat_macs) == 1:
+                m_attrs = compat_macs[0].get("attrs", {})
+                pmult = float(rec_attrs.get("power_mult", 1))
+                epwr = float(rec_attrs.get("extra_power", 0))
+                bpwr = clean_num(float(m_attrs.get("power", 0)) * pmult + epwr)
+                if bpwr != 0:
+                    rec_attrs["base_power"] = bpwr
+                hreq = clean_num(float(m_attrs.get("heat_req", 0)))
+                if hreq > 0:
+                    rec_attrs["heat_req"] = hreq
+
     # 4. Collect all referenced resources and prune unused ones (V-W-2)
     referenced_resources: set[str] = set()
     for shard_recs in recipes_by_shard.values():

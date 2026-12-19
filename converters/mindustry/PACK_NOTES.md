@@ -1,14 +1,14 @@
 # Mindustry (160.8) — Factory Planner GameData v4 Pack Notes
 
 ## 1. Status
-- **Current Phase:** Phase 6 — Complete & Verified (ready for in-app testing)
-- **Last Verified:** 2026-11-23
+- **Current Phase:** Phase 6 — Complete & Verified (v0.13.0 schema upgrade complete, ready for in-app testing)
+- **Last Verified:** `gamedata_tool 0.13.0 (schema_version 4)` (2026-12-19)
   - `gamedata_tool validate packs/mindustry/160.8 --no-icons --werror --json`: **PASS** (`0` errors, `0` warnings)
   - `gamedata_tool validate packs/mindustry/160.8 --werror --json` (with `icons.pak`): **PASS** (`0` errors, `0` warnings, `41` intentional text-only option `V-W-1` waivers)
-  - `gamedata_tool eval packs/mindustry/160.8 --cases converters/mindustry/cases --json`: **21/21 PASS**
+  - `gamedata_tool eval packs/mindustry/160.8 --cases converters/mindustry/cases --json`: **22/22 PASS**
   - `gamedata_tool check-icons packs/mindustry/160.8 --from .tmp_icons/mindustry/160.8 --werror --json`: **PASS** (`170` present — 100% of resources & machines, `0` missing, `41` waived text-only options, `0` invalid, `0` unreferenced, `pak_stale: false`)
-  - `gamedata_tool pack-icons packs/mindustry/160.8 --from .tmp_icons/mindustry/160.8 --verify --json`: **PASS** (`170` icons, byte-verified)
-  - `gamedata_tool stats packs/mindustry/160.8 --timing --repeat 5 --json`: **~39–46 ms** median total load (`125` recipes, `80` machines, `87` resources)
+  - `gamedata_tool pack-icons packs/mindustry/160.8 --from .tmp_icons/mindustry/160.8 --verify --json`: **PASS** (`170` icons, 358,209 bytes, byte-verified; machines preserved up to 128×128)
+  - `gamedata_tool stats packs/mindustry/160.8 --timing --repeat 5`: **~43 ms** median total load (`125` recipes, `80` machines, `87` resources)
   - Determinism check: 2 consecutive runs of `convert.py` produced **byte-identical** SHA-256 hashes across all 9 JSON files.
 
 ## 2. Package Metadata
@@ -41,6 +41,13 @@
   - Replaced `1/s` `power-marker` with canonical `power` resource (`kind: "power"`, `display_unit: "u"`) outputting exact generated power on `solar-power` & `thermal-generator`, and added Project Global `power_mode` (`metric` [default] / `resource` / `both`) controlling `xin:power_in`, `xout:power_out`, and `metrics.power.enabled` across all profiles via inherited `let.net_power` and `let.native_power_out`.
   - Added authentic icons for both `heat` (`raw/mindustry/heat-unit.png`) and `power` (official `Iconc.power` `\ue810` glyph rendered from `core/assets/fonts/icon.ttf` in `Pal.accent #ffd37f`), bringing resource & machine icon coverage to 100% (`87/87` resources, `80/80` machines).
   - Rewrote all UI `"tooltip"` strings to plain player-friendly language (keeping Java source file/line citations strictly in `"notes"` and this document).
+- **0.13.0 Schema Upgrade (2026-12-19):**
+  - **Resource kind colors & `rate_invariant` Heat/Power:** Added `#RRGGBB` socket/wire colors for `liquid` (`#4FA8E8`), `gas` (`#B388EB`), `heat` (`#FF7A45`), `unit` (`#7BE087`), `payload` (`#A3B1C6`), and `power` (`#FFD37F`, `Pal.accent`). Enabled `rate_invariant: true` on both `heat` (`display_unit: "Heat"`) and `power` (`display_unit: "u/s"`) so changing project display rate (`/tick`, `/s`, `/min`, `/h`) never scales or suffixes instantaneous Heat or Power values.
+  - **Option tooltips & badge styles:** Added player-facing `tooltip`, `badge_label`, and `badge_color` across `planets`, `power_modes`, `overdrive_tiers`, `pump_floors`, and `tile_presets`; grouped `power_mode` under `"Power"`.
+  - **Corner `icon_badge` & `node_view.header_badges`:** Added conditional `top_right` Overdrive `icon_badge` on `mindustry_base` (only visible when `machine.can_overdrive && param.overdrive != 'none'`) plus `bottom_right` `pump_floor` badge on `mindustry_pump` (when non-standard). Added non-default `node_view.header_badges` (badges only, clean node bodies) for Overdrive multiplier, reduced Heat supply (`resource:heat` icon), Booster multiplier, partial Drill/Pump tile counts, and Floor/Wall efficiency bonuses/penalties.
+  - **Declarative `recipe_picker`:** Emitted `recipe.group`, `recipe.base_power`, and `recipe.heat_req` in `convert.py`. Replaced default 80-machine tabs with 5 custom domain tabs (`Crafting`, `Extraction`, `Heat`, `Power`, `Units`), added `Planet` (`enum`) and `Needs Heat` (`tristate`) filters, 7 compact `row_meta` badges (planet in Mixtech, Gen/Power u/s, Heat, Ore Hardness, Debug), and 4 custom sorts (`Power output`, `Power draw`, `Heat required`, `Craft time`).
+  - **Custom `totals_sections` & `panels`:** Split Totals balance into Items, Liquids & Gases, Heat (`visible_if: "global.planet != 'serpulo'"`), Units & Payloads, and Power (`visible_if: "global.power_mode != 'metric'"`), added `inline_metric: "power"` to Buildings breakdown, and added a dockable `Boosts, Heat & Placement` panel (`boosts_and_placement`) listing Overdriven Buildings, Boosted Extractors, Heat-Powered Buildings, Tile-Dependent Placements, and Map Rules & Scope.
+  - **128×128 machine icons:** Updated `build_icons.py` to preserve machine sprites up to 128×128 (pixel-perfect 96×96 and 128×128 for 3×3/4×4 blocks and sharp 128×128 downscales for 5×5–9×9 blocks) while keeping resources/options at ≤ 64×64.
 
 ## 5. Formulas & Sources Table
 
@@ -74,7 +81,7 @@ python3 converters/mindustry/convert/convert.py
 # 2. Validate JSON & schema (CI / no-icons mode)
 gamedata_tool validate packs/mindustry/160.8 --no-icons --werror
 
-# 3. Run all 17 hand-verified eval regression cases
+# 3. Run all 22 hand-verified eval regression cases
 gamedata_tool eval packs/mindustry/160.8 --cases converters/mindustry/cases
 
 # 4. Measure entity counts and load timing
@@ -104,4 +111,3 @@ gamedata_tool validate    packs/mindustry/160.8 --werror
   - Standalone `overdrive-projector` / `overdrive-dome` upkeep nodes deferred (modeled via per-node `overdrive` parameter).
   - `thorium-reactor` models safe steady-state cooled operation (`heat = 0`, 0 heat output); intentional undercooling for Mixtech heat output is non-linear/meltdown-prone and deferred.
   - Erekir ambient `Attribute.heat.env() = 0.8` (`Planets.java:72`) is not auto-added for Serpulo heat-attribute blocks placed in Mixtech; users can enter any custom mixed/ambient efficiency `%` via `tile_preset = Custom / Mixed Tiles...`.
-  - Because Erekir `heat` is modeled as a solver resource at `/s` scale, switching the project display rate unit away from `/s` (e.g. to `/min`) scales displayed Heat numbers by 60×.

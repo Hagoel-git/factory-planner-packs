@@ -11,7 +11,8 @@
       "attrs": {
         "planet": "erekir",
         "is_debug": false,
-        "hardness": 3
+        "hardness": 3,
+        "group": "extraction"
       },
       "out": [
         [
@@ -31,7 +32,8 @@
       "attrs": {
         "planet": "erekir",
         "is_debug": false,
-        "hardness": 0
+        "hardness": 0,
+        "group": "extraction"
       },
       "out": [
         [
@@ -50,7 +52,9 @@
       "attrs": {
         "planet": "erekir",
         "is_debug": false,
-        "hardness": 4
+        "hardness": 4,
+        "group": "extraction",
+        "base_power": 48
       },
       "out": [
         [
@@ -69,7 +73,9 @@
       "attrs": {
         "planet": "erekir",
         "is_debug": false,
-        "hardness": 5
+        "hardness": 5,
+        "group": "extraction",
+        "base_power": 48
       },
       "out": [
         [
@@ -85,7 +91,8 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "extraction"
       },
       "out": [
         [
@@ -109,7 +116,8 @@
         "planet": "erekir",
         "is_debug": false,
         "hardness": 3,
-        "is_beryllium": true
+        "is_beryllium": true,
+        "group": "extraction"
       },
       "out": [
         [
@@ -133,7 +141,8 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "hardness": 2
+        "hardness": 2,
+        "group": "extraction"
       },
       "out": [
         [
@@ -157,7 +166,8 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "hardness": 1
+        "hardness": 1,
+        "group": "extraction"
       },
       "out": [
         [
@@ -181,7 +191,8 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "hardness": 1
+        "hardness": 1,
+        "group": "extraction"
       },
       "out": [
         [
@@ -205,7 +216,8 @@
       "attrs": {
         "planet": "both",
         "is_debug": false,
-        "hardness": 0
+        "hardness": 0,
+        "group": "extraction"
       },
       "out": [
         [
@@ -229,7 +241,8 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "hardness": 0
+        "hardness": 0,
+        "group": "extraction"
       },
       "out": [
         [
@@ -250,7 +263,8 @@
       "attrs": {
         "planet": "both",
         "is_debug": false,
-        "hardness": 4
+        "hardness": 4,
+        "group": "extraction"
       },
       "out": [
         [
@@ -273,7 +287,8 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "hardness": 3
+        "hardness": 3,
+        "group": "extraction"
       },
       "out": [
         [
@@ -294,7 +309,8 @@
       "attrs": {
         "planet": "erekir",
         "is_debug": false,
-        "hardness": 5
+        "hardness": 5,
+        "group": "extraction"
       },
       "out": [
         [
@@ -310,7 +326,9 @@
       "time": 60,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "extraction",
+        "base_power": 180
       },
       "out": [
         [
@@ -338,7 +356,8 @@
         "planet": "erekir",
         "is_debug": false,
         "min_liquid_mult": 1,
-        "max_liquid_mult": 1
+        "max_liquid_mult": 1,
+        "group": "extraction"
       },
       "out": [
         [
@@ -356,7 +375,8 @@
         "planet": "serpulo",
         "is_debug": false,
         "min_liquid_mult": 0.5,
-        "max_liquid_mult": 0.5
+        "max_liquid_mult": 0.5,
+        "group": "extraction"
       },
       "out": [
         [
@@ -374,7 +394,8 @@
         "planet": "serpulo",
         "is_debug": false,
         "min_liquid_mult": 1,
-        "max_liquid_mult": 1
+        "max_liquid_mult": 1,
+        "group": "extraction"
       },
       "out": [
         [
@@ -392,7 +413,8 @@
         "planet": "both",
         "is_debug": false,
         "min_liquid_mult": 1,
-        "max_liquid_mult": 1
+        "max_liquid_mult": 1,
+        "group": "extraction"
       },
       "out": [
         [
@@ -410,7 +432,8 @@
         "planet": "both",
         "is_debug": false,
         "min_liquid_mult": 1,
-        "max_liquid_mult": 1.5
+        "max_liquid_mult": 1.5,
+        "group": "extraction"
       },
       "out": [
         [
@@ -426,7 +449,9 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "extraction",
+        "base_power": 30
       },
       "out": [
         [
@@ -442,7 +467,9 @@
       "time": 60,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "extraction",
+        "base_power": 90
       },
       "out": [
         [

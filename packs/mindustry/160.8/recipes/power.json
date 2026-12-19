@@ -7,7 +7,9 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power",
+        "base_power": -550
       },
       "in": [
         [
@@ -28,7 +30,9 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "power_mult": 1
+        "power_mult": 1,
+        "group": "power",
+        "base_power": -60
       },
       "in": [
         [
@@ -45,7 +49,9 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "power_mult": 1.4
+        "power_mult": 1.4,
+        "group": "power",
+        "base_power": -84
       },
       "in": [
         [
@@ -62,7 +68,9 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "power_mult": 1.15
+        "power_mult": 1.15,
+        "group": "power",
+        "base_power": -69
       },
       "in": [
         [
@@ -78,7 +86,9 @@
       "time": 220,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power",
+        "base_power": -1080
       },
       "in": [
         [
@@ -98,7 +108,10 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power",
+        "base_power": -18000,
+        "heat_req": 150
       },
       "in": [
         [
@@ -114,7 +127,9 @@
       "time": 140,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power",
+        "base_power": -6300
       },
       "in": [
         [
@@ -134,7 +149,9 @@
       "time": 180,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power",
+        "base_power": -8400
       },
       "in": [
         [
@@ -168,7 +185,9 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power",
+        "base_power": -1400
       },
       "in": [
         [
@@ -195,7 +214,9 @@
       "attrs": {
         "planet": "both",
         "is_debug": true,
-        "power_mult": 1.5
+        "power_mult": 1.5,
+        "group": "power",
+        "base_power": -405
       },
       "in": [
         [
@@ -212,7 +233,9 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "power_mult": 0.6
+        "power_mult": 0.6,
+        "group": "power",
+        "base_power": -162
       },
       "in": [
         [
@@ -229,7 +252,9 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "power_mult": 1
+        "power_mult": 1,
+        "group": "power",
+        "base_power": -270
       },
       "in": [
         [
@@ -245,7 +270,8 @@
       "time": 60,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power"
       },
       "out": [
         [
@@ -262,7 +288,9 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "power_mult": 1
+        "power_mult": 1,
+        "group": "power",
+        "base_power": -330
       },
       "in": [
         [
@@ -283,7 +311,9 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "power_mult": 1.4
+        "power_mult": 1.4,
+        "group": "power",
+        "base_power": -462
       },
       "in": [
         [
@@ -304,7 +334,9 @@
       "attrs": {
         "planet": "serpulo",
         "is_debug": false,
-        "power_mult": 1.15
+        "power_mult": 1.15,
+        "group": "power",
+        "base_power": -379.5
       },
       "in": [
         [
@@ -324,7 +356,9 @@
       "time": 60,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power",
+        "base_power": -108
       },
       "out": [
         [
@@ -340,7 +374,9 @@
       "time": 360,
       "attrs": {
         "planet": "serpulo",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power",
+        "base_power": -900
       },
       "in": [
         [
@@ -360,7 +396,9 @@
       "time": 60,
       "attrs": {
         "planet": "erekir",
-        "is_debug": false
+        "is_debug": false,
+        "group": "power",
+        "base_power": -180
       },
       "out": [
         [
