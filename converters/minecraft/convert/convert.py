@@ -27,6 +27,7 @@ if __name__ == "__main__" and __package__ is None:
         extract_magic_mod_recipes,
         extract_ore_drilling_recipes,
         extract_space_pumping_recipes,
+        extract_steam_boiler_recipes,
         extract_thaumcraft_aspects_and_smelting,
         extract_thtr_recipes,
     )
@@ -55,6 +56,7 @@ else:
         extract_magic_mod_recipes,
         extract_ore_drilling_recipes,
         extract_space_pumping_recipes,
+        extract_steam_boiler_recipes,
         extract_thaumcraft_aspects_and_smelting,
         extract_thtr_recipes,
     )
@@ -551,7 +553,10 @@ def convert_nesql_recipes(
         else:
             # Non-GT recipe (Vanilla, Thaumcraft, Avaritia)
             if canon_map == "rt~minecraft~furnace":
-                time_ticks = 200
+                # GT5u FurnaceBackend.java:L41-L42 (4 EU/t, 128t for Electric/Steam/Multi/Godforge furnaces;
+                # vanilla Furnace overrides craft_time to 200t = 10 s in vanilla_station)
+                time_ticks = 128
+                r_attrs["eut"] = 4
             elif canon_map.startswith("rt~thaumcraft~"):
                 time_ticks = 40
                 r_attrs["is_magic"] = True
@@ -738,6 +743,7 @@ def main() -> int:
         aspect_item_to_vis=aspect_item_to_vis,
     )
     turbine_recipes = _add_steam_turbine_recipes(registry)
+    steam_boiler_recipes, steam_boiler_stats = extract_steam_boiler_recipes(nesql, registry)
     crops_recipes, crops_stats = extract_cropsnh_recipes(raw_root / "mod-src/CropsNH-2.0.142", nesql, registry)
     eig_recipes = extract_eig_recipes(nesql, registry)
     ore_drill_recipes = extract_ore_drilling_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.277", nesql, registry)
@@ -760,6 +766,7 @@ def main() -> int:
     all_non_smelt = (
         nesql_recipes
         + turbine_recipes
+        + steam_boiler_recipes
         + crops_recipes
         + eig_recipes
         + ore_drill_recipes
@@ -932,6 +939,7 @@ def main() -> int:
         "subsystems": {
             "nesql_recipes_pre_filter": len(nesql_recipes),
             "steam_turbine_recipes": len(turbine_recipes),
+            "steam_boilers": steam_boiler_stats,
             "cropsnh": crops_stats,
             "eig_recipes": len(eig_recipes),
             "ore_drill_recipes": len(ore_drill_recipes),

@@ -2330,3 +2330,303 @@ def extract_magic_mod_recipes(
         "witchery": len(wi_recipes),
     }
     return bot_recipes + bm_recipes + wi_recipes, stats
+
+
+def extract_steam_boiler_recipes(
+    nesql: NESQLData,
+    registry: ResourceRegistry,
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """Synthesize Steam-age boiler recipes (all min_tier=0):
+    1. GT Small / High Pressure Coal Boiler (MTEBoilerBronze/Steel.java:L188-L256)
+    2. GT High Pressure Lava Boiler (MTEBoilerLava.java:L60-L63, L292-L301, L418-L426)
+    3. GT Simple / Advanced Solar Boiler (MTEBoilerSolar/SolarSteel.java; MachineStats.cfg)
+    4. Railcraft Solid Fueled Boiler (LP/HP, 1..36 tanks; GTNH Railcraft formula)
+    5. Railcraft Liquid Fueled Boiler (LP/HP, 1..36 tanks; Creosote/Ethanol/BioDiesel/Biofuel/Fuel)
+    """
+    by_mid: dict[tuple[str, str, int], str] = {}
+    for iid, row in nesql.items.items():
+        _img, iname, dmg, _loc, mod, nbt, _unloc = row
+        key = (mod.lower(), iname.lower(), dmg)
+        if key not in by_mid or not nbt:
+            by_mid[key] = iid
+
+    fluid_by_iname: dict[str, str] = {}
+    for fid, row in nesql.fluids.items():
+        iname = row[1].lower()
+        if iname not in fluid_by_iname or row[3] in ("minecraft", "gregtech", "Railcraft", "Forestry", "BuildCraft|Energy"):
+            fluid_by_iname[iname] = fid
+
+    def _find_item(mod: str, iname: str, dmg: int = 0) -> str | None:
+        iid = by_mid.get((mod.lower(), iname.lower(), dmg))
+        return registry.get_or_register_item(iid) if iid else None
+
+    def _find_fluid(iname: str) -> str | None:
+        fid = fluid_by_iname.get(iname.lower())
+        return registry.get_or_register_fluid(fid) if fid else None
+
+    def _find_oredict(od_name: str) -> str | None:
+        ig = nesql.oredict_by_name.get(od_name)
+        if not ig:
+            return None
+        stacks = nesql.item_group_stacks.get(ig, [])
+        if not stacks:
+            return None
+        best = stacks[0][0]
+        for iid, _sz in stacks:
+            row = nesql.items.get(iid)
+            if row and row[4] in ("minecraft", "gregtech", "Railcraft"):
+                best = iid
+                break
+        return registry.get_or_register_item(best)
+
+    recipes: list[dict[str, Any]] = []
+    stats = {
+        "gt_small_coal_boiler": 0,
+        "gt_lava_boiler": 0,
+        "gt_solar_boiler": 0,
+        "rc_solid_boiler": 0,
+        "rc_liquid_boiler": 0,
+    }
+
+    water_rid = _find_fluid("water")
+    distilled_water_rid = _find_fluid("ic2distilledwater") or _find_fluid("distilledwater")
+    steam_rid = _find_fluid("steam")
+    lava_rid = _find_fluid("lava")
+    obsidian_rid = _find_item("minecraft", "obsidian", 0)
+
+    # Ash / Dark Ash byproducts for GT Small / HP Coal Boiler (MTEBoilerBronze.java:L201-L256)
+    ash_ids = {
+        ("ash", "dustTiny"): _find_oredict("dustTinyAsh"),
+        ("ash", "dustSmall"): _find_oredict("dustSmallAsh"),
+        ("ash", "dust"): _find_oredict("dustAsh"),
+        ("dark", "dustTiny"): _find_oredict("dustTinyDarkAsh"),
+        ("dark", "dustSmall"): _find_oredict("dustSmallDarkAsh"),
+        ("dark", "dust"): _find_oredict("dustDarkAsh"),
+    }
+
+    # --- 1 & 4: Collect all valid solid boiler fuels with exact burn ticks ---
+    # Each entry: (rid, name, burn_ticks, gt_ash_kind_or_None, is_block)
+    # gt_ash_kind: "dark" (Coal/Lignite/CompressedCoal), "ash" (Charcoal/Coke/Diamond/burn>=2000), None (RC only)
+    seen_solid: dict[str, tuple[str, int, str | None, bool]] = {}
+
+    def _reg_solid(rid: str | None, burn_ticks: int, gt_ash: str | None, is_block: bool) -> None:
+        if not rid or burn_ticks < 10 or rid in seen_solid:
+            return
+        res_meta = registry.resources.get(rid)
+        if not res_meta:
+            return
+        seen_solid[rid] = (res_meta["name"], burn_ticks, gt_ash, is_block)
+
+    # Curated core GTNH / Vanilla / Railcraft / Thaumcraft solid fuels
+    curated_solid: list[tuple[str, str, int, int, str | None, bool]] = [
+        ("minecraft", "coal", 0, 1600, "dark", False),
+        ("minecraft", "coal", 1, 1600, "ash", False),
+        ("minecraft", "coal_block", 0, 16000, "dark", True),
+        ("Railcraft", "fuel.coke", 0, 3200, "ash", False),
+        ("Railcraft", "cube", 0, 32000, "ash", True),
+        ("Thaumcraft", "ItemResource", 0, 6400, "ash", False),        # Alumentum
+        ("minecraft", "blaze_rod", 0, 2400, "ash", False),
+        ("minecraft", "log", 0, 300, None, True),
+        ("minecraft", "planks", 0, 300, None, True),
+        ("minecraft", "wooden_slab", 0, 150, None, True),
+        ("minecraft", "stick", 0, 100, None, False),
+        ("minecraft", "sapling", 0, 100, None, False),
+        ("minecraft", "chest", 0, 300, None, True),
+        ("gregtech", "gt.blockgem3", 4, 16000, "ash", True),          # Block of Charcoal
+        ("gregtech", "gt.blockgem2", 1, 12000, "dark", True),         # Block of Lignite Coal
+        ("miscutils", "itemCoalCoke", 0, 3200, "ash", False),
+        ("miscutils", "itemCactusCharcoal", 0, 400, "ash", False),
+        ("miscutils", "itemSugarCharcoal", 0, 400, "ash", False),
+        ("miscutils", "itemCactusCoke", 0, 800, "ash", False),
+        ("miscutils", "itemSugarCoke", 0, 800, "ash", False),
+        ("ExtraUtilities", "block_compressed_coal", 0, 16000, "dark", True),
+        ("Avaritia", "Resource", 0, 16000, "ash", False),             # Diamond Lattice / etc. if any
+    ]
+    for mod, iname, dmg, bt, gt_ash, is_blk in curated_solid:
+        if mod == "Avaritia":
+            continue
+        _reg_solid(_find_item(mod, iname, dmg), bt, gt_ash, is_blk)
+
+    # Auto-extract all solid fuels from gt.recipe.largeboilerfakefuels (Steel Boiler 1.0 s == 1,600 burn ticks)
+    for rid_key, rt in sorted(nesql.recipes.items()):
+        if "largeboilerfakefuels" not in rt:
+            continue
+        gtr = nesql.gt_recipes.get(rid_key)
+        igs = nesql.recipe_item_groups.get(rid_key, [])
+        if not gtr or not igs:
+            continue
+        m_bt = re.search(r"Steel Boiler:\s*([0-9.]+)", gtr[1])
+        if not m_bt:
+            continue
+        raw_burn = int(round(float(m_bt.group(1)) * 1600))
+        for stack_iid, _sz in nesql.item_group_stacks.get(igs[0][1], [])[:1]:
+            rec = nesql.items.get(stack_iid)
+            if not rec or rec[5]:
+                continue
+            r_id = registry.get_or_register_item(stack_iid)
+            if not r_id:
+                continue
+            nl = rec[3].lower()
+            unloc_l = rec[6].lower()
+            is_blk = "block" in nl or "block" in unloc_l or "cube" in unloc_l or "tile." in unloc_l
+            if any(k in nl for k in ("lignite", "coal")) and "charcoal" not in nl and "coke" not in nl:
+                gt_ash: str | None = "dark"
+            elif any(k in nl for k in ("charcoal", "coke", "diamond")) or raw_burn >= 2000:
+                gt_ash = "ash"
+            else:
+                gt_ash = None
+            _reg_solid(r_id, raw_burn, gt_ash, is_blk)
+
+    # Add GT OreDict burnables (Coal/Charcoal/Lignite/Coke/Diamond/Wood canonical forms)
+    od_boiler_fuels: list[tuple[str, int, str | None, bool]] = [
+        ("gemLignite", 1200, "dark", False),
+        ("dustLignite", 1200, "dark", False),
+        ("crushedLignite", 1200, "dark", False),
+        ("dustCoal", 1600, "dark", False),
+        ("crushedCoal", 1600, "dark", False),
+        ("dustCharcoal", 1600, "ash", False),
+        ("dustSmallCoal", 400, "dark", False),
+        ("dustSmallCharcoal", 400, "ash", False),
+        ("dustSmallLignite", 375, "dark", False),
+        ("dustTinyCoal", 177, "dark", False),
+        ("dustTinyCharcoal", 177, "ash", False),
+        ("dustTinyLignite", 166, "dark", False),
+        ("blockLignite", 12000, "dark", True),
+        ("blockCharcoal", 16000, "ash", True),
+        ("blockCoal", 16000, "dark", True),
+        ("fuelCoke", 3200, "ash", False),
+        ("gemDiamond", 32000, "ash", False),
+        ("dustDiamond", 32000, "ash", False),
+        ("blockDiamond", 32000, "ash", True),
+        ("dustWood", 100, None, False),
+        ("plateWood", 300, None, False),
+        ("dustSulfur", 1600, None, False),
+        ("dustSodium", 400, None, False),
+        ("gemLithium", 6000, "ash", False),
+        ("dustLithium", 6000, "ash", False),
+    ]
+    for od_name, bt, gt_ash, is_blk in od_boiler_fuels:
+        _reg_solid(_find_oredict(od_name), bt, gt_ash, is_blk)
+
+    for fuel_rid, (fname, bt, gt_ash, is_blk) in sorted(seen_solid.items()):
+        # 1. GT Small / HP Coal Boiler (MTEBoilerBronze.java:L201-L256)
+        if gt_ash is not None and bt >= 10:
+            outs: list[dict[str, Any]] = []
+            if is_blk:
+                ash_rid = ash_ids.get((gt_ash, "dust"))
+                if ash_rid:
+                    outs.append({"resource": ash_rid, "amount": 1, "chance": 1.0})
+            else:
+                bound = (5 - (min(bt, 2000) // 400)) + 2
+                chance = round(1.0 / bound, 6)
+                sz_key = "dust" if bt > 100000 else ("dustSmall" if bt > 10000 else "dustTiny")
+                ash_rid = ash_ids.get((gt_ash, sz_key))
+                if ash_rid:
+                    outs.append({"resource": ash_rid, "amount": 1, "chance": chance})
+            recipes.append({
+                "id": f"gt-small-boiler-{fuel_rid}",
+                "name": f"Coal Boiler: {fname}",
+                "category": "gt-generators",
+                "machines": ["small-coal-boiler"],
+                "time": max(1, (bt // 10) * 46),
+                "in": [{"resource": fuel_rid, "amount": 1}],
+                "out": outs,
+                "attrs": {"min_tier": 0, "boiler_burn_ticks": bt},
+            })
+            stats["gt_small_coal_boiler"] += 1
+
+        # 4. Railcraft Solid Fueled Boiler (all solid fuels with burn_ticks >= 100)
+        if bt >= 100:
+            recipes.append({
+                "id": f"rc-solid-boiler-{fuel_rid}",
+                "name": f"RC Solid Boiler: {fname}",
+                "category": "gt-generators",
+                "machines": ["railcraft-solid-boiler"],
+                "time": max(1, bt),
+                "in": [{"resource": fuel_rid, "amount": 1}],
+                "out": [],
+                "attrs": {"min_tier": 0, "boiler_burn_ticks": bt},
+            })
+            stats["rc_solid_boiler"] += 1
+
+    # --- 2. GT High Pressure Lava Boiler (MTEBoilerLava.java) ---
+    if lava_rid and water_rid and steam_rid:
+        lava_outs: list[dict[str, Any]] = [{"resource": steam_rid, "amount": 210000}]
+        if obsidian_rid:
+            lava_outs.append({"resource": obsidian_rid, "amount": 1})
+        recipes.append({
+            "id": "gt-lava-boiler-lava",
+            "name": "HP Lava Boiler: Lava",
+            "category": "gt-generators",
+            "machines": ["lava-boiler"],
+            "time": 7000,
+            "in": [
+                {"resource": lava_rid, "amount": 1000},
+                {"resource": water_rid, "amount": 1312.5},
+            ],
+            "out": lava_outs,
+            "attrs": {"min_tier": 0},
+        })
+        stats["gt_lava_boiler"] += 1
+
+    # --- 3. GT Simple / Advanced Solar Boiler (MTEBoilerSolar.java; MachineStats.cfg) ---
+    if steam_rid:
+        if water_rid:
+            recipes.append({
+                "id": "gt-solar-boiler-water",
+                "name": "Solar Boiler (Water)",
+                "category": "gt-generators",
+                "machines": ["solar-boiler"],
+                "time": 20,
+                "in": [{"resource": water_rid, "amount": 1}],
+                "out": [{"resource": steam_rid, "amount": 1}],
+                "attrs": {"min_tier": 0, "solar_can_calcify": True},
+            })
+            stats["gt_solar_boiler"] += 1
+        if distilled_water_rid:
+            recipes.append({
+                "id": "gt-solar-boiler-distilled-water",
+                "name": "Solar Boiler (Distilled Water)",
+                "category": "gt-generators",
+                "machines": ["solar-boiler"],
+                "time": 20,
+                "in": [{"resource": distilled_water_rid, "amount": 1}],
+                "out": [{"resource": steam_rid, "amount": 1}],
+                "attrs": {"min_tier": 0, "solar_can_calcify": False},
+            })
+            stats["gt_solar_boiler"] += 1
+
+    # --- 5. Railcraft Liquid Fueled Boiler (FuelManager.addBoilerFuel values per 1,000 L) ---
+    # Creosote Oil: 6,400 (GTNH wiki), Ethanol: 16,000 (Railcraft/Forestry),
+    # Bio Diesel: 16,000 (HandlerRailcraft.java:L76), Biofuel: 16,000, Fuel/Diesel: 48,000 (Railcraft/BC),
+    # EnderIO Hootch: 6,000, Fire Water: 15,000, Rocket Fuel: 11,200.
+    rc_liquid_fuels: list[tuple[str, int]] = [
+        ("creosote", 6400),
+        ("bioethanol", 16000),
+        ("biodiesel", 16000),
+        ("biofuel", 16000),
+        ("fuel", 48000),
+        ("hootch", 6000),
+        ("fire_water", 15000),
+        ("rocket_fuel", 11200),
+    ]
+    seen_rc_liq: set[str] = set()
+    for fname_key, heat_per_bucket in rc_liquid_fuels:
+        frid = _find_fluid(fname_key)
+        if not frid or frid in seen_rc_liq:
+            continue
+        seen_rc_liq.add(frid)
+        flabel = registry.resources[frid]["name"]
+        recipes.append({
+            "id": f"rc-liquid-boiler-{frid}",
+            "name": f"RC Liquid Boiler: {flabel}",
+            "category": "gt-generators",
+            "machines": ["railcraft-liquid-boiler"],
+            "time": heat_per_bucket,
+            "in": [{"resource": frid, "amount": 1000}],
+            "out": [],
+            "attrs": {"min_tier": 0, "boiler_burn_ticks": heat_per_bucket},
+        })
+        stats["rc_liquid_boiler"] += 1
+
+    return recipes, stats

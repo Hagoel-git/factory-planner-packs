@@ -246,8 +246,9 @@ def extract_cropsnh_recipes(
             if attr:
                 biome_attrs[attr] = True
 
-        # Machine-only requirement (Industrial Farm only)
+        # Machine-only requirement (Industrial Farm only) & sub-soil (y - 2) requirement
         machine_only = "MachineOnlyGrowthRequirement" in txt
+        needs_subsoil = "CropsNHSubSoilTypes" in txt or "addSubSoilRequirement" in txt
         min_seed_bed_tier = 2
         m_vt = re.search(r"VoltageIndex\.([A-Za-z]+)", txt)
         if machine_only and m_vt:
@@ -342,6 +343,8 @@ def extract_cropsnh_recipes(
             "crop_drop_chance": round(drop_chance, 4),
             "min_seed_bed_tier": min_seed_bed_tier,
         }
+        if needs_subsoil:
+            r_attrs["crop_needs_subsoil"] = True
         r_attrs.update(biome_attrs)
 
         rec_id = f"cropsnh-{slugify(crop_id)}-{short_hash(crop_id, 6)}"

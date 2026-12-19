@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import glob
+import io
 import json
 import re
 import shutil
@@ -25,6 +26,8 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+
+from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 MC_DIR = REPO_ROOT / "converters" / "minecraft"
@@ -132,16 +135,21 @@ MACHINE_ICON_OVERRIDES: dict[str, str] = {
     "large-engraving-laser": "item/gregtech/gt.blockmachines~10930.png",
     "large-processing-factory": "item/gregtech/gt.blockmachines~461.png",
     "large-rocket-engine": "item/gregtech/gt.blockmachines~795.png",
+    "lava-boiler": "item/gregtech/gt.blockmachines~102.png",
     "mega-blast-furnace": "item/gregtech/gt.blockmachines~12730.png",
     "nanochip-complex": "item/gregtech/gt.blockmachines~9504.png",
     "ore-drilling-plant": "item/gregtech/gt.blockmachines~1158.png",
     "ore-washing-plant-multi": "item/gregtech/gt.blockmachines~15550.png",
+    "railcraft-liquid-boiler": "item/Railcraft/machine.beta~6.png",
+    "railcraft-solid-boiler": "item/Railcraft/machine.beta~5.png",
     "runic-matrix": "item/Thaumcraft/blockStoneDevice~2.png",
+    "small-coal-boiler": "item/gregtech/gt.blockmachines~100.png",
+    "solar-boiler": "item/gregtech/gt.blockmachines~105.png",
     "space-assembler": "item/gregtech/gt.blockmachines~14004.png",
     "space-miner": "item/gregtech/gt.blockmachines~14007.png",
     "space-pump": "item/gregtech/gt.blockmachines~14010.png",
     "steam-centrifuge": "item/gregtech/gt.blockmachines~31080.png",
-    "steam-foundry": "item/gregtech/gt.blockmachines~1000.png",
+    "steam-foundry": "item/gregtech/gt.blockmachines~31086.png",
     "steam-mixer": "item/gregtech/gt.blockmachines~31084.png",
     "steam-ore-washer": "item/gregtech/gt.blockmachines~31082.png",
     "steam-oven": "item/gregtech/gt.blockmachines~31087.png",
@@ -222,6 +230,14 @@ TIERED_UNLOC_FAMILY: dict[str, tuple[str, int]] = {
 # Explicit dynamic variant maps (machine_id -> {option_key: image.zip path})
 # for Steam Bronze/HP, Fusion/Compact Fusion, Drills, Void Miner, Space Modules, Bio Lab, Acid Gen, Dehydrator
 EXPLICIT_MACHINE_VARIANTS: dict[str, dict[str, str]] = {
+    "small-coal-boiler": {
+        "bronze": "item/gregtech/gt.blockmachines~100.png",
+        "steel": "item/gregtech/gt.blockmachines~101.png",
+    },
+    "solar-boiler": {
+        "bronze": "item/gregtech/gt.blockmachines~105.png",
+        "steel": "item/gregtech/gt.blockmachines~114.png",
+    },
     "steam-furnace": {
         "bronze": "item/gregtech/gt.blockmachines~103.png",
         "steel": "item/gregtech/gt.blockmachines~104.png",
@@ -617,6 +633,52 @@ def main() -> int:
             if zp in zip_set:
                 write_png_square64(zf.read(zp), ICON_OUT / "machines" / f"{mid}_{opt_key}.png")
                 staged_variants += 1
+
+    # Stage authentic Bronze/Steel variants for Steam multiblocks & bronze-only Steam machines
+    # by swapping Bronze Plated Bricks casing pixels with Solid Steel Machine Casing pixels.
+    bronze_casing_zp = "item/gregtech/gt.blockcasings~10.png"
+    steel_casing_zp = "item/gregtech/gt.blockcasings2~0.png"
+    if bronze_casing_zp in zip_set and steel_casing_zp in zip_set:
+        bronze_casing_im = Image.open(io.BytesIO(zf.read(bronze_casing_zp))).convert("RGBA")
+        steel_casing_im = Image.open(io.BytesIO(zf.read(steel_casing_zp))).convert("RGBA")
+        steam_multi_icons: dict[str, str] = {
+            "steam-grinder": "item/gregtech/gt.blockmachines~31041.png",
+            "steam-squash-o-matic": "item/gregtech/gt.blockmachines~31078.png",
+            "steam-separator": "item/gregtech/gt.blockmachines~31080.png",
+            "steam-centrifuge": "item/gregtech/gt.blockmachines~31080.png",
+            "steam-purifier": "item/gregtech/gt.blockmachines~31082.png",
+            "steam-ore-washer": "item/gregtech/gt.blockmachines~31082.png",
+            "steam-presser": "item/gregtech/gt.blockmachines~31083.png",
+            "steam-blender": "item/gregtech/gt.blockmachines~31084.png",
+            "steam-mixer": "item/gregtech/gt.blockmachines~31084.png",
+            "steam-foundry": "item/gregtech/gt.blockmachines~31086.png",
+            "steam-oven": "item/gregtech/gt.blockmachines~31087.png",
+        }
+        for mid, zp in sorted(steam_multi_icons.items()):
+            if mid not in emitted_machine_ids or zp not in zip_set:
+                continue
+            raw_bronze = zf.read(zp)
+            write_png_square64(raw_bronze, ICON_OUT / "machines" / f"{mid}_bronze.png")
+            staged_variants += 1
+            im = Image.open(io.BytesIO(raw_bronze)).convert("RGBA")
+            w, h = im.size
+            b_im = bronze_casing_im.resize((w, h), Image.NEAREST)
+            s_im = steel_casing_im.resize((w, h), Image.NEAREST)
+            px, bp, sp = im.load(), b_im.load(), s_im.load()
+            out_im = im.copy()
+            op = out_im.load()
+            for yy in range(h):
+                for xx in range(w):
+                    r, g, b, a = px[xx, yy]
+                    if a == 0:
+                        continue
+                    br, bg, bb, ba = bp[xx, yy]
+                    if ba > 0 and (abs(r - br) + abs(g - bg) + abs(b - bb)) <= 20:
+                        op[xx, yy] = sp[xx, yy]
+            buf = io.BytesIO()
+            out_im.save(buf, format="PNG")
+            write_png_square64(buf.getvalue(), ICON_OUT / "machines" / f"{mid}_steel.png")
+            staged_variants += 1
 
     # 5. Stage unwaived option_set icons
     print("[5/5] Staging unwaived option_set icons...")

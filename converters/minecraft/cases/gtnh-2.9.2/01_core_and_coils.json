@@ -205,7 +205,7 @@
   },
   {
     "name": "14: gt_coil_multi Multi Smelter Kanthal (16P, 128t base)",
-    "recipe": "minecraft-smelting-0007d4b27c",
+    "recipe": "minecraft-smelting-6dbbabcf95",
     "machine": "multi-smelter",
     "params": {
       "multi_voltage_tier": "lv",
@@ -251,6 +251,49 @@
       "status": "OK",
       "craft_time_s": 1.05,
       "metric_coeffs": { "power": 363.0 }
+    }
+  },
+  {
+    "name": "17: gt_singleblock Electric Furnace HV (4 EU/t base, 128t -> 64 EU/t, 1.6s)",
+    "recipe": "minecraft-smelting-6dbbabcf95",
+    "machine": "electric-furnace",
+    "params": {
+      "voltage_tier": "hv"
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 1.6,
+      "metric_coeffs": { "power": 64.0 }
+    }
+  },
+  {
+    "name": "18: gt_steam Steam Purifier on 15 EU/t Ore Washer recipe (Bronze, 8x parallel)",
+    "recipe": "gt-orewasher-5a980ae7ad",
+    "machine": "steam-purifier",
+    "globals": { "max_unlocked_tier": "steam" },
+    "params": { "steam_tier": "bronze" },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 40.0,
+      "inputs": { "fluid-steam": 120000.0 }
+    }
+  },
+  {
+    "name": "19: gt_steam Steam Ore Washer on 15 EU/t Ore Washer recipe (High Pressure Steel)",
+    "recipe": "gt-orewasher-5a980ae7ad",
+    "machine": "steam-ore-washer",
+    "globals": { "max_unlocked_tier": "steam" },
+    "params": { "steam_tier": "steel" },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 25.0,
+      "inputs": { "fluid-steam": 30000.0 }
     }
   }
 ]

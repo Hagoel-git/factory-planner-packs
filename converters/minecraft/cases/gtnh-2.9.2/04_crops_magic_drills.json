@@ -177,8 +177,7 @@
     "params": {
       "oil_drill_mk": "mk1",
       "oil_drill_voltage_tier": "mv",
-      "base_chunk_yield": 250,
-      "active_chunks": 1
+      "base_chunk_yield": 250
     },
     "machines": 1,
     "tol": 1e-3,
@@ -189,19 +188,19 @@
     }
   },
   {
-    "name": "13: gt_inf_fluid_drill Infinite Fluid Drilling Rig UHV (1.75x speed, 1P -> 1750 L)",
+    "name": "13: gt_inf_fluid_drill Infinite Fluid Drilling Rig UHV (1.75x speed, 1P, 64 chunks -> 28000 L)",
     "recipe": "fluid-drill-carbondioxide-43eaf4",
     "machine": "infinite-fluid-drilling-rig",
     "params": {
       "inf_drill_voltage_tier": "uhv",
-      "base_chunk_yield": 250,
-      "active_chunks": 4
+      "base_chunk_yield": 250
     },
     "machines": 1,
     "tol": 1e-3,
     "expect": {
       "status": "OK",
-      "ports": { "out:0": 1750.0 }
+      "craft_time_s": 0.05,
+      "ports": { "out:0": 28000.0 }
     }
   },
   {
@@ -608,5 +607,103 @@
       "status": "OK",
       "metrics": { "crop_nutrients": 275.0 }
     }
+  },
+  {
+    "name": "40: gt_fluid_drill Fluid Drilling Rig Mk IV IV full area (64 chunks -> 8000 L / 0.4s = 20000 L/s)",
+    "recipe": "fluid-drill-carbondioxide-43eaf4",
+    "machine": "fluid-drilling-rig",
+    "params": {
+      "oil_drill_mk": "mk4",
+      "oil_drill_voltage_tier": "iv",
+      "base_chunk_yield": 250
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": {
+      "status": "OK",
+      "craft_time_s": 0.4,
+      "ports": { "out:0": 8000.0 },
+      "metric_coeffs": { "power": 7168.0 }
+    }
+  },
+  {
+    "name": "41: cropsnh_crop_manager LV Allium max 3D capacity (3 * 11^2 - 1 = 362 crops -> OK)",
+    "recipe": "cropsnh-allium-a5c297",
+    "machine": "crop-manager",
+    "params": {
+      "crops_planted": 362,
+      "cm_tier": "lv",
+      "crop_growth": 31,
+      "crop_gain": 31,
+      "crop_resistance": 31,
+      "crop_biome": "optimal_2",
+      "sky_access": false,
+      "cm_hydration": "water",
+      "cm_fertilizer": "liquid_fertilizer",
+      "cm_weed_ex": "auto"
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "42: cropsnh_crop_manager LV Allium over 3D capacity (363 crops -> BLOCKED)",
+    "recipe": "cropsnh-allium-a5c297",
+    "machine": "crop-manager",
+    "params": {
+      "crops_planted": 363,
+      "cm_tier": "lv",
+      "crop_growth": 31,
+      "crop_gain": 31,
+      "crop_resistance": 31,
+      "crop_biome": "optimal_2",
+      "sky_access": false,
+      "cm_hydration": "water",
+      "cm_fertilizer": "liquid_fertilizer",
+      "cm_weed_ex": "auto"
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": { "status": "BLOCKED" }
+  },
+  {
+    "name": "43: cropsnh_crop_manager LV Auronia (sub-soil) max 3D capacity (2 * 11^2 - 1 = 241 crops -> OK)",
+    "recipe": "cropsnh-auronia-0c4e6a",
+    "machine": "crop-manager",
+    "params": {
+      "crops_planted": 241,
+      "cm_tier": "lv",
+      "crop_growth": 31,
+      "crop_gain": 31,
+      "crop_resistance": 31,
+      "crop_biome": "optimal_2",
+      "sky_access": false,
+      "cm_hydration": "water",
+      "cm_fertilizer": "liquid_fertilizer",
+      "cm_weed_ex": "auto"
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": { "status": "OK" }
+  },
+  {
+    "name": "44: cropsnh_crop_manager LV Auronia (sub-soil) over 3D capacity (242 crops -> BLOCKED)",
+    "recipe": "cropsnh-auronia-0c4e6a",
+    "machine": "crop-manager",
+    "params": {
+      "crops_planted": 242,
+      "cm_tier": "lv",
+      "crop_growth": 31,
+      "crop_gain": 31,
+      "crop_resistance": 31,
+      "crop_biome": "optimal_2",
+      "sky_access": false,
+      "cm_hydration": "water",
+      "cm_fertilizer": "liquid_fertilizer",
+      "cm_weed_ex": "auto"
+    },
+    "machines": 1,
+    "tol": 1e-3,
+    "expect": { "status": "BLOCKED" }
   }
 ]

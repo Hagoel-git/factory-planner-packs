@@ -235,6 +235,16 @@
       "rule": "V-W-1",
       "match": "options/ind_apiary_upgrades/*",
       "reason": "Industrial Apiary production upgrade presets include an abstract None option and are text-only labels"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/rc_boiler_pressures/*",
+      "reason": "Railcraft Boiler pressure tier labels (LP / HP) are text-only dropdown options"
+    },
+    {
+      "rule": "V-W-1",
+      "match": "options/rc_boiler_sizes/*",
+      "reason": "Railcraft Boiler multiblock tank size labels (1-36 tanks) are text-only dropdown options"
     }
   ]
 }

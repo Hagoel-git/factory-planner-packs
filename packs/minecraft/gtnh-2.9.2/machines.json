@@ -1586,7 +1586,7 @@
       "name": "Large Bronze Boiler",
       "profile": "gt_large_boiler",
       "attrs": {
-        "min_tier": 1,
+        "min_tier": 0,
         "max_tier": 1,
         "boiler_eut": 480,
         "boiler_superheated": false,
@@ -1792,6 +1792,15 @@
         "boiler_time_mult": 0.15,
         "pollutes_multi": true,
         "base_pollution_per_s": 3200
+      }
+    },
+    {
+      "id": "lava-boiler",
+      "name": "High Pressure Lava Boiler",
+      "profile": "gt_lava_boiler",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0
       }
     },
     {
@@ -2045,6 +2054,24 @@
       }
     },
     {
+      "id": "railcraft-liquid-boiler",
+      "name": "Railcraft Liquid Fueled Boiler",
+      "profile": "rc_boiler",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0
+      }
+    },
+    {
+      "id": "railcraft-solid-boiler",
+      "name": "Railcraft Solid Fueled Boiler",
+      "profile": "rc_boiler",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0
+      }
+    },
+    {
       "id": "reactor-processing-unit",
       "name": "Reactor Processing Unit",
       "profile": "gt_multiblock",
@@ -2070,6 +2097,24 @@
         "min_tier": 1,
         "max_tier": 14,
         "is_magic": true
+      }
+    },
+    {
+      "id": "small-coal-boiler",
+      "name": "Small Coal Boiler",
+      "profile": "gt_small_coal_boiler",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0
+      }
+    },
+    {
+      "id": "solar-boiler",
+      "name": "Solar Boiler",
+      "profile": "gt_solar_boiler",
+      "attrs": {
+        "min_tier": 0,
+        "max_tier": 0
       }
     },
     {

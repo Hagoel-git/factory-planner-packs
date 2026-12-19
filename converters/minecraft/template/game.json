@@ -374,6 +374,14 @@
         "type": "number",
         "default": 0
       },
+      "boiler_burn_ticks": {
+        "type": "number",
+        "default": 0
+      },
+      "solar_can_calcify": {
+        "type": "bool",
+        "default": true
+      },
       "has_filter_outputs": {
         "type": "bool",
         "default": false
@@ -433,6 +441,10 @@
       "crop_drop_chance": {
         "type": "number",
         "default": 1
+      },
+      "crop_needs_subsoil": {
+        "type": "bool",
+        "default": false
       },
       "min_seed_bed_tier": {
         "type": "number",
@@ -4485,7 +4497,7 @@
       "options": [
         {
           "key": "mk1",
-          "label": "Mk I (MV+, 1 chunk)",
+          "label": "Mk I (MV+, 1x1 = 1 chunk)",
           "attrs": {
             "mk": 1,
             "min_tier": 2,
@@ -4496,7 +4508,7 @@
         },
         {
           "key": "mk2",
-          "label": "Mk II (HV+, 2 chunks)",
+          "label": "Mk II (HV+, 2x2 = 4 chunks)",
           "attrs": {
             "mk": 2,
             "min_tier": 3,
@@ -4507,7 +4519,7 @@
         },
         {
           "key": "mk3",
-          "label": "Mk III (EV+, 4 chunks)",
+          "label": "Mk III (EV+, 4x4 = 16 chunks)",
           "attrs": {
             "mk": 3,
             "min_tier": 4,
@@ -4518,7 +4530,7 @@
         },
         {
           "key": "mk4",
-          "label": "Mk IV (IV+, 8 chunks)",
+          "label": "Mk IV (IV+, 8x8 = 64 chunks)",
           "attrs": {
             "mk": 4,
             "min_tier": 5,
@@ -4793,6 +4805,124 @@
             "prod": 17.19926784,
             "eu_mult": 14.75
           }
+        }
+      ]
+    },
+    "rc_boiler_pressures": {
+      "notes": "Railcraft Boiler tank pressure tiers (GTNH Railcraft: LP 500C 10 L/t per tank, 16t cycle; HP 1000C 40 L/t per tank, 8t cycle).",
+      "attrs": {
+        "max_heat": {
+          "type": "number",
+          "default": 500
+        },
+        "cycle_ticks": {
+          "type": "number",
+          "default": 16
+        },
+        "steam_per_tank_t": {
+          "type": "number",
+          "default": 10
+        }
+      },
+      "options": [
+        {
+          "key": "lp",
+          "label": "Low Pressure (500°C, 10 L/t per tank)",
+          "tooltip": "Iron boiler tanks: 10 L/t Steam per tank block, highest fuel efficiency",
+          "attrs": {
+            "max_heat": 500,
+            "cycle_ticks": 16,
+            "steam_per_tank_t": 10
+          },
+          "badge_color": "#94A3B8",
+          "badge_label": "LP"
+        },
+        {
+          "key": "hp",
+          "label": "High Pressure (1000°C, 40 L/t per tank)",
+          "tooltip": "Steel boiler tanks: 40 L/t Steam per tank block (4x LP output in GTNH)",
+          "attrs": {
+            "max_heat": 1000,
+            "cycle_ticks": 8,
+            "steam_per_tank_t": 40
+          },
+          "badge_color": "#F59E0B",
+          "badge_label": "HP"
+        }
+      ]
+    },
+    "rc_boiler_sizes": {
+      "notes": "Valid Railcraft Boiler multiblock tank counts (1x1x1 through 3x3x4 = 36 tanks).",
+      "attrs": {
+        "tanks": {
+          "type": "number",
+          "default": 36
+        }
+      },
+      "options": [
+        {
+          "key": "1",
+          "label": "1x1x1 (1 tank)",
+          "attrs": {
+            "tanks": 1
+          },
+          "badge_label": "1T"
+        },
+        {
+          "key": "4",
+          "label": "2x2x1 (4 tanks)",
+          "attrs": {
+            "tanks": 4
+          },
+          "badge_label": "4T"
+        },
+        {
+          "key": "8",
+          "label": "2x2x2 (8 tanks)",
+          "attrs": {
+            "tanks": 8
+          },
+          "badge_label": "8T"
+        },
+        {
+          "key": "9",
+          "label": "3x3x1 (9 tanks)",
+          "attrs": {
+            "tanks": 9
+          },
+          "badge_label": "9T"
+        },
+        {
+          "key": "12",
+          "label": "2x2x3 (12 tanks)",
+          "attrs": {
+            "tanks": 12
+          },
+          "badge_label": "12T"
+        },
+        {
+          "key": "18",
+          "label": "3x3x2 (18 tanks)",
+          "attrs": {
+            "tanks": 18
+          },
+          "badge_label": "18T"
+        },
+        {
+          "key": "27",
+          "label": "3x3x3 (27 tanks)",
+          "attrs": {
+            "tanks": 27
+          },
+          "badge_label": "27T"
+        },
+        {
+          "key": "36",
+          "label": "3x3x4 (36 tanks)",
+          "attrs": {
+            "tanks": 36
+          },
+          "badge_label": "36T"
         }
       ]
     }
@@ -5926,11 +6056,11 @@
     },
     "crops_planted": {
       "label": "Planted Crops",
-      "tooltip": "Number of crop sticks or seeds planted inside the farm range",
+      "tooltip": "Number of crop sticks or seeds planted inside the farm range (Crop Manager: up to 3*(4*t+7)^2 - 1 across y=-2..+2, or 2*(4*t+7)^2 - 1 with sub-soil; Industrial Farm: (4*t+7)^2)",
       "type": "int",
       "default": 120,
       "min": 1,
-      "max": 3600,
+      "max": 9074,
       "step": 1,
       "ui": {
         "widget": "stepper",
@@ -6430,20 +6560,6 @@
         "group": "Underground Fluid"
       }
     },
-    "active_chunks": {
-      "label": "Active Chunks",
-      "tooltip": "Number of active fluid chunks pumped simultaneously inside the rig range",
-      "type": "int",
-      "default": 1,
-      "min": 1,
-      "max": 64,
-      "step": 1,
-      "ui": {
-        "widget": "stepper",
-        "placement": "panel",
-        "group": "Underground Fluid"
-      }
-    },
     "void_miner_mk": {
       "label": "Void Miner Tier",
       "tooltip": "Void Miner tier (LuV, ZPM, or UV) multiplying ore output per cycle",
@@ -6646,6 +6762,42 @@
         "placement": "panel",
         "group": "Apiary"
       }
+    },
+    "solar_calcified": {
+      "label": "Calcified (Min Output)",
+      "tooltip": "After 15h runtime with regular Water, Solar Boiler output drops to 1/3 (40 L/s Bronze, 120 L/s Steel); Distilled Water prevents calcification",
+      "type": "bool",
+      "default": false,
+      "visible_if": "recipe.solar_can_calcify",
+      "ui": {
+        "widget": "checkbox",
+        "placement": "panel",
+        "group": "Boiler"
+      }
+    },
+    "rc_boiler_pressure": {
+      "label": "Tank Pressure",
+      "tooltip": "Low Pressure (500C, 10 L/t per tank) or High Pressure (1000C, 40 L/t per tank in GTNH)",
+      "type": "enum",
+      "option_set": "rc_boiler_pressures",
+      "default": "lp",
+      "ui": {
+        "widget": "combo",
+        "placement": "body",
+        "group": "Boiler"
+      }
+    },
+    "rc_boiler_size": {
+      "label": "Tank Size",
+      "tooltip": "Number of Railcraft boiler tank blocks above the firebox (larger tanks improve fuel efficiency)",
+      "type": "enum",
+      "option_set": "rc_boiler_sizes",
+      "default": "36",
+      "ui": {
+        "widget": "combo",
+        "placement": "body",
+        "group": "Boiler"
+      }
     }
   },
   "metrics": {
@@ -6838,6 +6990,7 @@
     "gt_steam": {
       "extends": "gt_base",
       "notes": "GT5u Steam singleblocks (MTEBasicMachineBronze.java:L79, L156, L192; MTEBasicMachineSteel.java:L39; SteamOverclockDescriber.java:L36-L63: P=1, steam_eut_mult=1, steam_dur_mult=2, steam_per_eu=2) and Steam multiblocks (MTESteamMultiBlockBase.java:L178-L182, L240-L248; MTESteamMacerator.java:L297-L339: P=8, steam_eut_mult=1.25, steam_dur_mult=1.6, steam_per_eu=1).",
+      "recipe_visible_if": "recipe.min_tier <= max(1, global.max_unlocked_tier.t) && recipe.eut <= 32 && (!recipe.is_recycling || global.show_recycling) && (!recipe.is_magic || global.show_magic) && (!recipe.is_essentia_smelting || global.show_essentia_smelting)",
       "params": [
         "steam_tier"
       ],
@@ -8207,6 +8360,148 @@
         }
       ]
     },
+    "gt_small_coal_boiler": {
+      "extends": "gt_base",
+      "notes": "GT5u Small Coal Boiler (100, MTEBoilerBronze.java:L163-L256: 120 L/s, 20 gibbl/s, cooldown 46t per 1 energy) and High Pressure Coal Boiler (101, MTEBoilerSteel.java:L71-L98: 300 L/s, 30 gibbl/s, cooldown 41t per 2 energy); pe = floor(burnTime / 10).",
+      "params": [
+        "steam_tier"
+      ],
+      "let": {
+        "is_hp": "param.steam_tier.t == 2",
+        "steam_per_s": "if(is_hp, 300, 120)",
+        "pollution_per_s": "if(is_hp, 30, 20)",
+        "pe": "max(1, floor(recipe.boiler_burn_ticks / 10))",
+        "dur_ticks": "if(is_hp, pe * 20.5, pe * 46)",
+        "dur_s": "dur_ticks / game.ticks_per_second"
+      },
+      "craft_time": "dur_s",
+      "input_amount": "port.amount * port.chance",
+      "output_amount": "port.amount * port.chance",
+      "extra_ports": [
+        {
+          "id": "boiler_water",
+          "dir": "in",
+          "resource": "fluid-water",
+          "amount": "steam_per_s * dur_s / 160",
+          "enabled": "true"
+        },
+        {
+          "id": "boiler_steam",
+          "dir": "out",
+          "resource": "fluid-steam",
+          "amount": "steam_per_s * dur_s",
+          "enabled": "true"
+        }
+      ],
+      "icon_param": "steam_tier",
+      "node_view": {
+        "header_badges": [
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "steam_tier"
+          }
+        ]
+      }
+    },
+    "gt_lava_boiler": {
+      "extends": "gt_base",
+      "notes": "GT5u High Pressure Lava Boiler (102, MTEBoilerLava.java:L60-L63, L145-L168, L292-L301, L418-L426; Pollution.cfg): 600 L/s Steam, 20 gibbl/s pollution, 3 L Lava per 21 ticks (7,000t / 350s per 1,000 L Lava -> 210,000 L Steam + 1 Obsidian).",
+      "let": {
+        "pollution_per_s": "20"
+      },
+      "craft_time": "recipe.time_raw / game.ticks_per_second",
+      "input_amount": "port.amount * port.chance",
+      "output_amount": "port.amount * port.chance"
+    },
+    "gt_solar_boiler": {
+      "extends": "gt_base",
+      "notes": "GT5u Simple Solar Boiler (105, MTEBoilerSolar.java; MachineStats.cfg: 120 L/s fresh, 40 L/s calcified) and Advanced Solar Boiler (114, MTEBoilerSolarSteel.java; MachineStats.cfg: 360 L/s fresh, 120 L/s calcified); 0 pollution; Distilled Water disables calcification.",
+      "params": [
+        "steam_tier",
+        "solar_calcified"
+      ],
+      "let": {
+        "is_hp": "param.steam_tier.t == 2",
+        "calc": "recipe.solar_can_calcify && param.solar_calcified",
+        "steam_per_s": "if(is_hp, if(calc, 120, 360), if(calc, 40, 120))",
+        "pollution_per_s": "0"
+      },
+      "craft_time": "1",
+      "input_amount": "port.amount * steam_per_s / 160",
+      "output_amount": "port.amount * steam_per_s",
+      "icon_param": "steam_tier",
+      "node_view": {
+        "header_badges": [
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "steam_tier"
+          }
+        ]
+      }
+    },
+    "rc_boiler": {
+      "extends": "gt_base",
+      "notes": "Railcraft Solid/Liquid Fueled Steam Boiler (GTNH Railcraft: LP 500C 10 L/t per tank 16t cycle, HP 1000C 40 L/t per tank 8t cycle; fuel/cycle = B * (8.8 - 0.1*B + 4*HeatMax/1000); 1:160 Water:Steam; 0 pollution).",
+      "params": [
+        "rc_boiler_pressure",
+        "rc_boiler_size"
+      ],
+      "let": {
+        "b": "param.rc_boiler_size.tanks",
+        "max_heat": "param.rc_boiler_pressure.max_heat",
+        "cycle_ticks": "param.rc_boiler_pressure.cycle_ticks",
+        "steam_per_t": "b * param.rc_boiler_pressure.steam_per_tank_t",
+        "water_per_t": "steam_per_t / 160",
+        "fuel_per_cycle": "b * (8.8 - 0.1 * b + 4 * max_heat / 1000)",
+        "dur_ticks": "recipe.boiler_burn_ticks * cycle_ticks / fuel_per_cycle"
+      },
+      "craft_time": "dur_ticks / game.ticks_per_second",
+      "input_amount": "port.amount * port.chance",
+      "output_amount": "port.amount * port.chance",
+      "extra_ports": [
+        {
+          "id": "rc_water",
+          "dir": "in",
+          "resource": "fluid-water",
+          "amount": "water_per_t * dur_ticks",
+          "enabled": "true"
+        },
+        {
+          "id": "rc_steam",
+          "dir": "out",
+          "resource": "fluid-steam",
+          "amount": "steam_per_t * dur_ticks",
+          "enabled": "true"
+        }
+      ],
+      "node_view": {
+        "header_badges": [
+          {
+            "setup": true
+          }
+        ],
+        "rows": [
+          {
+            "kind": "param",
+            "id": "rc_boiler_pressure"
+          },
+          {
+            "kind": "param",
+            "id": "rc_boiler_size"
+          }
+        ]
+      }
+    },
     "gt_thermal_boiler": {
       "extends": "gt_base",
       "notes": "Active Thermal Boiler 15557 (MTEThermalBoiler.java:L76, L140-L250; ItemLavaFilter.java:L28, L55; D37): consumes ceil(steam_out/160) Water per craft and 1/3,000 Lava Filter per craft when recovering mineral byproducts.",
@@ -8508,7 +8803,7 @@
     },
     "cropsnh_crop_manager": {
       "extends": "gt_base",
-      "notes": "CropsNH Crop Manager (MTECropManager.java:L194, L256-L286, L486-L607; TileEntityCropSticks.java:L73-L115, L550-L638, L883-L925, L1316-L1317; PotencyLoader.java:L24-L67; D41-D44): LV-UMV, +5%*tier harvest rounds, exact scaled nutrient score (25..275) & growth tick calculation.",
+      "notes": "CropsNH Crop Manager (MTECropManager.java:L194, L256-L286, L334-L346, L486-L607; SubSoilRequirement.java:L140-L150; TileEntityCropSticks.java:L73-L115, L550-L638, L883-L925, L1316-L1317; PotencyLoader.java:L24-L67; D41-D44): LV-UMV, 3D scan box (4*t+7)x5x(4*t+7) (y=-2..+2) -> max 3*(4*t+7)^2 - 1 standard crops (layers y=-2,0,+2 minus controller at 0,0,0) or 2*(4*t+7)^2 - 1 sub-soil crops (layers y=-2,+1 minus center), +5%*tier harvest rounds, exact scaled nutrient score (25..275) & growth tick calculation.",
       "params": [
         "crops_planted",
         "cm_tier",
@@ -8524,7 +8819,7 @@
       "let": {
         "tier": "param.cm_tier.t",
         "v_tier": "param.cm_tier.v",
-        "max_crop_cap": "(4 * tier + 7) ^ 2",
+        "max_crop_cap": "if(recipe.crop_needs_subsoil, 2 * ((4 * tier + 7) ^ 2) - 1, 3 * ((4 * tier + 7) ^ 2) - 1)",
         "hyd_pot": "param.cm_hydration.potency",
         "fert_pot": "param.cm_fertilizer.potency",
         "water_storage": "if(hyd_pot > 0, 100, 0)",
@@ -8837,8 +9132,8 @@
     },
     "vanilla_station": {
       "extends": "gt_base",
-      "notes": "Zero-power crafting/smelting stations (Crafting Table, Autocrafting Table, Vanilla Furnace, Avaritia Extreme Crafting Table).",
-      "craft_time": "max(1, recipe.time_raw) / game.ticks_per_second",
+      "notes": "Zero-power crafting/smelting stations (Crafting Table, Autocrafting Table, Vanilla Furnace, Avaritia Extreme Crafting Table). Vanilla Furnace runs 200t (10 s) while GT furnaces use the recipe's 128t / 4 EU/t.",
+      "craft_time": "if(machine.id == 'furnace', 200, max(1, recipe.time_raw)) / game.ticks_per_second",
       "input_amount": "port.amount * port.chance",
       "output_amount": "port.amount * port.chance"
     },
@@ -8974,19 +9269,19 @@
     },
     "gt_fluid_drill": {
       "extends": "gt_base",
-      "notes": "Synthesized Fluid Drilling Rig Mk I-IV (MTEOilDrillBase.java:L116-L134, L459-L461, L486; MTEOilDrill1..4.java:L40-L48; D6, D53): 7*4^tier EU/t, speed = 0.5 + 0.25*(tier - min_tier).",
+      "notes": "Synthesized Fluid Drilling Rig Mk I-IV (MTEOilDrillBase.java:L116-L134, L459-L461, L486; MTEOilDrill1..4.java:L40-L48; D6, D53): 7*4^tier EU/t, full range^2 chunks (1/4/16/64), dur = max(1, floor(((64*range^2) >> (min_t-1)) / 2^tier)), speed = 0.5 + 0.25*(tier - min_tier).",
       "params": [
         "oil_drill_mk",
         "oil_drill_voltage_tier",
-        "base_chunk_yield",
-        "active_chunks"
+        "base_chunk_yield"
       ],
       "let": {
         "min_t": "param.oil_drill_mk.min_tier",
         "range": "param.oil_drill_mk.range",
+        "chunks": "range * range",
         "tier": "param.oil_drill_voltage_tier.t",
         "eu_in": "7 * (4 ^ tier)",
-        "dur_ticks": "max(1, floor(floor(64 * range * range / (2 ^ (min_t - 1))) / (2 ^ tier)))",
+        "dur_ticks": "max(1, floor(floor(64 * chunks / (2 ^ (min_t - 1))) / (2 ^ tier)))",
         "speed": "0.5 + (tier - min_t) * 0.25"
       },
       "requires": [
@@ -8997,16 +9292,15 @@
       ],
       "craft_time": "dur_ticks / game.ticks_per_second",
       "input_amount": "port.amount * port.chance",
-      "output_amount": "param.base_chunk_yield * param.active_chunks * speed",
+      "output_amount": "param.base_chunk_yield * chunks * speed",
       "icon_param": "oil_drill_mk"
     },
     "gt_inf_fluid_drill": {
       "extends": "gt_base",
-      "notes": "Synthesized Infinite Oil/Fluid Drilling Rig (MTEOilDrillInfinite.java:L46, L211-L236; MTEOilDrillBase.java:L122-L134; D6, D53): UHV+, range 8, speed = 0.5 + 0.25*(tier - 4), parallels = (tier - 9)*2 + 1.",
+      "notes": "Synthesized Infinite Oil/Fluid Drilling Rig (MTEOilDrillInfinite.java:L46, L211-L236; MTEOilDrillBase.java:L122-L134; D6, D53): UHV+, full 8x8 = 64 chunks, 1 tick cycle, speed = 0.5 + 0.25*(tier - 4), parallels = (tier - 9)*2 + 1.",
       "params": [
         "inf_drill_voltage_tier",
-        "base_chunk_yield",
-        "active_chunks"
+        "base_chunk_yield"
       ],
       "let": {
         "tier": "param.inf_drill_voltage_tier.t",
@@ -9023,7 +9317,7 @@
       ],
       "craft_time": "dur_ticks / game.ticks_per_second",
       "input_amount": "port.amount * port.chance",
-      "output_amount": "param.base_chunk_yield * param.active_chunks * speed * parallels"
+      "output_amount": "param.base_chunk_yield * 64 * speed * parallels"
     },
     "gt_void_miner": {
       "extends": "gt_base",
@@ -9242,20 +9536,20 @@
     },
     "filters": [
       {
-        "id": "max_tier",
-        "label": "Max Tier",
-        "type": "enum",
-        "option_set": "gt_tiers",
-        "allow_none": true,
-        "match": "recipe.min_tier <= option.t"
-      },
-      {
         "id": "min_tier",
         "label": "Min Tier",
         "type": "enum",
         "option_set": "gt_tiers",
         "allow_none": true,
         "match": "recipe.min_tier >= option.t"
+      },
+      {
+        "id": "max_tier",
+        "label": "Max Tier",
+        "type": "enum",
+        "option_set": "gt_tiers",
+        "allow_none": true,
+        "match": "recipe.min_tier <= option.t"
       },
       {
         "id": "magic",
@@ -9413,6 +9707,8 @@
       "group_by": [
         "machine.id",
         "param.steam_tier",
+        "param.rc_boiler_pressure",
+        "param.rc_boiler_size",
         "param.fusion_mk",
         "param.compact_mk",
         "param.drill_mk",
