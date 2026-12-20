@@ -19,6 +19,9 @@
 - **Exact Game Version:** `v1.2.4.0` (from `raw/satisfactory/game_version`)
 - **Game Slug / Package Path:** `satisfactory` / `packs/satisfactory/1.2.4.0/`
 - **Raw Dump Origin:** `raw/satisfactory/en-US.json` (10,640,180 bytes, UTF-16LE Unreal Engine `Docs.json`, 114 `NativeClass` entries).
+- **Recreating `raw/satisfactory/` (required converter inputs):**
+  1. Copy `<Satisfactory install>/CommunityResources/Docs/en-US.json` into `raw/satisfactory/en-US.json`.
+  2. *(Icons)* No local raw icon files are needed — `converters/satisfactory/convert/fetch_icons.py` downloads 64×64 item/belt icons from SFTools (`https://api.new.satisfactorytools.com`) and 128×128 machine icons (`--machines-128`) from `https://satisfactory.wiki.gg/`.
 
 ---
 

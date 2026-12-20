@@ -3,8 +3,8 @@
 
 Reads authentic game assets from:
   - raw/mindustry/Mindustry-160.8/core/assets-raw/sprites/{items,blocks,units}/
-  - raw/mindustry/Mindustry-160.8/core/assets/fonts/icon.ttf (power glyph \ue810, Pal.accent #ffd37f)
-  - raw/mindustry/heat-unit.png (Mindustry heat icon provided in raw/mindustry/)
+  - raw/mindustry/Mindustry-160.8/core/assets/fonts/icon.ttf
+    (Iconc.power \ue810 in Pal.accent #ffd37f; Iconc.waves \ue83b in #e55454 per StatUnit.java:25)
   - packs/mindustry/160.8/{resources,machines}.json
 
 Writes resized/composited square PNGs (<= 64x64 for resources/options,
@@ -29,7 +29,6 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 RAW_MINDUSTRY = REPO_ROOT / "raw" / "mindustry"
 SPRITES_ROOT = RAW_MINDUSTRY / "Mindustry-160.8" / "core" / "assets-raw" / "sprites"
 ICON_FONT = RAW_MINDUSTRY / "Mindustry-160.8" / "core" / "assets" / "fonts" / "icon.ttf"
-HEAT_ICON_SRC = RAW_MINDUSTRY / "heat-unit.png"
 PKG_DIR = REPO_ROOT / "packs" / "mindustry" / "160.8"
 OUT_ICONS = REPO_ROOT / ".tmp_icons" / "mindustry" / "160.8"
 
@@ -130,8 +129,8 @@ def build_square_png(magick_bin: str, layers: list[Path], out_path: Path, max_si
     subprocess.run(cmd, check=True)
 
 
-def render_power_glyph_png(magick_bin: str, out_path: Path) -> None:
-    """Render official Mindustry Iconc.power (\ue810 from icon.ttf) in Pal.accent (#ffd37f) at 64x64."""
+def render_icon_glyph_png(magick_bin: str, glyph: str, color: str, out_path: Path) -> None:
+    """Render an official Mindustry icon.ttf glyph centered at 64x64."""
     if not ICON_FONT.exists():
         raise RuntimeError(f"Missing Mindustry icon font: {ICON_FONT}")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -139,12 +138,12 @@ def render_power_glyph_png(magick_bin: str, out_path: Path) -> None:
         [
             magick_bin,
             "-background", "none",
-            "-fill", "#ffd37f",
+            "-fill", color,
             "-font", str(ICON_FONT),
             "-pointsize", "56",
             "-gravity", "center",
             "-size", "64x64",
-            "label:\ue810",
+            f"label:{glyph}",
             "-trim", "+repage",
             "-resize", "56x56",
             "-gravity", "center",
@@ -182,13 +181,14 @@ def main() -> int:
         kind = r["kind"]
         out_path = OUT_ICONS / "resources" / f"{rid}.png"
         if kind == "heat":
-            if not HEAT_ICON_SRC.exists():
-                raise RuntimeError(f"Missing raw heat icon: {HEAT_ICON_SRC}")
-            build_square_png(magick_bin, [HEAT_ICON_SRC], out_path)
+            # StatUnit.java:25: heatUnits = new StatUnit("heatUnits", "[red]" + Iconc.waves + "[]")
+            # core/assets-raw/fontgen/config.json: waves -> code 59451 (\ue83b)
+            render_icon_glyph_png(magick_bin, "\ue83b", "#e55454", out_path)
             counts["resources"] += 1
             continue
         if kind == "power":
-            render_power_glyph_png(magick_bin, out_path)
+            # Iconc.power (\ue810) in Pal.accent (#ffd37f)
+            render_icon_glyph_png(magick_bin, "\ue810", "#ffd37f", out_path)
             counts["resources"] += 1
             continue
         if kind == "item":

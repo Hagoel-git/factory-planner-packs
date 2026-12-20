@@ -26,6 +26,13 @@
 - **Exact Version:** `2.1.25`
 - **Game Slug / Package Path:** `factorio` → `packs/factorio/2.1.25/`
 - **Raw Dump Provenance:** Factorio `2.1.25` CLI `--dump-data`, `--dump-icon-sprites`, and `--dump-prototype-locale` output under `raw/factorio/2.1.25/script-output/` (read-only, gitignored).
+- **Recreating `raw/factorio/<version>/` (required converter inputs):**
+  1. Launch Factorio `<version>` (with Space Age + Quality + Elevated Rails enabled) using:
+     ```bash
+     factorio --dump-data --dump-icon-sprites --dump-prototype-locale
+     ```
+  2. Copy Factorio's generated `script-output/` folder (containing `data-raw-dump.json`, `*-locale.json`, and icon folders `item/`, `fluid/`, `entity/`, `quality/`, `space-location/`, `surface/`, `virtual-signal/`) to `raw/factorio/<version>/script-output/`.
+  3. *(Optional reference only — not read by `convert.py` or `build_icons.py`)* Download `prototype-api.json` and `runtime-api.json` from `https://lua-api.factorio.com/<version>/` into `raw/factorio/<version>/`.
 
 ## 3. Authoritative References
 - **Primary (exact `2.1.25` schema, defaults & engine behavior):**

@@ -7,7 +7,7 @@
   - `gamedata_tool validate packs/mindustry/160.8 --werror --json` (with `icons.pak`): **PASS** (`0` errors, `0` warnings, `41` intentional text-only option `V-W-1` waivers)
   - `gamedata_tool eval packs/mindustry/160.8 --cases converters/mindustry/cases --json`: **22/22 PASS**
   - `gamedata_tool check-icons packs/mindustry/160.8 --from .tmp_icons/mindustry/160.8 --werror --json`: **PASS** (`170` present — 100% of resources & machines, `0` missing, `41` waived text-only options, `0` invalid, `0` unreferenced, `pak_stale: false`)
-  - `gamedata_tool pack-icons packs/mindustry/160.8 --from .tmp_icons/mindustry/160.8 --verify --json`: **PASS** (`170` icons, 358,209 bytes, byte-verified; machines preserved up to 128×128)
+  - `gamedata_tool pack-icons packs/mindustry/160.8 --from .tmp_icons/mindustry/160.8 --verify --json`: **PASS** (`170` icons, 359,318 bytes, byte-verified; machines preserved up to 128×128; both `heat` and `power` rendered directly from official `icon.ttf`)
   - `gamedata_tool stats packs/mindustry/160.8 --timing --repeat 5`: **~43 ms** median total load (`125` recipes, `80` machines, `87` resources)
   - Determinism check: 2 consecutive runs of `convert.py` produced **byte-identical** SHA-256 hashes across all 9 JSON files.
 
@@ -17,6 +17,9 @@
 - **Exact Version:** `160.8` (`archash=7445105cd2` from `gradle.properties`)
 - **Game Slug / Package Path:** `mindustry` → `packs/mindustry/160.8/`
 - **Raw Dump Provenance:** Official Mindustry `160.8` Java source tree unpacked locally at `raw/mindustry/Mindustry-160.8/` (read-only, gitignored).
+- **Recreating `raw/mindustry/` (required converter inputs):**
+  1. Download and unpack the official Mindustry source tarball from `https://github.com/Anuken/Mindustry/archive/refs/tags/v160.8.tar.gz` to `raw/mindustry/Mindustry-160.8/`.
+  2. No extra hand-drawn or external files are needed: `convert.py` reads `core/src/mindustry/content/*.java` + `core/assets/bundles/bundle.properties`, and `build_icons.py` composites `core/assets-raw/sprites/{items,blocks,units}/` plus `core/assets/fonts/icon.ttf` (`Iconc.waves` `\ue83b` in `#e55454` for Heat, `Iconc.power` `\ue810` in `#ffd37f` for Power).
 
 ## 3. Authoritative References
 - Local Mindustry `160.8` official Java source tree: `raw/mindustry/Mindustry-160.8/core/src/mindustry/`
@@ -39,7 +42,7 @@
 - **Post-test refinements (2026-11-23):**
   - Unified repetitive per-machine extraction and solar recipes into single multi-machine recipes with machine selection: `mine-<ore>` (9 floor ores), `bore-<ore>` (4 wall ores), `crush-sand` (2 wall crafters), `pump-<liquid>` (5 liquids across 4 pumps), and `solar-power` (both solar panels). Moved machine-specific mandatory liquids (e.g. `impact-drill` water, `eruption-drill` / `large-plasma-bore` / `large-cliff-crusher` / `reinforced-pump` hydrogen) to `xin:liquid` `extra_ports`.
   - Replaced `1/s` `power-marker` with canonical `power` resource (`kind: "power"`, `display_unit: "u"`) outputting exact generated power on `solar-power` & `thermal-generator`, and added Project Global `power_mode` (`metric` [default] / `resource` / `both`) controlling `xin:power_in`, `xout:power_out`, and `metrics.power.enabled` across all profiles via inherited `let.net_power` and `let.native_power_out`.
-  - Added authentic icons for both `heat` (`raw/mindustry/heat-unit.png`) and `power` (official `Iconc.power` `\ue810` glyph rendered from `core/assets/fonts/icon.ttf` in `Pal.accent #ffd37f`), bringing resource & machine icon coverage to 100% (`87/87` resources, `80/80` machines).
+  - Added authentic icons for both `heat` (official `Iconc.waves` `\ue83b` glyph rendered from `core/assets/fonts/icon.ttf` in `#e55454` per `StatUnit.java:25`, replacing the temporary hand-drawn `heat-unit.png`) and `power` (official `Iconc.power` `\ue810` glyph rendered from `core/assets/fonts/icon.ttf` in `Pal.accent #ffd37f`), bringing resource & machine icon coverage to 100% (`87/87` resources, `80/80` machines) with zero external raw files outside `Mindustry-160.8/`.
   - Rewrote all UI `"tooltip"` strings to plain player-friendly language (keeping Java source file/line citations strictly in `"notes"` and this document).
 - **0.13.0 Schema Upgrade (2026-12-19):**
   - **Resource kind colors & `rate_invariant` Heat/Power:** Added `#RRGGBB` socket/wire colors for `liquid` (`#4FA8E8`), `gas` (`#B388EB`), `heat` (`#FF7A45`), `unit` (`#7BE087`), `payload` (`#A3B1C6`), and `power` (`#FFD37F`, `Pal.accent`). Enabled `rate_invariant: true` on both `heat` (`display_unit: "Heat"`) and `power` (`display_unit: "u/s"`) so changing project display rate (`/tick`, `/s`, `/min`, `/h`) never scales or suffixes instantaneous Heat or Power values.

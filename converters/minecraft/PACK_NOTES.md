@@ -49,7 +49,20 @@
 - **Exact Version:** `2.9.2` (`gregtech-5.09.54.277.jar`, `cropsnh-2.0.142.jar`, `GTNewHorizonsCoreMod-2.9.106.jar`)
 - **Manifest `game.id`:** `gtnh`
 - **Package Path:** `packs/minecraft/gtnh-2.9.2/` (converter in `converters/minecraft/`, cases in `converters/minecraft/cases/gtnh-2.9.2/`)
-- **Raw Dump Provenance:** NotEnoughSQL (`0.5.7-ShadowTheAge`, HSQLDB `2.7.2`) dump under `raw/minecraft/GTNH-2.9.2/nesql-repository/` (`nesql-db.script` + `image.zip`), pack configs under `raw/minecraft/GTNH-2.9.2/config/` (incl. `cropsnh/`), and exact `GT5-Unofficial-5.09.54.277` + `CropsNH-2.0.142` Java source trees under `raw/minecraft/GTNH-2.9.2/mod-src/` (read-only, gitignored).
+- **Raw Dump Provenance:** NotEnoughSQL (`0.5.7-ShadowTheAge`, HSQLDB `2.7.2`) dump under `raw/minecraft/GTNH-2.9.2/nesql-repository/` (`nesql-db.script` + `image.zip`), pack configs under `raw/minecraft/GTNH-2.9.2/config/` (incl. `cropsnh/` and `mobsinfo/`), runtime dumps from `eec-dumper-1.0.0.jar` (`eec_mob_drops.json`, `bees_dump.json`, `bee_speed_alleles.json`), and exact GTNH mod Java source trees under `raw/minecraft/GTNH-2.9.2/mod-src/` (read-only, gitignored).
+- **Recreating `raw/minecraft/GTNH-<version>/` (required converter inputs):**
+  1. **NotEnoughSQL dump (`nesql-repository/`):** Install the NotEnoughSQL mod (`0.5.7-ShadowTheAge`) in the target GTNH client, launch and export the full database + 64×64 sprites, and place `nesql-db.script` and `image.zip` into `raw/minecraft/GTNH-<version>/nesql-repository/`.
+  2. **EEC & Bees runtime dumps:** Place `eec-dumper-1.0.0.jar` (`modid: eecdumper`) into the GTNH instance's `mods/` folder, launch the game and load a world (it auto-dumps on `PostMobRegistrationEvent` / `FMLServerStartedEvent`), and copy the generated `eec_mob_drops.json`, `bees_dump.json`, and `bee_speed_alleles.json` into `raw/minecraft/GTNH-<version>/`.
+  3. **Modpack configs (`config/`):** Copy the GTNH instance's `config/` folder (used for `config/cropsnh/`, `config/mobsinfo/`, `config/GregTech/`, etc.) into `raw/minecraft/GTNH-<version>/config/`.
+  4. **Mod Java sources (`mod-src/`):** Download/unpack the exact version-matched GTNH GitHub source trees (matching the jar versions in `mods/`) into `raw/minecraft/GTNH-<version>/mod-src/`:
+     - `GT5-Unofficial-<ver>/` (`GTNewHorizons/GT5-Unofficial`)
+     - `CropsNH-<ver>/` (`GTNewHorizons/CropsNH`)
+     - `NewHorizonsCoreMod-<ver>/` (`GTNewHorizons/NewHorizonsCoreMod`)
+     - `Botania-<ver>/` (`GTNewHorizons/Botania`)
+     - `BloodMagic-<ver>/` (`GTNewHorizons/BloodMagic`)
+     - `BloodArsenal-<ver>/` (`GTNewHorizons/BloodArsenal`)
+     - `WitcheryExtras-<ver>/` (`GTNewHorizons/WitcheryExtras`)
+  5. *(Icons)* Thaumcraft compound aspect icons (`File:Aspect-<Name>.png`) are fetched/cached automatically from `https://wiki.gtnewhorizons.com/` into `.tmp_icons/minecraft/_wiki_aspect_cache/` by `build_icons.py`.
 
 ## 3. Authoritative References
 - **Primary (exact `2.9.2` local data & engine source):**
