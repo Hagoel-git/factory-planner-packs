@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage authentic Factorio 2.1.25 PNG icons into .tmp_icons/factorio/2.1.25/.
 
-Copies native <= 64x64 square PNG sprites directly from
+Copies native <= 128x128 (64x64 native) square PNG sprites directly from
 raw/factorio/2.1.25/script-output/ with zero fabricated placeholder icons.
 """
 
@@ -28,6 +28,10 @@ SPECIAL_RESOURCE_ICONS = {
 
 SPECIAL_MACHINE_ICONS = {
     "spoiling": RAW_DIR / "item" / "spoilage.png",
+}
+
+UI_ICONS = {
+    "aquilo": RAW_DIR / "space-location" / "aquilo.png",
 }
 
 SURFACE_OPTION_ICONS = {
@@ -59,7 +63,7 @@ def verify_png_v_icon_1(path: Path) -> tuple[int, int]:
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError(f"Not a PNG: {path}")
     w, h = struct.unpack(">II", data[16:24])
-    if w != h or w > 64 or w <= 0:
+    if w != h or w > 128 or w <= 0:
         raise ValueError(f"Icon fails V-ICON-1 ({w}x{h}): {path}")
     return w, h
 
@@ -84,7 +88,7 @@ def stage_icons() -> dict[str, int]:
     with open(PKG_DIR / "machines.json", "r", encoding="utf-8") as f:
         machines = json.load(f)["machines"]
 
-    counts = {"resources": 0, "machines": 0, "options": 0}
+    counts = {"resources": 0, "machines": 0, "options": 0, "ui": 0}
 
     # 1. Resources
     for r in resources:
@@ -134,6 +138,14 @@ def stage_icons() -> dict[str, int]:
         if k in SOLAR_LOCATION_ICONS:
             copy_icon(SOLAR_LOCATION_ICONS[k], ICON_OUT / "options" / "solar_locations" / f"{k}.png")
             counts["options"] += 1
+
+    # 4. Standalone UI icons declared in game.json
+    for ui_entry in manifest.get("ui_icons") or []:
+        uid = ui_entry["id"]
+        if uid not in UI_ICONS:
+            raise KeyError(f"No raw sprite mapped for ui_icon {uid!r}")
+        copy_icon(UI_ICONS[uid], ICON_OUT / "ui" / f"{uid}.png")
+        counts["ui"] += 1
 
     return counts
 

@@ -32,6 +32,14 @@ SURFACE_ATTR_MAP = {
     "aquilo": "on_aquilo",
     "space-platform": "on_space",
 }
+SURFACE_DISPLAY_LABEL = {
+    "nauvis": "Nauvis",
+    "vulcanus": "Vulcanus",
+    "gleba": "Gleba",
+    "fulgora": "Fulgora",
+    "aquilo": "Aquilo",
+    "space-platform": "Space",
+}
 
 PROD_TECH_MAP = {
     "steel-plate-productivity": "steel",
@@ -734,6 +742,16 @@ def convert() -> dict[str, Any]:
             report["id_collisions"].append({"kind": "recipe", "id": rid, "shard": shard})
             raise ValueError(f"Duplicate recipe id: {rid}")
         seen_recipe_ids.add(rid)
+        attrs = dict(rec.get("attrs") or {})
+        if shard != "crafting":
+            attrs["group"] = shard
+        allowed_surfaces = [s for s in SURFACES if attrs.get(SURFACE_ATTR_MAP[s], True)]
+        if len(allowed_surfaces) == 1:
+            attrs["exclusive_surface"] = SURFACE_DISPLAY_LABEL[allowed_surfaces[0]]
+        if attrs:
+            rec["attrs"] = attrs
+        else:
+            rec.pop("attrs", None)
         shards[shard].append(rec)
 
     def choose_raw_shard(rid: str, cats: list[str], is_auto_recycling: bool) -> str:

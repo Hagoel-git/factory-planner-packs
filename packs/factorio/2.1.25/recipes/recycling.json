@@ -2,6 +2,7 @@
   "recipes": [
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "accumulator-recycling",
@@ -29,6 +30,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "active-provider-chest-recycling",
@@ -60,6 +62,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "advanced-circuit-recycling",
@@ -91,6 +94,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "agricultural-science-pack-recycling",
@@ -116,6 +120,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "agricultural-tower-recycling",
@@ -151,6 +156,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "arithmetic-combinator-recycling",
@@ -178,6 +184,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "artificial-jellynut-soil-recycling",
@@ -209,6 +216,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "artificial-yumako-soil-recycling",
@@ -240,6 +248,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "artillery-shell-recycling",
@@ -275,6 +284,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "artillery-turret-recycling",
@@ -310,6 +320,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "artillery-wagon-recycling",
@@ -349,6 +360,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "assembling-machine-1-recycling",
@@ -380,6 +392,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "assembling-machine-2-recycling",
@@ -415,6 +428,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "assembling-machine-3-recycling",
@@ -442,6 +456,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "asteroid-collector-recycling",
@@ -473,6 +488,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "atomic-bomb-recycling",
@@ -504,6 +520,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "automation-science-pack-recycling",
@@ -529,6 +546,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "barrel-recycling",
@@ -552,6 +570,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "battery-equipment-recycling",
@@ -579,6 +598,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "battery-mk2-equipment-recycling",
@@ -610,6 +630,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "battery-mk3-equipment-recycling",
@@ -637,6 +658,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "battery-recycling",
@@ -664,6 +686,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "beacon-recycling",
@@ -699,6 +722,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "belt-immunity-equipment-recycling",
@@ -726,6 +750,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "big-electric-pole-recycling",
@@ -757,6 +782,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "big-mining-drill-recycling",
@@ -792,6 +818,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "biochamber-recycling",
@@ -831,6 +858,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "bioflux-recycling",
@@ -856,6 +884,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "biolab-recycling",
@@ -881,6 +910,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "biter-egg-recycling",
@@ -906,6 +936,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "boiler-recycling",
@@ -933,6 +964,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "buffer-chest-recycling",
@@ -964,6 +996,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "bulk-inserter-recycling",
@@ -999,6 +1032,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "burner-inserter-recycling",
@@ -1026,6 +1060,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "burner-mining-drill-recycling",
@@ -1057,6 +1092,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "calcite-recycling",
@@ -1082,6 +1118,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "cannon-shell-recycling",
@@ -1113,6 +1150,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "captive-biter-spawner-recycling",
@@ -1138,6 +1176,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "capture-robot-rocket-recycling",
@@ -1173,6 +1212,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "car-recycling",
@@ -1204,6 +1244,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "carbon-fiber-recycling",
@@ -1229,6 +1270,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "carbon-recycling",
@@ -1254,6 +1296,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "carbonic-asteroid-chunk-recycling",
@@ -1279,6 +1322,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "cargo-bay-recycling",
@@ -1310,6 +1354,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "cargo-landing-pad-recycling",
@@ -1341,6 +1386,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "cargo-wagon-recycling",
@@ -1372,6 +1418,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "centrifuge-recycling",
@@ -1407,6 +1454,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "chemical-plant-recycling",
@@ -1442,6 +1490,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "chemical-science-pack-recycling",
@@ -1467,6 +1516,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "cliff-explosives-recycling",
@@ -1502,6 +1552,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "cluster-grenade-recycling",
@@ -1533,6 +1584,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "coal-recycling",
@@ -1558,6 +1610,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "combat-shotgun-recycling",
@@ -1593,6 +1646,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "concrete-recycling",
@@ -1620,6 +1674,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "constant-combinator-recycling",
@@ -1647,6 +1702,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "construction-robot-recycling",
@@ -1674,6 +1730,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "copper-bacteria-recycling",
@@ -1699,6 +1756,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "copper-cable-recycling",
@@ -1722,6 +1780,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "copper-ore-recycling",
@@ -1747,6 +1806,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "copper-plate-recycling",
@@ -1772,6 +1832,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "crude-oil-barrel-recycling",
@@ -1795,6 +1856,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "crusher-recycling",
@@ -1826,6 +1888,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "cryogenic-plant-recycling",
@@ -1861,6 +1924,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "cryogenic-science-pack-recycling",
@@ -1886,6 +1950,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "decider-combinator-recycling",
@@ -1913,6 +1978,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "defender-capsule-recycling",
@@ -1944,6 +2010,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "depleted-uranium-fuel-cell-recycling",
@@ -1969,6 +2036,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "destroyer-capsule-recycling",
@@ -2000,6 +2068,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "discharge-defense-equipment-recycling",
@@ -2031,6 +2100,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "display-panel-recycling",
@@ -2058,6 +2128,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "distractor-capsule-recycling",
@@ -2085,6 +2156,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "efficiency-module-2-recycling",
@@ -2116,6 +2188,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "efficiency-module-3-recycling",
@@ -2151,6 +2224,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "efficiency-module-recycling",
@@ -2178,6 +2252,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "electric-engine-unit-recycling",
@@ -2205,6 +2280,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "electric-furnace-recycling",
@@ -2236,6 +2312,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "electric-mining-drill-recycling",
@@ -2267,6 +2344,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "electromagnetic-plant-recycling",
@@ -2302,6 +2380,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "electromagnetic-science-pack-recycling",
@@ -2327,6 +2406,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "electronic-circuit-recycling",
@@ -2354,6 +2434,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "energy-shield-equipment-recycling",
@@ -2381,6 +2462,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "energy-shield-mk2-equipment-recycling",
@@ -2412,6 +2494,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "engine-unit-recycling",
@@ -2443,6 +2526,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "exoskeleton-equipment-recycling",
@@ -2474,6 +2558,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "explosive-cannon-shell-recycling",
@@ -2505,6 +2590,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "explosive-rocket-recycling",
@@ -2532,6 +2618,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "explosive-uranium-cannon-shell-recycling",
@@ -2559,6 +2646,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "explosives-recycling",
@@ -2584,6 +2672,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "express-splitter-recycling",
@@ -2615,6 +2704,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "express-transport-belt-recycling",
@@ -2642,6 +2732,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "express-underground-belt-recycling",
@@ -2669,6 +2760,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fast-inserter-recycling",
@@ -2700,6 +2792,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fast-splitter-recycling",
@@ -2731,6 +2824,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fast-transport-belt-recycling",
@@ -2758,6 +2852,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fast-underground-belt-recycling",
@@ -2785,6 +2880,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "firearm-magazine-recycling",
@@ -2808,6 +2904,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fission-reactor-equipment-recycling",
@@ -2839,6 +2936,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "flamethrower-ammo-recycling",
@@ -2864,6 +2962,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "flamethrower-recycling",
@@ -2891,6 +2990,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "flamethrower-turret-recycling",
@@ -2926,6 +3026,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fluid-wagon-recycling",
@@ -2961,6 +3062,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fluoroketone-cold-barrel-recycling",
@@ -2984,6 +3086,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fluoroketone-hot-barrel-recycling",
@@ -3007,6 +3110,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "flying-robot-frame-recycling",
@@ -3042,6 +3146,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "foundation-recycling",
@@ -3077,6 +3182,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "foundry-recycling",
@@ -3112,6 +3218,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fusion-generator-recycling",
@@ -3143,6 +3250,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fusion-power-cell-recycling",
@@ -3168,6 +3276,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fusion-reactor-equipment-recycling",
@@ -3211,6 +3320,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "fusion-reactor-recycling",
@@ -3242,6 +3352,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "gate-recycling",
@@ -3273,6 +3384,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "grenade-recycling",
@@ -3300,6 +3412,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "gun-turret-recycling",
@@ -3331,6 +3444,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "hazard-concrete-recycling",
@@ -3358,6 +3472,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "heat-exchanger-recycling",
@@ -3389,6 +3504,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "heat-pipe-recycling",
@@ -3416,6 +3532,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "heating-tower-recycling",
@@ -3447,6 +3564,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "heavy-armor-recycling",
@@ -3474,6 +3592,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "heavy-oil-barrel-recycling",
@@ -3497,6 +3616,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "holmium-ore-recycling",
@@ -3522,6 +3642,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "holmium-plate-recycling",
@@ -3547,6 +3668,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "ice-platform-recycling",
@@ -3570,6 +3692,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "ice-recycling",
@@ -3595,6 +3718,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "inserter-recycling",
@@ -3626,6 +3750,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "iron-bacteria-recycling",
@@ -3651,6 +3776,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "iron-chest-recycling",
@@ -3674,6 +3800,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "iron-gear-wheel-recycling",
@@ -3697,6 +3824,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "iron-ore-recycling",
@@ -3722,6 +3850,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "iron-plate-recycling",
@@ -3747,6 +3876,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "iron-stick-recycling",
@@ -3770,6 +3900,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "jelly-recycling",
@@ -3795,6 +3926,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "jellynut-recycling",
@@ -3820,6 +3952,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "jellynut-seed-recycling",
@@ -3845,6 +3978,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "lab-recycling",
@@ -3876,6 +4010,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "land-mine-recycling",
@@ -3903,6 +4038,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "landfill-recycling",
@@ -3928,6 +4064,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "landing-pad-unloading-bay-recycling",
@@ -3963,6 +4100,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "laser-turret-recycling",
@@ -3994,6 +4132,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "light-armor-recycling",
@@ -4017,6 +4156,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "light-oil-barrel-recycling",
@@ -4040,6 +4180,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "lightning-collector-recycling",
@@ -4071,6 +4212,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "lightning-rod-recycling",
@@ -4102,6 +4244,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "lithium-plate-recycling",
@@ -4127,6 +4270,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "lithium-recycling",
@@ -4152,6 +4296,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "locomotive-recycling",
@@ -4183,6 +4328,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "logistic-robot-recycling",
@@ -4210,6 +4356,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "logistic-science-pack-recycling",
@@ -4235,6 +4382,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "long-handed-inserter-recycling",
@@ -4266,6 +4414,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "low-density-structure-recycling",
@@ -4297,6 +4446,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "lubricant-barrel-recycling",
@@ -4320,6 +4470,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "mech-armor-recycling",
@@ -4359,6 +4510,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "medium-electric-pole-recycling",
@@ -4390,6 +4542,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "metallic-asteroid-chunk-recycling",
@@ -4415,6 +4568,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "metallurgic-science-pack-recycling",
@@ -4440,6 +4594,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "military-science-pack-recycling",
@@ -4465,6 +4620,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "modular-armor-recycling",
@@ -4492,6 +4648,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "night-vision-equipment-recycling",
@@ -4519,6 +4676,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "nuclear-fuel-recycling",
@@ -4546,6 +4704,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "nuclear-reactor-recycling",
@@ -4581,6 +4740,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "nutrients-recycling",
@@ -4604,6 +4764,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "offshore-pump-recycling",
@@ -4631,6 +4792,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "oil-refinery-recycling",
@@ -4670,6 +4832,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "overgrowth-jellynut-soil-recycling",
@@ -4705,6 +4868,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "overgrowth-yumako-soil-recycling",
@@ -4740,6 +4904,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "oxide-asteroid-chunk-recycling",
@@ -4765,6 +4930,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "passive-provider-chest-recycling",
@@ -4796,6 +4962,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "pentapod-egg-recycling",
@@ -4821,6 +4988,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "personal-laser-defense-equipment-recycling",
@@ -4852,6 +5020,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "personal-roboport-equipment-recycling",
@@ -4887,6 +5056,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "personal-roboport-mk2-equipment-recycling",
@@ -4918,6 +5088,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "petroleum-gas-barrel-recycling",
@@ -4941,6 +5112,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "piercing-rounds-magazine-recycling",
@@ -4972,6 +5144,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "piercing-shotgun-shell-recycling",
@@ -5003,6 +5176,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "pipe-recycling",
@@ -5026,6 +5200,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "pipe-to-ground-recycling",
@@ -5053,6 +5228,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "plastic-bar-recycling",
@@ -5078,6 +5254,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "poison-capsule-recycling",
@@ -5109,6 +5286,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "power-armor-mk2-recycling",
@@ -5148,6 +5326,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "power-armor-recycling",
@@ -5179,6 +5358,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "power-switch-recycling",
@@ -5210,6 +5390,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "processing-unit-recycling",
@@ -5237,6 +5418,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "production-science-pack-recycling",
@@ -5262,6 +5444,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "productivity-module-2-recycling",
@@ -5293,6 +5476,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "productivity-module-3-recycling",
@@ -5328,6 +5512,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "productivity-module-recycling",
@@ -5355,6 +5540,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "programmable-speaker-recycling",
@@ -5390,6 +5576,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "promethium-asteroid-chunk-recycling",
@@ -5415,6 +5602,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "promethium-science-pack-recycling",
@@ -5440,6 +5628,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "pump-recycling",
@@ -5471,6 +5660,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "pumpjack-recycling",
@@ -5506,6 +5696,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "quality-module-2-recycling",
@@ -5537,6 +5728,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "quality-module-3-recycling",
@@ -5572,6 +5764,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "quality-module-recycling",
@@ -5599,6 +5792,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "quantum-processor-recycling",
@@ -5638,6 +5832,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "radar-recycling",
@@ -5669,6 +5864,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rail-chain-signal-recycling",
@@ -5696,6 +5892,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rail-ramp-recycling",
@@ -5727,6 +5924,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rail-recycling",
@@ -5758,6 +5956,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rail-signal-recycling",
@@ -5785,6 +5984,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rail-support-recycling",
@@ -5812,6 +6012,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "railgun-ammo-recycling",
@@ -5843,6 +6044,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "railgun-recycling",
@@ -5874,6 +6076,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "railgun-turret-recycling",
@@ -5909,6 +6112,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "raw-fish-recycling",
@@ -5934,6 +6138,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "recycler-recycling",
@@ -5969,6 +6174,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "refined-concrete-recycling",
@@ -6000,6 +6206,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "refined-hazard-concrete-recycling",
@@ -6031,6 +6238,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "repair-pack-recycling",
@@ -6058,6 +6266,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "requester-chest-recycling",
@@ -6089,6 +6298,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "roboport-recycling",
@@ -6120,6 +6330,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rocket-fuel-recycling",
@@ -6143,6 +6354,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rocket-launcher-recycling",
@@ -6174,6 +6386,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rocket-recycling",
@@ -6201,6 +6414,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rocket-silo-recycling",
@@ -6240,6 +6454,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "rocket-turret-recycling",
@@ -6279,6 +6494,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "prod_tech": "scrap"
       },
       "id": "scrap-recycling",
@@ -6358,6 +6574,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "selector-combinator-recycling",
@@ -6385,6 +6602,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "shotgun-recycling",
@@ -6420,6 +6638,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "shotgun-shell-recycling",
@@ -6447,6 +6666,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "slowdown-capsule-recycling",
@@ -6478,6 +6698,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "small-electric-pole-recycling",
@@ -6505,6 +6726,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "small-lamp-recycling",
@@ -6536,6 +6758,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "solar-panel-equipment-recycling",
@@ -6567,6 +6790,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "solar-panel-recycling",
@@ -6598,6 +6822,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "solid-fuel-recycling",
@@ -6623,6 +6848,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "space-platform-foundation-recycling",
@@ -6650,6 +6876,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "space-platform-starter-pack-recycling",
@@ -6681,6 +6908,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "space-science-pack-recycling",
@@ -6706,6 +6934,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "speed-module-2-recycling",
@@ -6737,6 +6966,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "speed-module-3-recycling",
@@ -6772,6 +7002,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "speed-module-recycling",
@@ -6799,6 +7030,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "spidertron-recycling",
@@ -6838,6 +7070,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "splitter-recycling",
@@ -6869,6 +7102,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "spoilage-recycling",
@@ -6894,6 +7128,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "stack-inserter-recycling",
@@ -6929,6 +7164,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "steam-engine-recycling",
@@ -6960,6 +7196,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "steam-turbine-recycling",
@@ -6991,6 +7228,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "steel-chest-recycling",
@@ -7014,6 +7252,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "steel-furnace-recycling",
@@ -7041,6 +7280,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "steel-plate-recycling",
@@ -7066,6 +7306,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "stone-brick-recycling",
@@ -7091,6 +7332,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "stone-furnace-recycling",
@@ -7114,6 +7356,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "stone-recycling",
@@ -7139,6 +7382,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "stone-wall-recycling",
@@ -7162,6 +7406,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "storage-chest-recycling",
@@ -7193,6 +7438,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "storage-tank-recycling",
@@ -7220,6 +7466,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "submachine-gun-recycling",
@@ -7251,6 +7498,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "substation-recycling",
@@ -7282,6 +7530,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "sulfur-recycling",
@@ -7307,6 +7556,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "sulfuric-acid-barrel-recycling",
@@ -7330,6 +7580,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "supercapacitor-recycling",
@@ -7365,6 +7616,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "superconductor-recycling",
@@ -7390,6 +7642,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "tank-recycling",
@@ -7425,6 +7678,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "tesla-ammo-recycling",
@@ -7452,6 +7706,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "tesla-turret-recycling",
@@ -7487,6 +7742,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "teslagun-recycling",
@@ -7518,6 +7774,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "thruster-recycling",
@@ -7549,6 +7806,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "toolbelt-equipment-recycling",
@@ -7576,6 +7834,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "train-stop-recycling",
@@ -7611,6 +7870,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "transport-belt-recycling",
@@ -7638,6 +7898,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "tree-seed-recycling",
@@ -7663,6 +7924,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "tungsten-carbide-recycling",
@@ -7688,6 +7950,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "tungsten-ore-recycling",
@@ -7713,6 +7976,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "tungsten-plate-recycling",
@@ -7738,6 +8002,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "turbo-splitter-recycling",
@@ -7769,6 +8034,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "turbo-transport-belt-recycling",
@@ -7796,6 +8062,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "turbo-underground-belt-recycling",
@@ -7823,6 +8090,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "underground-belt-recycling",
@@ -7850,6 +8118,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "uranium-235-recycling",
@@ -7875,6 +8144,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "uranium-238-recycling",
@@ -7900,6 +8170,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "uranium-cannon-shell-recycling",
@@ -7927,6 +8198,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "uranium-fuel-cell-recycling",
@@ -7952,6 +8224,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "uranium-ore-recycling",
@@ -7977,6 +8250,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "uranium-rounds-magazine-recycling",
@@ -8004,6 +8278,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "utility-science-pack-recycling",
@@ -8029,6 +8304,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "water-barrel-recycling",
@@ -8052,6 +8328,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "wood-recycling",
@@ -8077,6 +8354,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "wooden-chest-recycling",
@@ -8100,6 +8378,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "yumako-mash-recycling",
@@ -8125,6 +8404,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "yumako-recycling",
@@ -8150,6 +8430,7 @@
     },
     {
       "attrs": {
+        "group": "recycling",
         "is_auto_recycling": true
       },
       "id": "yumako-seed-recycling",

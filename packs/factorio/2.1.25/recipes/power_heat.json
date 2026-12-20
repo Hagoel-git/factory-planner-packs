@@ -2,6 +2,7 @@
   "recipes": [
     {
       "attrs": {
+        "group": "power_heat",
         "on_space": false
       },
       "id": "boiler-steam-165c",
@@ -25,7 +26,8 @@
     },
     {
       "attrs": {
-        "gen_mw": 50
+        "gen_mw": 50,
+        "group": "power_heat"
       },
       "id": "fusion-generator-power",
       "in": [
@@ -47,6 +49,9 @@
       "time": 1
     },
     {
+      "attrs": {
+        "group": "power_heat"
+      },
       "id": "fusion-reactor-plasma",
       "in": [
         [
@@ -71,6 +76,9 @@
       "time": 400
     },
     {
+      "attrs": {
+        "group": "power_heat"
+      },
       "id": "heat-exchanger-steam-500c",
       "in": [
         [
@@ -96,6 +104,7 @@
     },
     {
       "attrs": {
+        "group": "power_heat",
         "on_space": false
       },
       "id": "heating-tower-heat",
@@ -115,6 +124,9 @@
       "time": 1
     },
     {
+      "attrs": {
+        "group": "power_heat"
+      },
       "id": "nuclear-reactor-heat",
       "in": [
         [
@@ -142,6 +154,9 @@
       "time": 200
     },
     {
+      "attrs": {
+        "group": "power_heat"
+      },
       "id": "solar-power",
       "machines": [
         "solar-panel"
@@ -157,7 +172,8 @@
     },
     {
       "attrs": {
-        "gen_mw": 0.9
+        "gen_mw": 0.9,
+        "group": "power_heat"
       },
       "id": "steam-engine-165c",
       "in": [
@@ -174,7 +190,8 @@
     },
     {
       "attrs": {
-        "gen_mw": 1.8
+        "gen_mw": 1.8,
+        "group": "power_heat"
       },
       "id": "steam-turbine-165c",
       "in": [
@@ -191,7 +208,8 @@
     },
     {
       "attrs": {
-        "gen_mw": 5.82
+        "gen_mw": 5.82,
+        "group": "power_heat"
       },
       "id": "steam-turbine-500c",
       "in": [

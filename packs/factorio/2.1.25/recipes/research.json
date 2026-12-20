@@ -3,7 +3,8 @@
     {
       "attrs": {
         "allows_productivity": true,
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "research"
       },
       "id": "research",
       "in": [

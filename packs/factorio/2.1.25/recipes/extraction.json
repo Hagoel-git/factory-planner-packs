@@ -2,6 +2,8 @@
   "recipes": [
     {
       "attrs": {
+        "exclusive_surface": "Gleba",
+        "group": "extraction",
         "harvest_spores": 15,
         "on_aquilo": false,
         "on_fulgora": false,
@@ -30,6 +32,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Nauvis",
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -57,6 +61,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Gleba",
+        "group": "extraction",
         "harvest_spores": 15,
         "on_aquilo": false,
         "on_fulgora": false,
@@ -86,6 +92,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Vulcanus",
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -110,6 +118,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -133,6 +142,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Nauvis",
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -157,6 +168,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Nauvis",
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -181,6 +194,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Fulgora",
+        "group": "extraction",
         "on_aquilo": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -205,6 +220,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_space": false,
@@ -228,6 +244,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Vulcanus",
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -250,6 +268,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Nauvis",
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -279,6 +299,8 @@
     {
       "attrs": {
         "allows_quality": false,
+        "exclusive_surface": "Aquilo",
+        "group": "extraction",
         "on_fulgora": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -301,6 +323,8 @@
     {
       "attrs": {
         "allows_quality": false,
+        "exclusive_surface": "Fulgora",
+        "group": "extraction",
         "on_aquilo": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -323,6 +347,8 @@
     {
       "attrs": {
         "allows_quality": false,
+        "exclusive_surface": "Vulcanus",
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -345,6 +371,7 @@
     {
       "attrs": {
         "allows_quality": false,
+        "group": "extraction",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_space": false,
@@ -367,6 +394,7 @@
       "attrs": {
         "allows_productivity": true,
         "allows_quality": false,
+        "group": "extraction",
         "is_infinite_fluid": true,
         "on_fulgora": false,
         "on_gleba": false,
@@ -390,6 +418,8 @@
       "attrs": {
         "allows_productivity": true,
         "allows_quality": false,
+        "exclusive_surface": "Aquilo",
+        "group": "extraction",
         "is_infinite_fluid": true,
         "on_fulgora": false,
         "on_gleba": false,
@@ -414,6 +444,8 @@
       "attrs": {
         "allows_productivity": true,
         "allows_quality": false,
+        "exclusive_surface": "Aquilo",
+        "group": "extraction",
         "on_fulgora": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -437,6 +469,8 @@
       "attrs": {
         "allows_productivity": true,
         "allows_quality": false,
+        "exclusive_surface": "Vulcanus",
+        "group": "extraction",
         "is_infinite_fluid": true,
         "on_aquilo": false,
         "on_fulgora": false,

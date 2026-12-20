@@ -93,6 +93,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -131,6 +132,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -3397,6 +3399,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -3442,6 +3445,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -4204,6 +4208,7 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Fulgora",
         "on_aquilo": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -4783,6 +4788,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Space",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,

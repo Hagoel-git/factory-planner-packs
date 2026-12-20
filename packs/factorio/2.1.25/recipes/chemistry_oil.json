@@ -3,7 +3,8 @@
     {
       "attrs": {
         "allows_productivity": true,
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "chemistry_oil"
       },
       "id": "advanced-oil-processing",
       "in": [
@@ -39,6 +40,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Space",
+        "group": "chemistry_oil",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -75,6 +78,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Space",
+        "group": "chemistry_oil",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -111,7 +116,8 @@
     {
       "attrs": {
         "allows_productivity": true,
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "chemistry_oil"
       },
       "id": "basic-oil-processing",
       "in": [
@@ -134,7 +140,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "chemistry_oil"
       },
       "id": "coal-liquefaction",
       "in": [
@@ -174,7 +181,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "chemistry_oil"
       },
       "id": "coal-synthesis",
       "in": [
@@ -204,6 +212,9 @@
       "time": 2
     },
     {
+      "attrs": {
+        "group": "chemistry_oil"
+      },
       "id": "flamethrower-ammo",
       "in": [
         [
@@ -229,7 +240,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "chemistry_oil"
       },
       "id": "holmium-solution",
       "in": [
@@ -260,7 +272,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "chemistry_oil"
       },
       "id": "ice-melting",
       "in": [
@@ -284,7 +297,8 @@
     {
       "attrs": {
         "allows_productivity": true,
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "chemistry_oil"
       },
       "id": "lubricant",
       "in": [
@@ -307,7 +321,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "chemistry_oil"
       },
       "id": "simple-coal-liquefaction",
       "in": [
@@ -338,7 +353,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "chemistry_oil"
       },
       "id": "solid-fuel-from-heavy-oil",
       "in": [
@@ -361,7 +377,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "chemistry_oil"
       },
       "id": "solid-fuel-from-light-oil",
       "in": [
@@ -384,7 +401,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "chemistry_oil"
       },
       "id": "solid-fuel-from-petroleum-gas",
       "in": [
@@ -408,6 +426,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Space",
+        "group": "chemistry_oil",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -440,6 +460,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Space",
+        "group": "chemistry_oil",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,

@@ -1,7 +1,7 @@
 # Factorio (2.1.25) — Factory Planner GameData v4 Pack Notes
 
 ## 1. Status
-- **Current Phase:** Phase 6 — Complete & Verified (ready for in-app testing)
+- **Current Phase:** Phase 6 — Complete & Verified (v0.13.0 schema upgrade complete, ready for in-app testing)
 - **Phase 2 Planning Roadmap:**
   - [x] **Round 1:** Scope, Surface/Planet Picker Filters, Recycling & Special Subsystems (v1 vs Deferred v2+)
   - [x] **Round 2:** Recipe Unification, Multi-Category Crafters & Extractors (including drag-connect UX)
@@ -10,14 +10,14 @@
   - [x] **Round 5:** Infinite Research Project Globals, Labs & Rocket Silos
   - [x] **Round 6:** Metrics, Canvas UX, Sharding & Icon Plan
   - [x] **Stage 2C:** Consolidated Pack Blueprint sign-off & `template/game.json` smoke-test
-- **Last Verified:** 2026-11-24 (updated for rebuilt `gamedata_tool` schema additions: `rate_invariant`, split-sign labels, plain SI `MW` unit, and option tooltips)
+- **Last Verified:** `gamedata_tool 0.13.0 (schema_version 4)` (2026-12-20)
   - `gamedata_tool validate packs/factorio/2.1.25 --no-icons --werror --json`: **PASS** (`0` errors, `0` warnings)
   - `gamedata_tool validate packs/factorio/2.1.25 --werror --json` (with `icons.pak`): **PASS** (`0` errors, `0` warnings, `20` intentional text-only option `V-W-1` waivers)
-  - `gamedata_tool eval packs/factorio/2.1.25 --cases converters/factorio/cases --json`: **25/25 PASS**
+  - `gamedata_tool eval packs/factorio/2.1.25 --cases converters/factorio/cases --json`: **31/31 PASS** (25 core mechanic cases + 6 v0.13 `icon`/`node_view` UI cases)
   - `rate_invariant` `--rate min` verification (`gamedata_tool eval --rate min`): `solar-panel` (`0.042 MW`), `nuclear-reactor` (`120 MW` heat, `0.3` cells/min), `heating-tower` (`40 MW` heat, `240` coal/min), `heat-exchanger` (`10 MW` heat, `618.56` water/min → `6185.57` steam/min), `coal-liquefaction` `power_mode=resource` (`0.434 MW` power_in), `steam-turbine` `power_mode=both` (`5.82 MW` power_out, `3600` steam/min) — **all PASS**
-  - `gamedata_tool check-icons packs/factorio/2.1.25 --from .tmp_icons/factorio/2.1.25 --werror --json`: **PASS** (`377` present — 100% of resources & machines + all visual option sets, `0` missing, `20` waived text-only options, `0` invalid, `0` unreferenced, `0` case mismatches, `pak_stale: false`)
-  - `gamedata_tool pack-icons packs/factorio/2.1.25 --from .tmp_icons/factorio/2.1.25 --verify --json`: **PASS** (`377` icons, `3,148,546` bytes, byte-verified)
-  - `gamedata_tool stats packs/factorio/2.1.25 --timing --repeat 5 --json`: **~130–140 ms** median total load (`13` files; `308` resources, `35` machines, `651` recipes)
+  - `gamedata_tool check-icons packs/factorio/2.1.25 --from .tmp_icons/factorio/2.1.25 --werror --json`: **PASS** (`378` present — 100% of resources, machines, visual option sets, and `ui:aquilo`, `0` missing, `20` waived text-only options, `0` invalid, `0` unreferenced, `0` case mismatches, `pak_stale: false`)
+  - `gamedata_tool pack-icons packs/factorio/2.1.25 --from .tmp_icons/factorio/2.1.25 --verify --json`: **PASS** (`378` icons, `3,158,922` bytes, byte-verified)
+  - `gamedata_tool stats packs/factorio/2.1.25 --timing --repeat 5`: **~121 ms** median total load (`13` files; `308` resources, `35` machines, `1` UI icon, `651` recipes; `node_view` 13/14 profiles, `icon_badge` 29/35 machines, `recipe_picker` 9 custom tabs / 2 filters / 4 `row_meta` / 2 sorts, `6` `totals_sections`, `2` standalone `panels`)
   - Parameter sweeps verified: `boiler-steam-165c` (`quality` → `30 / 39 / 48 / 57 / 75 /min` pollution), `solar-power` (`solar_location` → all 11 planet surfaces + space orbits), `research` (`research_preset` → all 9 presets + `custom` pack toggles), `electronic-circuit` (`beacon_quality` → `1.5×` to `2.5×`).
   - Determinism check: 2 consecutive runs of `convert.py` produced **byte-identical** SHA-256 hashes across all `13` JSON files.
 
@@ -85,6 +85,13 @@
   - **Sign-Off & Post-Handover Refinements (2026-11-24):**
     - `"Reactor neighbors"` label on `fa_fusion_generator`; per-tree harvest spore emissions (`15` spores/harvest on Yumako & Jellystem → `3 * agri_plots / min`, `0` on Nauvis trees) added to Agricultural Tower's `4/min`; confirmed pollution scaling `base * energy_mult * pol_mult * fuel_emissions_mult` (including Biochamber negative pollution) and Boiler quality pollution scaling (`30 × q_mult / min` → `30 / 39 / 48 / 57 / 75`). Note on `agricultural-tower` power: `0.1 MW/tower` reflects active `energy_usage` (`100 kW`; crane also peaks `100 kW` while moving, `0 kW` idle waiting for growth).
     - Upgraded pack for GameData v4 schema additions: `rate_invariant: true` on `resource_kinds.power` (`MW`) and `resource_kinds.heat` (`MW`, changed from `MJ`), `positive_label: "Emitted"` / `negative_label: "Absorbed"` on `metrics.pollution`, plain `"MW"` on `metrics.aquilo_heating` for SI auto-scaling, dynamically generated `option_sets.modules` `"tooltip"` strings from `data-raw-dump.json` (`module.<id>.effect`), and concise `"tooltip"` strings on `option_sets.qualities`.
+  - **0.13.0 Schema Upgrade (2026-12-20):**
+    - **Resource kind colors:** Added `#RRGGBB` socket/wire colors for `fluid` (`#4FA8E8`), `heat` (`#FF7A45`), and `power` (`#F5B841`).
+    - **Option tooltips & badge styles:** Added player-facing `tooltip`, `badge_label`, and `badge_color` across `qualities`, `surfaces`, `power_modes`, `research_speeds`, `solar_locations`, and `research_presets`.
+    - **Corner `icon_badge` & `node_view.header_badges`:** Added `bottom_left` `quality` icon-only corner pips (mirroring Factorio 2.0, visible when `!= 'normal'`) on all 9 quality-scaled profiles (`29/35` machines) plus `bottom_right` `solar_location` planet pip on `fa_solar`. Added concise non-default `node_view.header_badges` (leaving `rows` omitted so `modules` stays on the node body): Beacons (`resource:beacon`), Module quality, Aquilo heating (`ui:aquilo`), fluid `patch_yield`, non-default `agri_plots`, Nuclear/Fusion neighbor bonuses, non-Nauvis `solar_location`, and Lab `research_preset`.
+    - **Declarative `recipe_picker`:** Emitted `recipe.group` and `recipe.exclusive_surface` in `convert.py`. Added 9 custom domain tabs (`Crafting`, `Smelting`, `Chemistry & Oil`, `Space Age`, `Extraction`, `Power & Heat`, `Research`, `Spoilage`, `Recycling`), `Surface` (`enum`) and `Recycling` (`tristate`) filters, 4 `row_meta` badges (exclusive surface, `+Prod tech`, `Recycling`, generator `MW`), and `Craft time` / `Power output` sorts.
+    - **Structured `totals_sections` & standalone `panels`:** Added 6 `totals_sections` (`Factory Metrics`, `Items Balance`, `Fluids Balance`, `Heat Balance`, conditional `Power Balance`, and `Buildings` grouped by `["machine.id", "param.quality"]`) plus 2 dockable `panels` (`Modules, Beacons & Quality` and `Space Age & Research`).
+    - **UI icon & eval cases:** Added `ui:aquilo` (`raw/factorio/2.1.25/script-output/space-location/aquilo.png`, native 64×64) in `build_icons.py` (V-ICON-1 ceiling raised to 128×128; Factorio `--dump-icon-sprites` natively exports 64×64 PNGs) and expanded `cases/core.json` to `31` cases covering `icon` and `node_view`.
 
 ## 5. Formulas & Sources Table
 
@@ -110,7 +117,7 @@
 
 ## 6. Dependencies
 - **Data converter (`convert.py`):** Python 3 standard library only (`collections`, `json`, `math`, `pathlib`, `re`, `typing`).
-- **Icon stager (`build_icons.py`):** Python 3 standard library only (`json`, `pathlib`, `shutil`, `struct`). No third-party packages, no `.venv/`, no ImageMagick required (all Factorio `2.1.25` sprites are natively valid square PNGs ≤ 64×64).
+- **Icon stager (`build_icons.py`):** Python 3 standard library only (`json`, `pathlib`, `shutil`, `struct`). No third-party packages, no `.venv/`, no ImageMagick required (all Factorio `2.1.25` sprites are natively valid square PNGs at 64×64, within the `V-ICON-1` ≤ 128×128 limit).
 
 ## 7. Rerun Commands
 ```bash
@@ -120,7 +127,7 @@ python3 converters/factorio/convert/convert.py
 # 2. Validate JSON & schema (CI / no-icons mode)
 gamedata_tool validate packs/factorio/2.1.25 --no-icons --werror
 
-# 3. Run all 25 hand-verified eval regression cases
+# 3. Run all 31 hand-verified eval regression cases
 gamedata_tool eval packs/factorio/2.1.25 --cases converters/factorio/cases
 
 # 4. Measure entity counts and load timing
@@ -142,7 +149,7 @@ gamedata_tool validate    packs/factorio/2.1.25 --werror
     - Raw Factorio recipes (`662` total = `611` emitted + `51` skipped): `331` standard gameplay recipes (incl. `scrap-recycling`) + `280` gated gameplay `*-recycling` recipes; skipped: `10` `parameter-*`, `9` hidden debug/creative (`recipe-unknown`, `pistol`, 4× `loader`, `infinity-chest`, `infinity-pipe`, `heat-interface`), `31` hidden/blueprint/tool `*-recycling`, `1` `pistol-recycling`.
     - Synthesized gameplay recipes (`40` total): `19` extraction (`8` solid mining, `4` fluid wells, `4` offshore pumps, `3` agriculture), `10` power/heat (`boiler`, `heat-exchanger`, `steam-engine`, 2× `steam-turbine`, `nuclear-reactor`, `heating-tower`, `fusion-reactor`, `fusion-generator`, `solar-panel`), `1` unified `research` (`lab`/`biolab`), `10` passive `spoil-*` (`spoil_result`).
     - Shard breakdown: `crafting` (`184`), `smelting` (`5`), `chemistry_oil` (`16`), `space_age` (`125`), `extraction` (`19`), `power_heat` (`10`), `research` (`1`), `spoilage` (`10`), `recycling` (`281`).
-  - **Icon Provenance (`397` referenced):** **377 authentic Factorio `2.1.25` PNGs** (`308/308` resources, `35/35` machines, `34` visual dropdown/slot options: `12` `modules`, `5` `qualities`, `6` `surfaces`, `11` `solar_locations`) + **20 waived text-only options** (`options/power_modes/*` [3], `options/research_speeds/*` [7], `options/research_presets/*` [9], `options/surfaces/all` [1]) + **0 fabricated icons**.
+  - **Icon Provenance (`398` referenced):** **378 authentic Factorio `2.1.25` PNGs** (`308/308` resources, `35/35` machines, `34` visual dropdown/slot options: `12` `modules`, `5` `qualities`, `6` `surfaces`, `11` `solar_locations`, plus `1/1` `ui:aquilo`) + **20 waived text-only options** (`options/power_modes/*` [3], `options/research_speeds/*` [7], `options/research_presets/*` [9], `options/surfaces/all` [1]) + **0 fabricated icons**.
 - **Known Limitations / Deferred Subsystems (v2+):**
   - 5-tier item-quality probability cascades and belt-transit spoilage freshness decay (GameData v4 non-goals).
   - `module_quality` scales the sum of beneficial module stats by `1 + 0.3 × level` (exact for Speed 1–3, Efficiency 1–3, Productivity 3, Quality 1–3, and Legendary Prod 1–2; differs by `0.2%–0.8%` from Factorio's per-module `1%` floor on Uncommon/Rare/Epic Prod 1 & Prod 2).

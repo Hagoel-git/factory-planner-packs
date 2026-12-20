@@ -97,9 +97,17 @@
         "default": true,
         "type": "bool"
       },
+      "exclusive_surface": {
+        "default": "",
+        "type": "string"
+      },
       "gen_mw": {
         "default": 0,
         "type": "number"
+      },
+      "group": {
+        "default": "crafting",
+        "type": "string"
       },
       "harvest_spores": {
         "default": 0,
@@ -575,15 +583,18 @@
       "options": [
         {
           "key": "metric",
-          "label": "Metric only"
+          "label": "Metric only",
+          "tooltip": "Track electric power in tooltips and Totals without wiring power pins."
         },
         {
           "key": "resource",
-          "label": "Resource (solver)"
+          "label": "Resource (solver)",
+          "tooltip": "Wire electric power pins (MW) so the solver auto-sizes power plants."
         },
         {
           "key": "both",
-          "label": "Both"
+          "label": "Both",
+          "tooltip": "Track power metrics and wire electric power pins (MW) simultaneously."
         }
       ]
     },
@@ -602,7 +613,7 @@
           "type": "number"
         }
       },
-      "notes": "Quality tiers from data-raw-dump.json (quality) and prototype-api.json (QualityPrototype.default_multiplier = 1 + 0.3 * level, BeaconPrototype.distribution_effectivity = 1.5 + 0.2 * level, Factorio 2.1.25).",
+      "notes": "Quality tiers from data-raw-dump.json (quality) and prototype-api.json (QualityPrototype.default_multiplier = 1 + 0.3 * level, BeaconPrototype.distribution_effectivity = 1.5 + 0.2 * level, Factorio 2.1.25). Badge colors adapted from Factorio quality colors for dark UI contrast.",
       "options": [
         {
           "attrs": {
@@ -610,6 +621,8 @@
             "level": 0,
             "mult": 1.0
           },
+          "badge_color": "#B2B2B2",
+          "badge_label": "Normal",
           "key": "normal",
           "label": "Normal",
           "tooltip": "1x base machine speed & module stats; 1.5x beacon efficiency"
@@ -620,6 +633,8 @@
             "level": 1,
             "mult": 1.3
           },
+          "badge_color": "#2BA53D",
+          "badge_label": "Uncommon",
           "key": "uncommon",
           "label": "Uncommon",
           "tooltip": "1.3x machine speed & positive module stats; 1.7x beacon efficiency"
@@ -630,6 +645,8 @@
             "level": 2,
             "mult": 1.6
           },
+          "badge_color": "#2E86DE",
+          "badge_label": "Rare",
           "key": "rare",
           "label": "Rare",
           "tooltip": "1.6x machine speed & positive module stats; 1.9x beacon efficiency"
@@ -640,6 +657,8 @@
             "level": 3,
             "mult": 1.9
           },
+          "badge_color": "#A855F7",
+          "badge_label": "Epic",
           "key": "epic",
           "label": "Epic",
           "tooltip": "1.9x machine speed & positive module stats; 2.1x beacon efficiency"
@@ -650,6 +669,8 @@
             "level": 5,
             "mult": 2.5
           },
+          "badge_color": "#F59E0B",
+          "badge_label": "Legendary",
           "key": "legendary",
           "label": "Legendary",
           "tooltip": "2.5x machine speed & positive module stats; 2.5x beacon efficiency"
@@ -733,8 +754,11 @@
             "p_space": true,
             "p_utility": true
           },
+          "badge_color": "#C084FC",
+          "badge_label": "All 12",
           "key": "all-12-research-prod",
-          "label": "Research productivity (All 12 packs, 120s)"
+          "label": "Research productivity (All 12 packs, 120s)",
+          "tooltip": "All 12 science packs at 120 s per cycle (Research productivity)."
         },
         {
           "attrs": {
@@ -744,8 +768,11 @@
             "p_logistic": true,
             "p_production": true
           },
+          "badge_color": "#4ADE80",
+          "badge_label": "Mining/Steel",
           "key": "mining-steel-prod",
-          "label": "Mining / Steel productivity (4 packs, 60s)"
+          "label": "Mining / Steel productivity (4 packs, 60s)",
+          "tooltip": "Automation, Logistic, Chemical, and Production science packs at 60 s/cycle."
         },
         {
           "attrs": {
@@ -758,8 +785,11 @@
             "p_space": true,
             "p_utility": true
           },
+          "badge_color": "#94A3B8",
+          "badge_label": "7 Packs",
           "key": "vanilla-space-7",
-          "label": "Vanilla + Space (7 packs, 60s)"
+          "label": "Vanilla + Space (7 packs, 60s)",
+          "tooltip": "All 6 Nauvis science packs plus Space science at 60 s/cycle."
         },
         {
           "attrs": {
@@ -770,8 +800,11 @@
             "p_metallurgic": true,
             "p_production": true
           },
+          "badge_color": "#F97316",
+          "badge_label": "LDS",
           "key": "lds-prod",
-          "label": "LDS productivity (5 packs, 60s)"
+          "label": "LDS productivity (5 packs, 60s)",
+          "tooltip": "4 core packs plus Metallurgic science at 60 s/cycle."
         },
         {
           "attrs": {
@@ -782,8 +815,11 @@
             "p_logistic": true,
             "p_production": true
           },
+          "badge_color": "#A3E635",
+          "badge_label": "Plastic/RF",
           "key": "plastic-rocket-fuel-prod",
-          "label": "Plastic / Rocket fuel prod. (5 packs, 60s)"
+          "label": "Plastic / Rocket fuel prod. (5 packs, 60s)",
+          "tooltip": "4 core packs plus Agricultural science at 60 s/cycle."
         },
         {
           "attrs": {
@@ -794,8 +830,11 @@
             "p_logistic": true,
             "p_production": true
           },
+          "badge_color": "#C084FC",
+          "badge_label": "Blue/Scrap",
           "key": "blue-circuit-scrap-prod",
-          "label": "Blue circuit / Scrap prod. (5 packs, 60s)"
+          "label": "Blue circuit / Scrap prod. (5 packs, 60s)",
+          "tooltip": "4 core packs plus Electromagnetic science at 60 s/cycle."
         },
         {
           "attrs": {
@@ -806,8 +845,11 @@
             "p_logistic": true,
             "p_production": true
           },
+          "badge_color": "#38BDF8",
+          "badge_label": "Rocket",
           "key": "rocket-part-prod",
-          "label": "Rocket part productivity (5 packs, 60s)"
+          "label": "Rocket part productivity (5 packs, 60s)",
+          "tooltip": "4 core packs plus Cryogenic science at 60 s/cycle."
         },
         {
           "attrs": {
@@ -820,16 +862,22 @@
             "p_space": true,
             "p_utility": true
           },
+          "badge_color": "#94A3B8",
+          "badge_label": "Asteroid",
           "key": "asteroid-prod",
-          "label": "Asteroid productivity (7 packs, 60s)"
+          "label": "Asteroid productivity (7 packs, 60s)",
+          "tooltip": "4 core packs plus Utility, Space, and Agricultural science at 60 s/cycle."
         },
         {
           "attrs": {
             "cycle_time": 60,
             "is_custom": true
           },
+          "badge_color": "#94A3B8",
+          "badge_label": "Custom",
           "key": "custom",
-          "label": "Custom packs & cycle time..."
+          "label": "Custom packs & cycle time...",
+          "tooltip": "Manually choose required science packs and base cycle time."
         }
       ]
     },
@@ -846,50 +894,64 @@
           "attrs": {
             "bonus": 0.0
           },
+          "badge_label": "Lv.0",
           "key": "lvl-0",
-          "label": "Level 0 (+0%)"
+          "label": "Level 0 (+0%)",
+          "tooltip": "No Lab research speed technology researched (1.0x lab speed)."
         },
         {
           "attrs": {
             "bonus": 0.2
           },
+          "badge_label": "Lv.1",
           "key": "lvl-1",
-          "label": "Level 1 (+20%)"
+          "label": "Level 1 (+20%)",
+          "tooltip": "Lab research speed 1 (+20% cumulative lab speed, 1.2x)."
         },
         {
           "attrs": {
             "bonus": 0.5
           },
+          "badge_label": "Lv.2",
           "key": "lvl-2",
-          "label": "Level 2 (+50%)"
+          "label": "Level 2 (+50%)",
+          "tooltip": "Lab research speed 2 (+50% cumulative lab speed, 1.5x)."
         },
         {
           "attrs": {
             "bonus": 0.9
           },
+          "badge_label": "Lv.3",
           "key": "lvl-3",
-          "label": "Level 3 (+90%)"
+          "label": "Level 3 (+90%)",
+          "tooltip": "Lab research speed 3 (+90% cumulative lab speed, 1.9x)."
         },
         {
           "attrs": {
             "bonus": 1.4
           },
+          "badge_label": "Lv.4",
           "key": "lvl-4",
-          "label": "Level 4 (+140%)"
+          "label": "Level 4 (+140%)",
+          "tooltip": "Lab research speed 4 (+140% cumulative lab speed, 2.4x)."
         },
         {
           "attrs": {
             "bonus": 1.9
           },
+          "badge_label": "Lv.5",
           "key": "lvl-5",
-          "label": "Level 5 (+190%)"
+          "label": "Level 5 (+190%)",
+          "tooltip": "Lab research speed 5 (+190% cumulative lab speed, 2.9x)."
         },
         {
           "attrs": {
             "bonus": 2.5
           },
+          "badge_label": "Lv.6",
           "key": "lvl-6",
-          "label": "Level 6 (+250%)"
+          "label": "Level 6 (+250%)",
+          "tooltip": "Lab research speed 6 (+250% cumulative lab speed, 3.5x)."
         }
       ]
     },
@@ -906,78 +968,111 @@
           "attrs": {
             "solar_mult": 0.7
           },
+          "badge_color": "#4ADE80",
+          "badge_label": "Nauvis",
           "key": "nauvis-surface",
-          "label": "Nauvis surface (42 kW base)"
+          "label": "Nauvis surface (42 kW base)",
+          "tooltip": "Nauvis surface: 100% solar power with 70% day/night average (42 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 2.8
           },
+          "badge_color": "#F97316",
+          "badge_label": "Vulcanus",
           "key": "vulcanus-surface",
-          "label": "Vulcanus surface (168 kW base)"
+          "label": "Vulcanus surface (168 kW base)",
+          "tooltip": "Vulcanus surface: 400% solar power with 70% day/night average (168 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 0.35
           },
+          "badge_color": "#A3E635",
+          "badge_label": "Gleba",
           "key": "gleba-surface",
-          "label": "Gleba surface (21 kW base)"
+          "label": "Gleba surface (21 kW base)",
+          "tooltip": "Gleba surface: 50% solar power with 70% day/night average (21 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 0.14
           },
+          "badge_color": "#C084FC",
+          "badge_label": "Fulgora",
           "key": "fulgora-surface",
-          "label": "Fulgora surface (8.4 kW base)"
+          "label": "Fulgora surface (8.4 kW base)",
+          "tooltip": "Fulgora surface: 20% solar power with 70% day/night average (8.4 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 0.007
           },
+          "badge_color": "#38BDF8",
+          "badge_label": "Aquilo",
           "key": "aquilo-surface",
-          "label": "Aquilo surface (0.42 kW base)"
+          "label": "Aquilo surface (0.42 kW base)",
+          "tooltip": "Aquilo surface: 1% solar power with 70% day/night average (0.42 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 3.0
           },
+          "badge_color": "#4ADE80",
+          "badge_label": "Nauvis Orbit",
           "key": "nauvis-orbit",
-          "label": "Nauvis orbit (180 kW base)"
+          "label": "Nauvis orbit (180 kW base)",
+          "tooltip": "Nauvis orbit: constant 300% sunlight on a space platform (180 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 6.0
           },
+          "badge_color": "#F97316",
+          "badge_label": "Vulcanus Orbit",
           "key": "vulcanus-orbit",
-          "label": "Vulcanus orbit (360 kW base)"
+          "label": "Vulcanus orbit (360 kW base)",
+          "tooltip": "Vulcanus orbit: constant 600% sunlight on a space platform (360 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 2.0
           },
+          "badge_color": "#A3E635",
+          "badge_label": "Gleba Orbit",
           "key": "gleba-orbit",
-          "label": "Gleba orbit (120 kW base)"
+          "label": "Gleba orbit (120 kW base)",
+          "tooltip": "Gleba orbit: constant 200% sunlight on a space platform (120 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 1.2
           },
+          "badge_color": "#C084FC",
+          "badge_label": "Fulgora Orbit",
           "key": "fulgora-orbit",
-          "label": "Fulgora orbit (72 kW base)"
+          "label": "Fulgora orbit (72 kW base)",
+          "tooltip": "Fulgora orbit: constant 120% sunlight on a space platform (72 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 0.6
           },
+          "badge_color": "#38BDF8",
+          "badge_label": "Aquilo Orbit",
           "key": "aquilo-orbit",
-          "label": "Aquilo orbit (36 kW base)"
+          "label": "Aquilo orbit (36 kW base)",
+          "tooltip": "Aquilo orbit: constant 60% sunlight on a space platform (36 kW base)."
         },
         {
           "attrs": {
             "solar_mult": 0.01
           },
+          "badge_color": "#94A3B8",
+          "badge_label": "Edge",
           "key": "solar-system-edge",
-          "label": "Solar system edge (0.6 kW base)"
+          "label": "Solar system edge (0.6 kW base)",
+          "tooltip": "Solar system edge: constant 1% sunlight on a space platform (0.6 kW base)."
         }
       ]
     },
@@ -987,35 +1082,166 @@
       "options": [
         {
           "key": "all",
-          "label": "All surfaces"
+          "label": "All surfaces",
+          "tooltip": "Show machines and recipes from all planets and space platforms."
         },
         {
+          "badge_color": "#4ADE80",
+          "badge_label": "Nauvis",
           "key": "nauvis",
-          "label": "Nauvis"
+          "label": "Nauvis",
+          "tooltip": "Filter to Nauvis-compatible machines and recipes."
         },
         {
+          "badge_color": "#F97316",
+          "badge_label": "Vulcanus",
           "key": "vulcanus",
-          "label": "Vulcanus"
+          "label": "Vulcanus",
+          "tooltip": "Filter to Vulcanus-compatible machines and recipes."
         },
         {
+          "badge_color": "#A3E635",
+          "badge_label": "Gleba",
           "key": "gleba",
-          "label": "Gleba"
+          "label": "Gleba",
+          "tooltip": "Filter to Gleba-compatible machines and recipes."
         },
         {
+          "badge_color": "#C084FC",
+          "badge_label": "Fulgora",
           "key": "fulgora",
-          "label": "Fulgora"
+          "label": "Fulgora",
+          "tooltip": "Filter to Fulgora-compatible machines and recipes."
         },
         {
+          "badge_color": "#38BDF8",
+          "badge_label": "Aquilo",
           "key": "aquilo",
-          "label": "Aquilo"
+          "label": "Aquilo",
+          "tooltip": "Filter to Aquilo-compatible machines and recipes."
         },
         {
+          "badge_color": "#94A3B8",
+          "badge_label": "Space",
           "key": "space-platform",
-          "label": "Space platform"
+          "label": "Space platform",
+          "tooltip": "Filter to space-platform-compatible machines and recipes."
         }
       ]
     }
   },
+  "panels": [
+    {
+      "default_open": false,
+      "id": "modules_and_quality",
+      "sections": [
+        {
+          "columns": [
+            "machine_count",
+            "param.quality",
+            "param.beacon_count",
+            "param.beacon_quality",
+            "power"
+          ],
+          "filter": "is_set(param.beacon_count) && param.beacon_count > 0",
+          "kind": "node_list",
+          "title": "Beaconed Machines"
+        },
+        {
+          "columns": [
+            "machine_count",
+            "param.quality",
+            "power",
+            "modules_count"
+          ],
+          "filter": "is_set(param.quality) && param.quality != 'normal'",
+          "kind": "node_list",
+          "title": "Quality-Upgraded Buildings"
+        },
+        {
+          "columns": [
+            "machine_count",
+            "param.module_quality",
+            "quality_chance",
+            "power"
+          ],
+          "filter": "is_set(param.modules) && machine.allows_quality && recipe.allows_quality && sum(param.modules.qual_pos) > 0",
+          "kind": "node_list",
+          "title": "Quality-Rolling Nodes"
+        },
+        {
+          "count_rounding": "sum_ceil",
+          "filter": "is_set(param.quality) && param.quality != 'normal'",
+          "group_by": [
+            "machine.id",
+            "param.quality"
+          ],
+          "kind": "group_breakdown",
+          "row": {
+            "badge": "param.quality",
+            "icon": "node_icon",
+            "inline_metric": "power",
+            "label": "machine.name",
+            "show_exact": true,
+            "show_rounded": true
+          },
+          "sort": "rounded_desc",
+          "title": "Upgraded Buildings by Quality",
+          "tooltip": {
+            "metrics": "all",
+            "show_nodes": true
+          }
+        }
+      ],
+      "title": "Modules, Beacons & Quality"
+    },
+    {
+      "default_open": false,
+      "id": "space_age_and_research",
+      "sections": [
+        {
+          "columns": [
+            "machine_count",
+            "aquilo_heating",
+            "power"
+          ],
+          "filter": "is_set(param.aquilo_heating) && param.aquilo_heating && machine.heating_energy > 0",
+          "kind": "node_list",
+          "title": "Aquilo Heated Buildings"
+        },
+        {
+          "columns": [
+            "machine_count",
+            "pollution",
+            "spores",
+            "power"
+          ],
+          "filter": "machine.pollution != 0 || machine.spores > 0 || recipe.harvest_spores > 0",
+          "kind": "node_list",
+          "title": "Pollution & Spore Sources"
+        },
+        {
+          "default_open": false,
+          "globals": [
+            "mining_productivity",
+            "research_productivity",
+            "research_speed",
+            "prod_steel",
+            "prod_lds",
+            "prod_plastic",
+            "prod_processing_unit",
+            "prod_rocket_fuel",
+            "prod_rocket_part",
+            "prod_scrap",
+            "prod_asteroid"
+          ],
+          "kind": "globals_group",
+          "title": "Research & Recipe Productivity"
+        }
+      ],
+      "title": "Space Age & Research"
+    }
+  ],
   "parameters": {
     "agri_plots": {
       "default": 47,
@@ -1408,6 +1634,24 @@
         "net_power": "machine.power",
         "spores_rate": "machine.spores + recipe.harvest_spores * param.agri_plots * 60 / recipe.time"
       },
+      "node_view": {
+        "header_badges": [
+          {
+            "color": "#A3E635",
+            "expr": "param.agri_plots",
+            "format": "%.0f plots",
+            "tooltip": "Fertile 3x3 plots planted around tower",
+            "visible_if": "param.agri_plots != 47"
+          },
+          {
+            "color": "#38BDF8",
+            "expr": "'Aquilo'",
+            "icon": "ui:aquilo",
+            "tooltip": "Aquilo thermal thaw heating enabled",
+            "visible_if": "param.aquilo_heating && machine.heating_energy > 0"
+          }
+        ]
+      },
       "notes": "Agricultural tower: 1 seed -> harvest in growth_ticks/60 s divided by agri_plots (default 47, max 48). Active power 100 kW (0 idle drain). Spores = tower 4/min + harvest_emissions.spores * agri_plots * 60 / recipe.time (15 spores per Yumako/Jellystem harvest = 3 * agri_plots / min; 0 for Nauvis trees). Sources: data-raw-dump.json (agricultural-tower, plant), prototype-api.json, https://wiki.factorio.com/Agricultural_tower (Factorio 2.1.25).",
       "params": [
         "agri_plots"
@@ -1466,6 +1710,17 @@
           "per_machine": "spores_rate"
         }
       },
+      "node_view": {
+        "header_badges": [
+          {
+            "color": "#38BDF8",
+            "expr": "'Aquilo'",
+            "icon": "ui:aquilo",
+            "tooltip": "Aquilo thermal thaw heating enabled",
+            "visible_if": "param.aquilo_heating && machine.heating_energy > 0"
+          }
+        ]
+      },
       "notes": "Shared base profile for picker filtering (global.surface, global.show_recycling), switchable power_mode ports/metrics, and Aquilo building thaw heat (Factorio 2.1.25).",
       "params": [
         "aquilo_heating"
@@ -1483,6 +1738,14 @@
           "enabled": "machine.burner_cat == 'chemical'",
           "id": "fuel",
           "resource_param": "fuel"
+        }
+      ],
+      "icon_badge": [
+        {
+          "icon_only": true,
+          "param": "quality",
+          "position": "bottom_left",
+          "visible_if": "param.quality != 'normal'"
         }
       ],
       "let": {
@@ -1522,6 +1785,14 @@
           "resource": "bioflux"
         }
       ],
+      "icon_badge": [
+        {
+          "icon_only": true,
+          "param": "quality",
+          "position": "bottom_left",
+          "visible_if": "param.quality != 'normal'"
+        }
+      ],
       "let": {
         "bmq_mult": "param.beacon_module_quality.mult",
         "bmul": "if(n_beacons > 0, n_beacons * param.beacon_quality.beacon_eff * lookup('beacon_profile', n_beacons - 1), 0)",
@@ -1547,6 +1818,30 @@
         "speed_mult": "max(0.2, 1 + s_mod + s_bcn)",
         "tech_prod": "if(recipe.prod_tech == 'steel', global.prod_steel * 0.1, if(recipe.prod_tech == 'lds', global.prod_lds * 0.1, if(recipe.prod_tech == 'plastic', global.prod_plastic * 0.1, if(recipe.prod_tech == 'processing-unit', global.prod_processing_unit * 0.1, if(recipe.prod_tech == 'rocket-fuel', global.prod_rocket_fuel * 0.1, if(recipe.prod_tech == 'rocket-part', global.prod_rocket_part * 0.1, if(recipe.prod_tech == 'scrap', global.prod_scrap * 0.1, if(recipe.prod_tech == 'asteroid', global.prod_asteroid * 0.1, 0))))))))"
       },
+      "node_view": {
+        "header_badges": [
+          {
+            "color": "#38BDF8",
+            "expr": "param.beacon_count",
+            "format": "x%.0f",
+            "icon": "resource:beacon",
+            "tooltip": "Beacons affecting this machine",
+            "visible_if": "param.beacon_count > 0"
+          },
+          {
+            "param": "module_quality",
+            "tooltip": "Slotted module quality",
+            "visible_if": "is_set(param.modules) && param.module_quality != 'normal'"
+          },
+          {
+            "color": "#38BDF8",
+            "expr": "'Aquilo'",
+            "icon": "ui:aquilo",
+            "tooltip": "Aquilo thermal thaw heating enabled",
+            "visible_if": "param.aquilo_heating && machine.heating_energy > 0"
+          }
+        ]
+      },
       "notes": "All 17 crafting machines, furnaces, and rocket-silo. Sources: prototype-api.json (CraftingMachinePrototype, EffectReceiver, ModulePrototype, BeaconPrototype, QualityPrototype, RecipePrototype), data-raw-dump.json (Factorio 2.1.25), https://wiki.factorio.com/Beacon, https://wiki.factorio.com/Pollution.",
       "output_amount": "(port.catalyst + (port.amount - port.catalyst) * prod) * port.chance",
       "params": [
@@ -1565,10 +1860,29 @@
     "fa_fusion_generator": {
       "craft_time": "recipe.time / q_mult",
       "extends": "fa_base",
+      "icon_badge": [
+        {
+          "icon_only": true,
+          "param": "quality",
+          "position": "bottom_left",
+          "visible_if": "param.quality != 'normal'"
+        }
+      ],
       "input_amount": "port.amount / (1 + param.fusion_neighbors)",
       "let": {
         "net_power": "-recipe.gen_mw * q_mult",
         "q_mult": "param.quality.mult"
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "color": "#C084FC",
+            "expr": "param.fusion_neighbors",
+            "format": "+%.3g nbr",
+            "tooltip": "Feeding fusion reactor neighbor bonus",
+            "visible_if": "param.fusion_neighbors > 0"
+          }
+        ]
       },
       "notes": "Fusion Generator: outputs 50 * q_mult MW, consuming 2 * q_mult / (1 + fusion_neighbors) plasma/s and returning equal fluoroketone-hot/s (conserving fluoroketone 1:1 with the feeding Fusion Reactor across all qualities and neighbor bonuses 0..5). Sources: data-raw-dump.json, prototype-api.json FusionGeneratorPrototype, https://wiki.factorio.com/Fusion_generator (Factorio 2.1.25).",
       "output_amount": "port.amount / (1 + param.fusion_neighbors)",
@@ -1580,6 +1894,14 @@
     "fa_fusion_reactor": {
       "craft_time": "recipe.time / q_mult",
       "extends": "fa_base",
+      "icon_badge": [
+        {
+          "icon_only": true,
+          "param": "quality",
+          "position": "bottom_left",
+          "visible_if": "param.quality != 'normal'"
+        }
+      ],
       "let": {
         "net_power": "machine.power",
         "q_mult": "param.quality.mult"
@@ -1592,6 +1914,14 @@
     "fa_generator": {
       "craft_time": "recipe.time / q_mult",
       "extends": "fa_base",
+      "icon_badge": [
+        {
+          "icon_only": true,
+          "param": "quality",
+          "position": "bottom_left",
+          "visible_if": "param.quality != 'normal'"
+        }
+      ],
       "let": {
         "net_power": "-recipe.gen_mw * q_mult",
         "q_mult": "param.quality.mult"
@@ -1604,6 +1934,14 @@
     "fa_lab": {
       "craft_time": "base_cycle / (machine.speed * q_mult * (1 + global.research_speed.bonus) * speed_mult)",
       "extends": "fa_base",
+      "icon_badge": [
+        {
+          "icon_only": true,
+          "param": "quality",
+          "position": "bottom_left",
+          "visible_if": "param.quality != 'normal'"
+        }
+      ],
       "input_amount": "port.amount * machine.science_drain",
       "let": {
         "base_cycle": "if(param.research_preset.is_custom, param.research_cycle_time, param.research_preset.cycle_time)",
@@ -1626,6 +1964,34 @@
         "s_bcn": "bmul * (sum(param.beacon_modules.speed_pos) * bmq_mult + sum(param.beacon_modules.speed_neg))",
         "s_mod": "sum(param.modules.speed_pos) * mq_mult + sum(param.modules.speed_neg)",
         "speed_mult": "max(0.2, 1 + s_mod + s_bcn)"
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "color": "#38BDF8",
+            "expr": "param.beacon_count",
+            "format": "x%.0f",
+            "icon": "resource:beacon",
+            "tooltip": "Beacons affecting this lab",
+            "visible_if": "param.beacon_count > 0"
+          },
+          {
+            "param": "research_preset",
+            "tooltip": "Active research technology preset"
+          },
+          {
+            "param": "module_quality",
+            "tooltip": "Slotted module quality",
+            "visible_if": "is_set(param.modules) && param.module_quality != 'normal'"
+          },
+          {
+            "color": "#38BDF8",
+            "expr": "'Aquilo'",
+            "icon": "ui:aquilo",
+            "tooltip": "Aquilo thermal thaw heating enabled",
+            "visible_if": "param.aquilo_heating && machine.heating_energy > 0"
+          }
+        ]
       },
       "notes": "Lab (speed 1, 60 kW, 2 slots, 100% drain) and Biolab (speed 2, 300 kW, 4 slots, 50% drain, 8/min pollution, Nauvis-only). Speed = base * q_mult * (1 + research_speed) * max(0.2, 1 + mod_speed + beacon_speed); research_productivity is uncapped; no quality modules allowed (prototype-api.json LabPrototype, https://wiki.factorio.com/Lab, Factorio 2.1.25).",
       "output_amount": "port.amount * lab_prod",
@@ -1695,6 +2061,37 @@
         "speed_mult": "max(0.2, 1 + s_mod + s_bcn)",
         "yield_mult": "if(recipe.is_infinite_fluid, param.patch_yield / 100, 1)"
       },
+      "node_view": {
+        "header_badges": [
+          {
+            "color": "#38BDF8",
+            "expr": "param.beacon_count",
+            "format": "x%.0f",
+            "icon": "resource:beacon",
+            "tooltip": "Beacons affecting this machine",
+            "visible_if": "param.beacon_count > 0"
+          },
+          {
+            "color": "#F5B841",
+            "expr": "param.patch_yield",
+            "format": "%.4g%%",
+            "tooltip": "Fluid deposit yield",
+            "visible_if": "recipe.is_infinite_fluid && param.patch_yield != 100"
+          },
+          {
+            "param": "module_quality",
+            "tooltip": "Slotted module quality",
+            "visible_if": "is_set(param.modules) && param.module_quality != 'normal'"
+          },
+          {
+            "color": "#38BDF8",
+            "expr": "'Aquilo'",
+            "icon": "ui:aquilo",
+            "tooltip": "Aquilo thermal thaw heating enabled",
+            "visible_if": "param.aquilo_heating && machine.heating_energy > 0"
+          }
+        ]
+      },
       "notes": "Burner/Electric/Big Mining Drills and Pumpjack. Speed does not scale with quality; mining_productivity is uncapped; infinite fluid patches scale by patch_yield/100 (confirmed in-game on Factorio 2.1.25: crude-oil 10/s, sulfuric-acid-geyser 10/s, fluorine-vent 1/s; finite lithium-brine flat 1/s). Drills have 0 auto-drain (prototype-api.json MiningDrillPrototype).",
       "output_amount": "port.amount * port.chance * yield_mult * prod",
       "params": [
@@ -1711,6 +2108,14 @@
     "fa_offshore": {
       "craft_time": "recipe.time / (machine.speed * q_mult)",
       "extends": "fa_base",
+      "icon_badge": [
+        {
+          "icon_only": true,
+          "param": "quality",
+          "position": "bottom_left",
+          "visible_if": "param.quality != 'normal'"
+        }
+      ],
       "let": {
         "q_mult": "param.quality.mult"
       },
@@ -1731,10 +2136,30 @@
           "resource_param": "fuel"
         }
       ],
+      "icon_badge": [
+        {
+          "icon_only": true,
+          "param": "quality",
+          "position": "bottom_left",
+          "visible_if": "param.quality != 'normal'"
+        }
+      ],
       "let": {
         "fuel_em": "if(machine.burner_cat == 'chemical', param.fuel.fuel_emissions_mult, 1)",
         "pol_rate": "machine.pollution * q_mult * fuel_em",
         "q_mult": "param.quality.mult"
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "color": "#FF7A45",
+            "expr": "param.reactor_neighbors",
+            "format": "+%.3g nbr",
+            "icon": "resource:heat",
+            "tooltip": "Adjacent nuclear reactors (+100% heat each)",
+            "visible_if": "machine.max_neighbors > 0 && param.reactor_neighbors > 0"
+          }
+        ]
       },
       "notes": "Nuclear Reactor (40 MW * q_mult base, 1 uranium-fuel-cell / (200 / q_mult) s -> depleted cell + 40 * q_mult * (1 + neighbors) MW heat) and Heating Tower (40 MW * q_mult heat at 250% efficiency = 16 MW * q_mult chemical fuel, 100 * q_mult / min pollution). Sources: data-raw-dump.json, prototype-api.json ReactorPrototype, https://wiki.factorio.com/Nuclear_reactor, https://wiki.factorio.com/Heating_tower (Factorio 2.1.25).",
       "output_amount": "if(port.is_heat, port.amount * (1 + param.reactor_neighbors), port.amount)",
@@ -1746,10 +2171,32 @@
     },
     "fa_solar": {
       "extends": "fa_base",
+      "icon_badge": [
+        {
+          "icon_only": true,
+          "param": "quality",
+          "position": "bottom_left",
+          "visible_if": "param.quality != 'normal'"
+        },
+        {
+          "icon_only": true,
+          "param": "solar_location",
+          "position": "bottom_right"
+        }
+      ],
       "let": {
         "native_power_out": "true",
         "net_power": "-machine.power * q_mult * param.solar_location.solar_mult",
         "q_mult": "param.quality.mult"
+      },
+      "node_view": {
+        "header_badges": [
+          {
+            "param": "solar_location",
+            "tooltip": "Solar panel planet or orbit location",
+            "visible_if": "param.solar_location != 'nauvis-surface'"
+          }
+        ]
       },
       "notes": "Solar Panel: 60 kW * q_mult peak * solar_location.solar_mult (70% day/night average on planets, 100% flat in orbit). Outputs typed power (MW) directly on out:0 (native_power_out = true) and never double-emits xout:power_out. Decoupled from global.surface so multi-planet graphs never silently recalculate. Sources: data-raw-dump.json (solar-panel, planet, space-location), https://wiki.factorio.com/Solar_panel (Factorio 2.1.25).",
       "output_amount": "-net_power",
@@ -1765,13 +2212,123 @@
       "params": []
     }
   },
+  "recipe_picker": {
+    "filters": [
+      {
+        "allow_none": true,
+        "id": "surface",
+        "label": "Surface",
+        "match": "option == 'all' || (option == 'nauvis' && recipe.on_nauvis) || (option == 'vulcanus' && recipe.on_vulcanus) || (option == 'gleba' && recipe.on_gleba) || (option == 'fulgora' && recipe.on_fulgora) || (option == 'aquilo' && recipe.on_aquilo) || (option == 'space-platform' && recipe.on_space)",
+        "option_set": "surfaces",
+        "type": "enum"
+      },
+      {
+        "id": "recycling",
+        "label": "Recycling",
+        "match": "recipe.is_auto_recycling",
+        "type": "tristate"
+      }
+    ],
+    "row_meta": [
+      {
+        "expr": "recipe.exclusive_surface",
+        "visible_if": "recipe.exclusive_surface != ''"
+      },
+      {
+        "expr": "'+Prod tech'",
+        "visible_if": "recipe.prod_tech != ''"
+      },
+      {
+        "expr": "'Recycling'",
+        "visible_if": "recipe.is_auto_recycling"
+      },
+      {
+        "expr": "recipe.gen_mw",
+        "format": "%.2f MW",
+        "label": "Gen",
+        "visible_if": "recipe.gen_mw > 0"
+      }
+    ],
+    "sorts": [
+      {
+        "expr": "recipe.time",
+        "id": "duration",
+        "label": "Craft time"
+      },
+      {
+        "expr": "-recipe.gen_mw",
+        "id": "power_gen",
+        "label": "Power output"
+      }
+    ],
+    "tabs": {
+      "custom": [
+        {
+          "icon_machine": "assembling-machine-3",
+          "id": "crafting",
+          "label": "Crafting",
+          "match": "recipe.group == 'crafting'"
+        },
+        {
+          "icon_machine": "electric-furnace",
+          "id": "smelting",
+          "label": "Smelting",
+          "match": "recipe.group == 'smelting'"
+        },
+        {
+          "icon_machine": "chemical-plant",
+          "id": "chemistry-oil",
+          "label": "Chemistry & Oil",
+          "match": "recipe.group == 'chemistry_oil'"
+        },
+        {
+          "icon_machine": "foundry",
+          "id": "space-age",
+          "label": "Space Age",
+          "match": "recipe.group == 'space_age'"
+        },
+        {
+          "icon_machine": "big-mining-drill",
+          "id": "extraction",
+          "label": "Extraction",
+          "match": "recipe.group == 'extraction'"
+        },
+        {
+          "icon_machine": "nuclear-reactor",
+          "id": "power-heat",
+          "label": "Power & Heat",
+          "match": "recipe.group == 'power_heat'"
+        },
+        {
+          "icon_machine": "biolab",
+          "id": "research",
+          "label": "Research",
+          "match": "recipe.group == 'research'"
+        },
+        {
+          "icon_machine": "spoiling",
+          "id": "spoilage",
+          "label": "Spoilage",
+          "match": "recipe.group == 'spoilage'"
+        },
+        {
+          "icon_machine": "recycler",
+          "id": "recycling",
+          "label": "Recycling",
+          "match": "recipe.group == 'recycling'"
+        }
+      ]
+    }
+  },
   "resource_kinds": {
     "fluid": {
+      "color": "#4FA8E8",
       "display_scale": 1,
       "display_unit": "",
       "label": "Fluid"
     },
     "heat": {
+      "color": "#FF7A45",
       "display_scale": 1,
       "display_unit": "MW",
       "label": "Heat",
@@ -1783,6 +2340,7 @@
       "label": "Item"
     },
     "power": {
+      "color": "#F5B841",
       "display_scale": 1,
       "display_unit": "MW",
       "label": "Power",
@@ -1894,6 +2452,83 @@
       0.1
     ]
   },
+  "totals_sections": [
+    {
+      "kind": "metrics_summary",
+      "title": "Factory Metrics"
+    },
+    {
+      "kind": "resource_balance",
+      "resource_kinds": [
+        "item"
+      ],
+      "show_excess": true,
+      "show_inputs": true,
+      "show_outputs": true,
+      "title": "Items Balance"
+    },
+    {
+      "kind": "resource_balance",
+      "resource_kinds": [
+        "fluid"
+      ],
+      "show_excess": true,
+      "show_inputs": true,
+      "show_outputs": true,
+      "title": "Fluids Balance"
+    },
+    {
+      "kind": "resource_balance",
+      "resource_kinds": [
+        "heat"
+      ],
+      "show_excess": true,
+      "show_inputs": true,
+      "show_outputs": true,
+      "title": "Heat Balance"
+    },
+    {
+      "default_open": true,
+      "kind": "resource_balance",
+      "resource_kinds": [
+        "power"
+      ],
+      "show_excess": true,
+      "show_inputs": true,
+      "show_outputs": true,
+      "title": "Power Balance",
+      "visible_if": "global.power_mode != 'metric'"
+    },
+    {
+      "count_rounding": "sum_ceil",
+      "filter": "true",
+      "group_by": [
+        "machine.id",
+        "param.quality"
+      ],
+      "kind": "group_breakdown",
+      "row": {
+        "badge": "param.quality",
+        "icon": "node_icon",
+        "inline_metric": "power",
+        "label": "machine.name",
+        "show_exact": true,
+        "show_rounded": true
+      },
+      "sort": "rounded_desc",
+      "title": "Buildings",
+      "tooltip": {
+        "metrics": "all",
+        "show_nodes": true
+      }
+    }
+  ],
+  "ui_icons": [
+    {
+      "id": "aquilo",
+      "notes": "Aquilo planet icon (raw/factorio/2.1.25/script-output/space-location/aquilo.png) used in node_view.header_badges for Aquilo thermal thaw heating."
+    }
+  ],
   "units": {
     "default_rate": "s",
     "recipe_time": "s"

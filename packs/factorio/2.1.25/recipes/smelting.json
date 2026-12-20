@@ -2,7 +2,8 @@
   "recipes": [
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "smelting"
       },
       "id": "copper-plate",
       "in": [
@@ -27,7 +28,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "smelting"
       },
       "id": "iron-plate",
       "in": [
@@ -52,7 +54,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "smelting"
       },
       "id": "lithium-plate",
       "in": [
@@ -78,6 +81,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "smelting",
         "prod_tech": "steel"
       },
       "id": "steel-plate",
@@ -103,7 +107,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "smelting"
       },
       "id": "stone-brick",
       "in": [

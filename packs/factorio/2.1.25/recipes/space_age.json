@@ -1,6 +1,9 @@
 {
   "recipes": [
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "accumulator",
       "in": [
         [
@@ -29,6 +32,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Vulcanus",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -62,6 +67,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "asteroid"
       },
       "id": "advanced-carbonic-asteroid-crushing",
@@ -95,7 +101,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "advanced-circuit",
       "in": [
@@ -130,6 +137,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "asteroid"
       },
       "id": "advanced-metallic-asteroid-crushing",
@@ -164,6 +172,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "asteroid"
       },
       "id": "advanced-oxide-asteroid-crushing",
@@ -198,6 +207,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -230,6 +241,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "rocket-fuel"
       },
       "id": "ammonia-rocket-fuel",
@@ -262,7 +274,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "ammoniacal-solution-separation",
       "in": [
@@ -290,7 +303,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "battery",
       "in": [
@@ -321,6 +335,9 @@
       "time": 4
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "beacon",
       "in": [
         [
@@ -356,6 +373,9 @@
       "time": 15
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "big-electric-pole",
       "in": [
         [
@@ -388,6 +408,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Vulcanus",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -431,6 +453,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Gleba",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -477,7 +501,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "bioflux",
       "in": [
@@ -504,7 +529,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "biolubricant",
       "in": [
@@ -528,6 +554,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "plastic"
       },
       "id": "bioplastic",
@@ -555,7 +582,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "biosulfur",
       "in": [
@@ -581,6 +609,9 @@
       "time": 2
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "biter-egg",
       "machines": [
         "captive-biter-spawner"
@@ -596,7 +627,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "burnt-spoilage",
       "in": [
@@ -618,6 +650,9 @@
       "time": 12
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "captive-biter-spawner",
       "in": [
         [
@@ -651,7 +686,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "carbon",
       "in": [
@@ -679,7 +715,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "carbon-fiber",
       "in": [
@@ -707,6 +744,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "asteroid"
       },
       "id": "carbonic-asteroid-crushing",
@@ -736,7 +774,8 @@
     },
     {
       "attrs": {
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "space_age"
       },
       "id": "carbonic-asteroid-reprocessing",
       "in": [
@@ -771,7 +810,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "casting-copper",
       "in": [
@@ -794,7 +834,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "casting-copper-cable",
       "in": [
@@ -817,7 +858,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "casting-iron",
       "in": [
@@ -840,7 +882,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "casting-iron-gear-wheel",
       "in": [
@@ -863,7 +906,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "casting-iron-stick",
       "in": [
@@ -887,6 +931,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "lds"
       },
       "id": "casting-low-density-structure",
@@ -917,6 +962,9 @@
       "time": 15
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "casting-pipe",
       "in": [
         [
@@ -937,6 +985,9 @@
       "time": 1
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "casting-pipe-to-ground",
       "in": [
         [
@@ -963,6 +1014,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "steel"
       },
       "id": "casting-steel",
@@ -986,7 +1038,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "concrete-from-molten-iron",
       "in": [
@@ -1018,6 +1071,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -1054,6 +1109,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -1085,7 +1142,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "copper-cable",
       "in": [
@@ -1111,7 +1169,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "copper-ore-melting",
       "in": [
@@ -1138,6 +1197,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Aquilo",
+        "group": "space_age",
         "on_fulgora": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -1181,6 +1242,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Aquilo",
+        "group": "space_age",
         "on_fulgora": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -1220,6 +1283,9 @@
       "time": 20
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "discharge-defense-equipment",
       "in": [
         [
@@ -1251,6 +1317,9 @@
       "time": 10
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "efficiency-module",
       "in": [
         [
@@ -1278,6 +1347,9 @@
       "time": 15
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "efficiency-module-2",
       "in": [
         [
@@ -1309,6 +1381,9 @@
       "time": 30
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "efficiency-module-3",
       "in": [
         [
@@ -1345,7 +1420,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "electrolyte",
       "in": [
@@ -1376,6 +1452,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Fulgora",
+        "group": "space_age",
         "on_aquilo": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -1419,6 +1497,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Fulgora",
+        "group": "space_age",
         "on_aquilo": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -1458,7 +1538,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "electronic-circuit",
       "in": [
@@ -1488,7 +1569,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "explosives",
       "in": [
@@ -1519,6 +1601,9 @@
       "time": 4
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "express-splitter",
       "in": [
         [
@@ -1553,6 +1638,9 @@
       "time": 2
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "express-transport-belt",
       "in": [
         [
@@ -1583,6 +1671,9 @@
       "time": 0.5
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "express-underground-belt",
       "in": [
         [
@@ -1613,6 +1704,9 @@
       "time": 2
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "fast-splitter",
       "in": [
         [
@@ -1644,6 +1738,9 @@
       "time": 2
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "fast-transport-belt",
       "in": [
         [
@@ -1671,6 +1768,9 @@
       "time": 0.5
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "fast-underground-belt",
       "in": [
         [
@@ -1700,6 +1800,8 @@
     {
       "attrs": {
         "allows_quality": false,
+        "exclusive_surface": "Nauvis",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -1737,7 +1839,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "fluoroketone",
       "in": [
@@ -1771,6 +1874,9 @@
       "time": 10
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "fluoroketone-cooling",
       "in": [
         [
@@ -1793,6 +1899,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Vulcanus",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -1838,6 +1946,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Aquilo",
+        "group": "space_age",
         "on_fulgora": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -1873,7 +1983,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "fusion-power-cell",
       "in": [
@@ -1904,6 +2015,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Aquilo",
+        "group": "space_age",
         "on_fulgora": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -1940,7 +2053,8 @@
     {
       "attrs": {
         "allows_productivity": true,
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "space_age"
       },
       "id": "heavy-oil-cracking",
       "in": [
@@ -1968,7 +2082,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "holmium-plate",
       "in": [
@@ -1994,6 +2109,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -2030,6 +2147,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -2061,7 +2180,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "iron-ore-melting",
       "in": [
@@ -2088,7 +2208,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "jellynut-processing",
       "in": [
@@ -2120,7 +2241,8 @@
     {
       "attrs": {
         "allows_productivity": true,
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "space_age"
       },
       "id": "light-oil-cracking",
       "in": [
@@ -2148,6 +2270,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Fulgora",
+        "group": "space_age",
         "on_aquilo": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -2187,6 +2311,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Fulgora",
+        "group": "space_age",
         "on_aquilo": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -2225,7 +2351,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "lithium",
       "in": [
@@ -2256,6 +2383,9 @@
       "time": 20
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "medium-electric-pole",
       "in": [
         [
@@ -2289,6 +2419,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "asteroid"
       },
       "id": "metallic-asteroid-crushing",
@@ -2318,7 +2449,8 @@
     },
     {
       "attrs": {
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "space_age"
       },
       "id": "metallic-asteroid-reprocessing",
       "in": [
@@ -2354,6 +2486,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Vulcanus",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -2389,7 +2523,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "molten-copper-from-lava",
       "in": [
@@ -2420,7 +2555,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "molten-iron-from-lava",
       "in": [
@@ -2451,7 +2587,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "nutrients-from-bioflux",
       "in": [
@@ -2475,7 +2612,8 @@
     {
       "attrs": {
         "allows_productivity": true,
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "space_age"
       },
       "id": "nutrients-from-biter-egg",
       "in": [
@@ -2501,7 +2639,8 @@
     },
     {
       "attrs": {
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "space_age"
       },
       "id": "nutrients-from-fish",
       "in": [
@@ -2527,7 +2666,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "nutrients-from-spoilage",
       "in": [
@@ -2553,7 +2693,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "nutrients-from-yumako-mash",
       "in": [
@@ -2577,6 +2718,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "asteroid"
       },
       "id": "oxide-asteroid-crushing",
@@ -2606,7 +2748,8 @@
     },
     {
       "attrs": {
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "space_age"
       },
       "id": "oxide-asteroid-reprocessing",
       "in": [
@@ -2642,6 +2785,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Gleba",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_nauvis": false,
@@ -2679,6 +2824,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "plastic"
       },
       "id": "plastic-bar",
@@ -2708,6 +2854,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "processing-unit"
       },
       "id": "processing-unit",
@@ -2740,6 +2887,9 @@
       "time": 10
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "productivity-module",
       "in": [
         [
@@ -2767,6 +2917,9 @@
       "time": 15
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "productivity-module-2",
       "in": [
         [
@@ -2798,6 +2951,9 @@
       "time": 30
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "productivity-module-3",
       "in": [
         [
@@ -2835,6 +2991,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Space",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -2869,6 +3027,9 @@
       "time": 5
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "quality-module",
       "in": [
         [
@@ -2896,6 +3057,9 @@
       "time": 15
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "quality-module-2",
       "in": [
         [
@@ -2927,6 +3091,9 @@
       "time": 30
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "quality-module-3",
       "in": [
         [
@@ -2964,6 +3131,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "on_fulgora": false,
         "on_gleba": false,
         "on_nauvis": false,
@@ -3014,6 +3182,9 @@
       "time": 30
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "railgun",
       "in": [
         [
@@ -3046,6 +3217,9 @@
       "time": 10
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "railgun-turret",
       "in": [
         [
@@ -3084,6 +3258,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "rocket-fuel"
       },
       "id": "rocket-fuel",
@@ -3114,6 +3289,7 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "group": "space_age",
         "prod_tech": "rocket-fuel"
       },
       "id": "rocket-fuel-from-jelly",
@@ -3144,6 +3320,9 @@
       "time": 10
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "small-electric-pole",
       "in": [
         [
@@ -3171,6 +3350,9 @@
       "time": 0.5
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "solar-panel",
       "in": [
         [
@@ -3203,7 +3385,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "solid-fuel-from-ammonia",
       "in": [
@@ -3230,6 +3413,9 @@
       "time": 0.5
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "speed-module",
       "in": [
         [
@@ -3257,6 +3443,9 @@
       "time": 15
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "speed-module-2",
       "in": [
         [
@@ -3288,6 +3477,9 @@
       "time": 30
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "speed-module-3",
       "in": [
         [
@@ -3323,6 +3515,9 @@
       "time": 60
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "splitter",
       "in": [
         [
@@ -3355,7 +3550,8 @@
     },
     {
       "attrs": {
-        "allows_quality": false
+        "allows_quality": false,
+        "group": "space_age"
       },
       "id": "steam-condensation",
       "in": [
@@ -3378,6 +3574,9 @@
       "time": 1
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "substation",
       "in": [
         [
@@ -3410,7 +3609,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "sulfur",
       "in": [
@@ -3438,7 +3638,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "sulfuric-acid",
       "in": [
@@ -3470,7 +3671,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "supercapacitor",
       "in": [
@@ -3509,7 +3711,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "superconductor",
       "in": [
@@ -3543,6 +3746,9 @@
       "time": 5
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "tesla-ammo",
       "in": [
         [
@@ -3571,6 +3777,9 @@
       "time": 30
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "tesla-turret",
       "in": [
         [
@@ -3607,6 +3816,9 @@
       "time": 30
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "teslagun",
       "in": [
         [
@@ -3639,6 +3851,9 @@
       "time": 30
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "transport-belt",
       "in": [
         [
@@ -3668,6 +3883,8 @@
     {
       "attrs": {
         "allows_productivity": true,
+        "exclusive_surface": "Nauvis",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -3698,7 +3915,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "tungsten-plate",
       "in": [
@@ -3725,6 +3943,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Vulcanus",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -3764,6 +3984,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Vulcanus",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -3799,6 +4021,8 @@
     },
     {
       "attrs": {
+        "exclusive_surface": "Vulcanus",
+        "group": "space_age",
         "on_aquilo": false,
         "on_fulgora": false,
         "on_gleba": false,
@@ -3833,6 +4057,9 @@
       "time": 2
     },
     {
+      "attrs": {
+        "group": "space_age"
+      },
       "id": "underground-belt",
       "in": [
         [
@@ -3861,7 +4088,8 @@
     },
     {
       "attrs": {
-        "allows_productivity": true
+        "allows_productivity": true,
+        "group": "space_age"
       },
       "id": "yumako-processing",
       "in": [

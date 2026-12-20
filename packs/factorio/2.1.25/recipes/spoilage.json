@@ -1,6 +1,9 @@
 {
   "recipes": [
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-agricultural-science-pack",
       "in": [
         [
@@ -21,6 +24,9 @@
       "time": 3600
     },
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-bioflux",
       "in": [
         [
@@ -41,6 +47,9 @@
       "time": 7200
     },
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-copper-bacteria",
       "in": [
         [
@@ -61,6 +70,9 @@
       "time": 60
     },
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-iron-bacteria",
       "in": [
         [
@@ -81,6 +93,9 @@
       "time": 60
     },
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-jelly",
       "in": [
         [
@@ -101,6 +116,9 @@
       "time": 240
     },
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-jellynut",
       "in": [
         [
@@ -121,6 +139,9 @@
       "time": 3600
     },
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-nutrients",
       "in": [
         [
@@ -141,6 +162,9 @@
       "time": 300
     },
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-raw-fish",
       "in": [
         [
@@ -161,6 +185,9 @@
       "time": 7550
     },
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-yumako",
       "in": [
         [
@@ -181,6 +208,9 @@
       "time": 3600
     },
     {
+      "attrs": {
+        "group": "spoilage"
+      },
       "id": "spoil-yumako-mash",
       "in": [
         [

@@ -422,5 +422,166 @@
       "ports": { "in:0": 1.0, "out:0": 1.0 },
       "metric_coeffs": { "power": { "enabled": false }, "pollution": { "enabled": false } }
     }
+  },
+  {
+    "name": "19a: UI 0.13 fa_crafter Legendary EM Plant + beacons + Leg modules + Aquilo badges",
+    "recipe": "electronic-circuit",
+    "machine": "electromagnetic-plant",
+    "params": {
+      "quality": "legendary",
+      "modules": ["productivity-module-3", "productivity-module-3", "productivity-module-3", "productivity-module-3", "productivity-module-3"],
+      "module_quality": "legendary",
+      "beacon_count": 8,
+      "aquilo_heating": true
+    },
+    "machines": 1.5,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "icon": {
+        "icon_id": "electromagnetic-plant",
+        "badges": [
+          { "position": "bottom_left", "param": "quality", "option_key": "legendary", "icon_only": true, "color": "#F59E0B" }
+        ]
+      },
+      "node_view": {
+        "using_fallback": false,
+        "header_badges": [
+          { "kind": "expr", "text": "x8", "icon": "resource:beacon", "color": "#38BDF8" },
+          { "kind": "param", "param": "module_quality", "text": "Legendary", "color": "#F59E0B" },
+          { "kind": "expr", "text": "Aquilo", "icon": "ui:aquilo", "color": "#38BDF8" }
+        ],
+        "rows": [
+          { "kind": "param", "id": "modules", "label": "Modules" }
+        ]
+      }
+    }
+  },
+  {
+    "name": "19b: UI 0.13 fa_crafter default Normal AM3 has clean icon & header badges with modules row",
+    "recipe": "electronic-circuit",
+    "machine": "assembling-machine-3",
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "icon": {
+        "icon_id": "assembling-machine-3",
+        "badges": []
+      },
+      "node_view": {
+        "using_fallback": false,
+        "header_badges": [],
+        "rows": [
+          { "kind": "param", "id": "modules", "label": "Modules" }
+        ]
+      }
+    }
+  },
+  {
+    "name": "19c: UI 0.13 fa_miner Pumpjack 300% yield + 2 beacons header badges",
+    "recipe": "pump-fluorine-vent",
+    "machine": "pumpjack",
+    "params": {
+      "patch_yield": 300,
+      "beacon_count": 2,
+      "beacon_modules": ["speed-module-3", "speed-module-3"]
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "icon": {
+        "icon_id": "pumpjack",
+        "badges": []
+      },
+      "node_view": {
+        "using_fallback": false,
+        "header_badges": [
+          { "kind": "expr", "text": "x2", "icon": "resource:beacon", "color": "#38BDF8" },
+          { "kind": "expr", "text": "300%", "color": "#F5B841" }
+        ],
+        "rows": [
+          { "kind": "param", "id": "modules", "label": "Modules" }
+        ]
+      }
+    }
+  },
+  {
+    "name": "19d: UI 0.13 fa_solar Epic solar panel in Vulcanus orbit dual corner badges + header badge",
+    "recipe": "solar-power",
+    "machine": "solar-panel",
+    "params": { "quality": "epic", "solar_location": "vulcanus-orbit" },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "icon": {
+        "icon_id": "solar-panel",
+        "badges": [
+          { "position": "bottom_left", "param": "quality", "option_key": "epic", "icon_only": true, "color": "#A855F7" },
+          { "position": "bottom_right", "param": "solar_location", "option_key": "vulcanus-orbit", "icon_only": true, "color": "#F97316" }
+        ]
+      },
+      "node_view": {
+        "using_fallback": false,
+        "header_badges": [
+          { "kind": "param", "param": "solar_location", "text": "Vulcanus Orbit", "color": "#F97316" }
+        ],
+        "rows": []
+      }
+    }
+  },
+  {
+    "name": "19e: UI 0.13 fa_reactor Rare nuclear reactor 2x2 quality pip + neighbor heat badge",
+    "recipe": "nuclear-reactor-heat",
+    "machine": "nuclear-reactor",
+    "params": { "quality": "rare", "reactor_neighbors": 2 },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "icon": {
+        "icon_id": "nuclear-reactor",
+        "badges": [
+          { "position": "bottom_left", "param": "quality", "option_key": "rare", "icon_only": true, "color": "#2E86DE" }
+        ]
+      },
+      "node_view": {
+        "using_fallback": false,
+        "header_badges": [
+          { "kind": "expr", "text": "+2 nbr", "icon": "resource:heat", "color": "#FF7A45" }
+        ],
+        "rows": []
+      }
+    }
+  },
+  {
+    "name": "19f: UI 0.13 fa_lab Biolab beacons + research_preset header badges",
+    "recipe": "research",
+    "machine": "biolab",
+    "params": {
+      "beacon_count": 4,
+      "research_preset": "mining-steel-prod"
+    },
+    "machines": 1,
+    "tol": 1e-4,
+    "expect": {
+      "status": "OK",
+      "icon": {
+        "icon_id": "biolab",
+        "badges": []
+      },
+      "node_view": {
+        "using_fallback": false,
+        "header_badges": [
+          { "kind": "expr", "text": "x4", "icon": "resource:beacon", "color": "#38BDF8" },
+          { "kind": "param", "param": "research_preset", "text": "Mining/Steel", "color": "#4ADE80" }
+        ],
+        "rows": [
+          { "kind": "param", "id": "modules", "label": "Modules" }
+        ]
+      }
+    }
   }
 ]
