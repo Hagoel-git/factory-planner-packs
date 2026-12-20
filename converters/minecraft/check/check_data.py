@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Layer A (Data Round-Trip) accuracy checker for GTNH 2.9.2 pack.
+"""Layer A (Data Round-Trip) accuracy checker for GTNH 2.9.3 pack.
 
-For every emitted recipe in packs/minecraft/gtnh-2.9.2/recipes/*.json, locates its
-NESQL source row(s) in raw/minecraft/GTNH-2.9.2/nesql-repository/nesql-db.script
+For every emitted recipe in packs/minecraft/gtnh-2.9.3/recipes/*.json, locates its
+NESQL source row(s) in raw/minecraft/GTNH-2.9.3/nesql-repository/nesql-db.script
 and compares item/fluid IDs, amounts, chances, duration (ticks), EU/t, and port order.
 
 Outputs:
@@ -35,8 +35,8 @@ from convert.ids import ResourceRegistry, short_hash  # noqa: E402
 from convert.machines import EXCLUDED_RECIPE_MAPS, PAIRED_MAP_CANONICAL, RECIPE_MAP_TO_MACHINES  # noqa: E402
 from convert.nesql import load_nesql  # noqa: E402
 
-PACK_DIR = REPO_ROOT / "packs" / "minecraft" / "gtnh-2.9.2"
-NESQL_SCRIPT = REPO_ROOT / "raw" / "minecraft" / "GTNH-2.9.2" / "nesql-repository" / "nesql-db.script"
+PACK_DIR = REPO_ROOT / "packs" / "minecraft" / "gtnh-2.9.3"
+NESQL_SCRIPT = REPO_ROOT / "raw" / "minecraft" / "GTNH-2.9.3" / "nesql-repository" / "nesql-db.script"
 OUT_DIR = REPO_ROOT / "check_out"
 
 
@@ -530,7 +530,7 @@ def main() -> int:
 
     # Write concise markdown report
     md: list[str] = [
-        "# Layer A — Data Round-Trip Report (GTNH 2.9.2)",
+        "# Layer A — Data Round-Trip Report (GTNH 2.9.3)",
         "",
         f"- **Total emitted recipes:** {len(emitted):,}",
         f"- **Matched NESQL recipes:** {matched_recipes:,}",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Layer B (Base-Tier Oracle) eval case generator for GTNH 2.9.2 pack.
+"""Layer B (Base-Tier Oracle) eval case generator for GTNH 2.9.3 pack.
 
 Samples up to 30 recipes per recipe map (deterministic seed=20260292, always including
 min/max EU/t and min/max duration extremes) and emits gamedata_tool --cases JSON files
@@ -69,8 +69,8 @@ from check.check_data import _build_nesql_index, _load_emitted_recipes, _merge_r
 from convert.ids import ResourceRegistry  # noqa: E402
 from convert.nesql import load_nesql  # noqa: E402
 
-PACK_DIR = REPO_ROOT / "packs" / "minecraft" / "gtnh-2.9.2"
-NESQL_SCRIPT = REPO_ROOT / "raw" / "minecraft" / "GTNH-2.9.2" / "nesql-repository" / "nesql-db.script"
+PACK_DIR = REPO_ROOT / "packs" / "minecraft" / "gtnh-2.9.3"
+NESQL_SCRIPT = REPO_ROOT / "raw" / "minecraft" / "GTNH-2.9.3" / "nesql-repository" / "nesql-db.script"
 OUT_DIR = REPO_ROOT / "check_out"
 CASES_DIR = OUT_DIR / "cases_base"
 

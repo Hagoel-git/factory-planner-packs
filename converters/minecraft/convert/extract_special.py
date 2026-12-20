@@ -1,4 +1,4 @@
-"""Extract synthesized GTNH 2.9.2 subsystems:
+"""Extract synthesized GTNH 2.9.3 subsystems:
 - Ore Drilling Plant veins from OreMixes.java (D52)
 - Fluid Drilling Rig & Infinite Oil/Fluid Drilling Rig veins from UndergroundFluidNames.java (D53)
 - Extreme Entity Crusher (EEC) mob drops from NESQL MOB_INFO (D55)
@@ -386,7 +386,7 @@ def extract_eec_recipes(
     """Extract Extreme Entity Crusher (EEC) mob drop recipes (D55).
 
     Prefers the authoritative runtime dump `eec_mob_drops.json` (exported directly from
-    `kubatech.loaders.MobHandlerLoader.recipeMap` in GTNH 2.9.2, capturing all Mobs-Info
+    `kubatech.loaders.MobHandlerLoader.recipeMap` in GTNH 2.9.3, capturing all Mobs-Info
     `ExtraLoader` / `LivingDropsEvent` drops, `infernalityAllowed`, `alwaysInfernal`,
     `playerOnly`, `lootable`, and `chanceModifiers`). Falls back to NESQL `MOB_INFO` if
     `eec_mob_drops.json` is absent. Applies `mobsinfo.cfg` `MobBlacklist` and KubaTech's
@@ -563,7 +563,7 @@ def extract_bee_recipes(
     bees_dump_path: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Extract steady-state Forestry / ExtraBees / MagicBees / GT5u / GT++ bee comb & specialty
-    production recipes from `raw/minecraft/GTNH-2.9.2/bees_dump.json` (exported from
+    production recipes from `raw/minecraft/GTNH-2.9.3/bees_dump.json` (exported from
     `BeeManager.beeRoot.getIndividualTemplates()`).
 
     Each species emits 1 recipe shared across:
@@ -930,7 +930,7 @@ def _extract_botania_recipes(
         seen_sigs.add(str(sig))
         recipes.append(rec)
 
-    # --- A. All 14 Botania Generating Flora (verified against Botania-1.13.44-GTNH SubTile*.java) ---
+    # --- A. All 14 Botania Generating Flora (verified against Botania-1.13.46-GTNH SubTile*.java) ---
     # 1. Endoflame (SubTileEndoflame.java:L55, L95, L134: burn=min(32000, itemBurn)/2, 3 Mana / 2t)
     endoflame_seen: set[str] = set()
 
@@ -1387,7 +1387,7 @@ def _extract_botania_recipes(
             "attrs": {"min_tier": 2, "is_magic": True},
         })
 
-    # --- D. Parse Botania-1.13.44-GTNH/src/main/java/vazkii/botania/common/crafting/Mod*.java ---
+    # --- D. Parse Botania-1.13.46-GTNH/src/main/java/vazkii/botania/common/crafting/Mod*.java ---
     craft_dir = bot_root / "src/main/java/vazkii/botania/common/crafting"
     if not craft_dir.exists():
         return recipes
@@ -1981,8 +1981,8 @@ def _extract_blood_magic_recipes(
 
     seen_sigs: set[str] = set()
     nh_scripts = [
-        mod_src_root / "NewHorizonsCoreMod-2.9.106/src/main/java/com/dreammaster/scripts/ScriptBloodMagic.java",
-        mod_src_root / "NewHorizonsCoreMod-2.9.106/src/main/java/com/dreammaster/scripts/ScriptBloodArsenal.java",
+        mod_src_root / "NewHorizonsCoreMod-2.9.108/src/main/java/com/dreammaster/scripts/ScriptBloodMagic.java",
+        mod_src_root / "NewHorizonsCoreMod-2.9.108/src/main/java/com/dreammaster/scripts/ScriptBloodArsenal.java",
     ]
 
     for script_path in nh_scripts:
@@ -2144,7 +2144,7 @@ def _extract_witchery_oven_recipes(
     find_by_loc: Any,
 ) -> list[dict[str, Any]]:
     """Extract WitcheryExtras Witches' Oven recipes from OvenRecipes.java."""
-    oven_path = mod_src_root / "WitcheryExtras-1.4.20/src/main/java/alkalus/main/core/crafting/OvenRecipes.java"
+    oven_path = mod_src_root / "WitcheryExtras-1.4.21/src/main/java/alkalus/main/core/crafting/OvenRecipes.java"
     if not oven_path.exists():
         return []
     txt = oven_path.read_text(encoding="utf-8", errors="replace")
@@ -2301,7 +2301,7 @@ def extract_magic_mod_recipes(
         return registry.get_or_register_item(iid) if iid else None
 
     bot_recipes = _extract_botania_recipes(
-        mod_src_root / "Botania-1.13.44-GTNH",
+        mod_src_root / "Botania-1.13.46-GTNH",
         nesql,
         registry,
         mana_id,

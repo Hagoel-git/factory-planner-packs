@@ -1,10 +1,10 @@
 {
   "schema_version": 4,
-  "notes": "GTNH 2.9.2 GameData v4 template — Batch 1 (Foundation + Core GT5u), Batch 2 (Specialized Multiblocks, Assembly Line & Endgame), Batch 3 (Power Generation, Large/XL Turbines, Boilers, Heat Exchangers & Nuclear/Naquadah) & Batch 4 (CropsNH, EIG/TGS, Magic, Vanilla/Early, Drills, Void Miner & EEC). All formulas verified against raw/minecraft/GTNH-2.9.2/mod-src/ and config/; see converters/minecraft/research/01..04_*.md.",
+  "notes": "GTNH 2.9.3 GameData v4 template — Batch 1 (Foundation + Core GT5u), Batch 2 (Specialized Multiblocks, Assembly Line & Endgame), Batch 3 (Power Generation, Large/XL Turbines, Boilers, Heat Exchangers & Nuclear/Naquadah) & Batch 4 (CropsNH, EIG/TGS, Magic, Vanilla/Early, Drills, Void Miner & EEC). All formulas verified against raw/minecraft/GTNH-2.9.3/mod-src/ and config/; see converters/minecraft/research/01..04_*.md.",
   "game": {
     "id": "gtnh",
     "name": "GregTech: New Horizons",
-    "data_version": "2.9.2",
+    "data_version": "2.9.3",
     "attrs": {}
   },
   "units": {
@@ -937,7 +937,7 @@
       ]
     },
     "gt_tiers": {
-      "notes": "GT5-Unofficial 5.09.54.277 voltage tiers (GTValues.java:L92-L150): V[0..14] and VP[0..14] = floor(V[t] * 30 / 32).",
+      "notes": "GT5-Unofficial 5.09.54.279 voltage tiers (GTValues.java:L92-L150): V[0..14] and VP[0..14] = floor(V[t] * 30 / 32).",
       "attrs": {
         "t": {
           "type": "number",
@@ -1372,7 +1372,7 @@
       ]
     },
     "heating_coils": {
-      "notes": "GT5-Unofficial 5.09.54.277 heating coils (HeatingCoilLevel.java:L7-L42): heat = 1 + 900 * ordinal, tier = ordinal - 2.",
+      "notes": "GT5-Unofficial 5.09.54.279 heating coils (HeatingCoilLevel.java:L7-L42): heat = 1 + 900 * ordinal, tier = ordinal - 2.",
       "attrs": {
         "tier": {
           "type": "number",
@@ -4633,7 +4633,7 @@
       ]
     },
     "bee_speeds": {
-      "notes": "Forestry, MagicBees, and GregTech bee work speed alleles from GTNH 2.9.2 bee_speed_alleles.json.",
+      "notes": "Forestry, MagicBees, and GregTech bee work speed alleles from GTNH 2.9.3 bee_speed_alleles.json.",
       "attrs": {
         "speed": {
           "type": "number",

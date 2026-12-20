@@ -1,7 +1,7 @@
-# GregTech: New Horizons (2.9.2) — Factory Planner GameData v4 Pack Notes
+# GregTech: New Horizons (2.9.3) — Factory Planner GameData v4 Pack Notes
 
 ## 1. Status
-- **Current Phase:** **Phase 6 — Handover Complete** (v1 GTNH `2.9.2` GameData v4 pack + `icons.pak` verified and ready for in-app testing)
+- **Current Phase:** **Phase 6 — Handover Complete** (GTNH `2.9.3` GameData v4 pack + `icons.pak` verified and ready for in-app testing)
 - **Blueprint:** **Approved (2026-11-27)** — recorded in [BLUEPRINT.md](file:///home/hagoel/Projects/factory-planner-packs/converters/minecraft/BLUEPRINT.md)
 - **Phase 2 Planning Roadmap:**
   - [x] **Round 1:** Subsystems, Extra Mod Sources (`CropsNH`) & Combinatorial Bloat Filtering
@@ -27,8 +27,12 @@
   - [x] 70 hand-verified regression cases in `converters/minecraft/cases/gtnh-2.9.2/` (`01_core_and_coils.json`, `02_special_and_endgame.json`, `03_power_and_nuclear.json`, `04_crops_magic_drills.json`) covering all active profiles — caught and fixed `coil_mode` (`oil-cracker`/`mega-oil-cracker`/`utupu-tanuri`), `tgs_mode` singular/plural tags, `gt.recipe.pcbfactory` `uses_nanite_bus`/`requires_biochamber`, `botania-mana-fluxfield` positive `eut`, `D9` paired-map singleblock leakage (LCR/MultiMixer multi-fluid recipes no longer leak onto singleblocks), `Super / Quantum Tank` (`fluid-tank`, `gt_fluid_tank`, `0 EU/t`, `1t = 0.05 s`) on `3,154` `gt.recipe.canner` fluid ↔ container recipes, and GregTech machine icon priority (`build_icons.py`)
   - [x] EBF `heating_coil` sweep (`--sweep heating_coil`) verified all 14 coils (`480 → 247 EU/t` 5% discounts + Nichrome `1800 K` 4× heat OC)
   - [x] Icon staging (`converters/minecraft/convert/build_icons.py`) & packing (`packs/minecraft/gtnh-2.9.2/icons.pak`, `57,216` authentic `<= 64×64` square PNGs, `80.29 MB`, byte-verified)
-- **Last Verified:** `2026-12-15` — Full generated pack `packs/minecraft/gtnh-2.9.2/` (`57,019` resources, `254` machines, `225,559` recipes across `143` JSON files + `icons.pak`, `gamedata_tool 0.13.0`):
-  - **v0.13.0 Refactoring & Magic/Icon/Coil/EEC Fixes:**
+- **Last Verified:** `2026-12-20` — Full generated pack `packs/minecraft/gtnh-2.9.3/` (`56,976` resources, `259` machines, `224,778` recipes across `143` JSON files + `icons.pak`, `gamedata_tool 0.13.0`):
+  - **GTNH `2.9.3` Update (`GT5-Unofficial-5.09.54.279`, `CropsNH-2.0.143`, `NewHorizonsCoreMod-2.9.108`, `Botania-1.13.46-GTNH`, `BloodMagic-1.9.21`, `WitcheryExtras-1.4.21`):**
+    - Updated all converter inputs and templates to `raw/minecraft/GTNH-2.9.3/` (normalized December seasonal dump artifacts in `nesql-db.script` & `image.zip`: restored `Manaweave` armor names/icons and removed seasonal `Gift Cart` / `Boots of Christmas Spirit` recipes).
+    - Picked up all 2.9.3 recipe & content updates: IsaMill (`gt.recipe.oremill`) stone-variant consolidation (`948 → 90` recipes), 24 Wireless Energy Hatches moved from UMV Assembly Line/Research Station to UIV Assembler, Optical Processor CAL output buffed `4× → 16×` and Optical Assembly/Supercomputer/Mainframe costs halved (Mainframe moved `UEV → UIV`), 2 new DTPF Dimensionally Shifted Superfluid recipes (UIV/UMV), 6 new high-tier Pipe Casings + Item Filter Cover, Logistics Pipes/Coolant Cell recipe tweaks, new **Mechanic's** bee (`474 → 475` bee species), and EEC mob drop updates (`Glob`, `ThaumSlime`, `Mandrake`, `Minedrake`).
+    - Verified all GT5u/CropsNH/BloodMagic/Botania/WitcheryExtras mechanics & formulas remain unchanged from `2.9.2`.
+  - **v0.13.0 Refactoring & Magic/Icon/Coil/EEC Fixes (carried forward from `2.9.2`):**
     - Added declarative `totals_sections` (partitioned by Electric Singleblocks, Multiblocks, Generators, and Steam/Magic/Specialized Machines with voltage-tier `group_by`, dynamic `node_icon`, tier pills, and inline `power`), `recipe_picker` (`by: "machine"`, `max_tier`/`min_tier`/`magic`/`recycling` filters, EU/t/Heat/LP `row_meta`, and EU/t/Tier/Duration/Heat sorts), `badge_color`/`badge_label` on tier & coil `option_sets`, `resource_kinds.<kind>.color`, and `node_view` / `icon_param` across tiered profiles (keeping `icon_badge` strictly for `heating_coil` block icons without voltage-tier labels next to machine icons).
     - Removed `"totals"` from `metrics.buildings.display`, `metrics.pollution.display`, and `metrics.computation.display` (all `["tooltip"]`), keeping only `power` in the primary Totals summary and moving `Pollution & Computation` into a trailing collapsed section (`default_open: false`) so subgraph cards and main Totals stay uncluttered.
     - Moved `Large Fluid Extractor` onto `gt_coil_multi` (`coil_mode: "large_fluid_extractor"`) with exact `MTELargeFluidExtractor.java` heating coil bonuses (`dur_mod = 1 / (1.5 + 0.1 * coil.tier)`, `eu_mod = 0.8 * 0.9^coil.tier`).
@@ -38,18 +42,19 @@
     - Integrated the authoritative runtime dump `raw/minecraft/GTNH-2.9.2/eec_mob_drops.json` (exported directly from `kubatech.loaders.MobHandlerLoader.recipeMap` in GTNH `2.9.2`) into `Extreme Entity Crusher` (**`339` mobs**, **`1,932` farmable outputs** across all Mobs-Info `ExtraLoader` / `LivingDropsEvent` drops, `playerOnlyDropsModifier = 0.1`, Forbidden Magic Greed Shard `looting_chance_per_level = 0.05`, KAMI Nether/End shards, exact `infernality_allowed` / `always_infernal` flags, and V-W-3-safe duplicate-port merging).
     - Integrated Forestry / ExtraBees / MagicBees / GT5u / GT++ **Apiary & Bees** from `raw/minecraft/GTNH-2.9.2/bees_dump.json` + `bee_speed_alleles.json` (**`474` bee species** across `Industrial Apiary`, `Mega Apiary`, `Alveary`, and `Apiary` using exact GTNH `Bee.getFinalChance`, `MTEIndustrialApiary.java`, `GTApiaryUpgrade.java`, and `MTEMegaIndustrialApiary.java` formulas including Royal Jelly `+200%` boost).
     - Closed all remaining local subsystem gaps: extracted all **`40` Space Elevator Pumping Module** recipes (`SpacePumpingRecipes.java`, with dynamic Mk I–III icons), synthesized the **THTR** TRISO pebble burn recipe (`MTEThoriumHighTempReactor.java`), wired **Forge of the Gods (Helioflare)** (`godforge-smelting`) onto `gt.recipe.blastfurnace` and `rt~minecraft~furnace`, and resolved all **`171/171` (`0` unresolved) CropsNH** crop classes (incl. `Sticky Cane`, `Primordial Berry`, `God of Thunder`, all 6 `OreBerries`, modern Stone Lilies, and Natura Glowshrooms).
-  - `gamedata_tool validate packs/minecraft/gtnh-2.9.2 --werror` -> **`0 groups (0 errors), 0 warning groups, 1 note (301 waived V-W-1 text-only options). Exit 0.`**
-  - `gamedata_tool check-icons packs/minecraft/gtnh-2.9.2 --from .tmp_icons/minecraft/gtnh-2.9.2 --werror` -> **`57,307/57,608 present (+616/979 optional), 0 missing, 301 waived, 0 invalid, 0 unreferenced, 0 case mismatches. Exit 0.`** (`57,923` icons packed & byte-verified in `icons.pak`, `82.13 MB`).
-  - `gamedata_tool eval packs/minecraft/gtnh-2.9.2 --cases converters/minecraft/cases/gtnh-2.9.2` -> **`94/94 PASS`**
-  - Layer A data round-trip (`check_data.py`) -> **`186,837` NESQL recipes checked, `0` mismatches**; Layer B base-tier oracle (`gen_base_cases.py`) -> **`2,116 / 2,116 PASS`**
-- **Next action:** Test `packs/minecraft/gtnh-2.9.2/` in Factory Planner and report any desired refinements (which return cleanly to Phase 2 or Phase 4).
+  - `gamedata_tool validate packs/minecraft/gtnh-2.9.3 --werror` -> **`0 groups (0 errors), 0 warning groups, 1 note (311 waived V-W-1 text-only options). Exit 0.`**
+  - `gamedata_tool check-icons packs/minecraft/gtnh-2.9.3 --from .tmp_icons/minecraft/gtnh-2.9.3 --werror` -> **`57,269/57,580 present (+642/983 optional), 0 missing, 311 waived, 0 invalid, 0 unreferenced, 0 case mismatches. Exit 0.`** (`57,911` icons packed & byte-verified in `icons.pak`, `82.16 MB`).
+  - `gamedata_tool eval packs/minecraft/gtnh-2.9.3 --cases converters/minecraft/cases/gtnh-2.9.3` -> **`109/109 PASS`**
+  - Layer A data round-trip (`check_data.py`) -> **`176,296` NESQL recipes checked, `0` mismatches**; Layer B base-tier oracle (`gen_base_cases.py`) -> **`2,081 / 2,081 PASS`**
+- **Next action:** Test `packs/minecraft/gtnh-2.9.3/` in Factory Planner and report any desired refinements (which return cleanly to Phase 2 or Phase 4).
 
 ## 2. Package Metadata
 - **Game / Modpack:** Minecraft — GregTech: New Horizons (GTNH)
-- **Exact Version:** `2.9.2` (`gregtech-5.09.54.277.jar`, `cropsnh-2.0.142.jar`, `GTNewHorizonsCoreMod-2.9.106.jar`)
+- **Exact Version:** `2.9.3` (`gregtech-5.09.54.279.jar`, `cropsnh-2.0.143.jar`, `GTNewHorizonsCoreMod-2.9.108.jar`)
 - **Manifest `game.id`:** `gtnh`
-- **Package Path:** `packs/minecraft/gtnh-2.9.2/` (converter in `converters/minecraft/`, cases in `converters/minecraft/cases/gtnh-2.9.2/`)
-- **Raw Dump Provenance:** NotEnoughSQL (`0.5.7-ShadowTheAge`, HSQLDB `2.7.2`) dump under `raw/minecraft/GTNH-2.9.2/nesql-repository/` (`nesql-db.script` + `image.zip`), pack configs under `raw/minecraft/GTNH-2.9.2/config/` (incl. `cropsnh/` and `mobsinfo/`), runtime dumps from `eec-dumper-1.0.0.jar` (`eec_mob_drops.json`, `bees_dump.json`, `bee_speed_alleles.json`), and exact GTNH mod Java source trees under `raw/minecraft/GTNH-2.9.2/mod-src/` (read-only, gitignored).
+- **Package Path:** `packs/minecraft/gtnh-2.9.3/` (converter in `converters/minecraft/`, cases in `converters/minecraft/cases/gtnh-2.9.3/`)
+- **Versioning Policy:** Patch/bugfix updates within a release line replace the previous pack & cases in place (e.g., `2.9.2 → 2.9.3`), while new release lines are kept side by side (e.g., `2.9.3` alongside `2.10.0`).
+- **Raw Dump Provenance:** NotEnoughSQL (`0.5.7-ShadowTheAge`, HSQLDB `2.7.2`) dump under `raw/minecraft/GTNH-2.9.3/nesql-repository/` (`nesql-db.script` + `image.zip`), pack configs under `raw/minecraft/GTNH-2.9.3/config/` (incl. `cropsnh/` and `mobsinfo/`), runtime dumps from `eec-dumper-1.0.0.jar` (`eec_mob_drops.json`, `bees_dump.json`, `bee_speed_alleles.json`), and exact GTNH mod Java source trees under `raw/minecraft/GTNH-2.9.3/mod-src/` (read-only, gitignored).
 - **Recreating `raw/minecraft/GTNH-<version>/` (required converter inputs):**
   1. **NotEnoughSQL dump (`nesql-repository/`):** Install the NotEnoughSQL mod (`0.5.7-ShadowTheAge`) in the target GTNH client, launch and export the full database + 64×64 sprites, and place `nesql-db.script` and `image.zip` into `raw/minecraft/GTNH-<version>/nesql-repository/`.
   2. **EEC & Bees runtime dumps:** Place `eec-dumper-1.0.0.jar` (`modid: eecdumper`) into the GTNH instance's `mods/` folder, launch the game and load a world (it auto-dumps on `PostMobRegistrationEvent` / `FMLServerStartedEvent`), and copy the generated `eec_mob_drops.json`, `bees_dump.json`, and `bee_speed_alleles.json` into `raw/minecraft/GTNH-<version>/`.
@@ -65,13 +70,13 @@
   5. *(Icons)* Thaumcraft compound aspect icons (`File:Aspect-<Name>.png`) are fetched/cached automatically from `https://wiki.gtnewhorizons.com/` into `.tmp_icons/minecraft/_wiki_aspect_cache/` by `build_icons.py`.
 
 ## 3. Authoritative References
-- **Primary (exact `2.9.2` local data & engine source):**
-  - `raw/minecraft/GTNH-2.9.2/nesql-repository/nesql-db.script` (items, fluids, OreDict, Thaumcraft aspects, 251,878 recipes, GT metadata)
-  - `raw/minecraft/GTNH-2.9.2/nesql-repository/image.zip` (`123,404` `64×64` PNG sprites)
-  - `raw/minecraft/GTNH-2.9.2/mod-src/GT5-Unofficial-5.09.54.277/` (exact in-game `5.09.54.277` Java source: `OverclockCalculator.java`, `ParallelHelper.java`, `HeatingCoilLevel.java`, `MTELargeEssentiaSmeltery.java`, `MTEDrillerBase.java`, multiblock & recipe-map implementations)
-  - `raw/minecraft/GTNH-2.9.2/mod-src/CropsNH-2.0.142/` + `raw/minecraft/GTNH-2.9.2/config/cropsnh/` (exact in-game `2.0.142` CropsNH crop definitions, drops, biome nutrients, Crop Manager, and Industrial Farm source)
-  - `raw/minecraft/GTNH-2.9.2/mod-src/NewHorizonsCoreMod-2.9.106/`, `Botania-1.13.44-GTNH/`, `BloodMagic-1.9.19/`, `BloodArsenal-1.5.12/`, `WitcheryExtras-1.4.20/` (GTNH `2.9.2` custom magic workstations & script overrides)
-  - `raw/minecraft/GTNH-2.9.2/config/` (`GregTech/*.cfg`, `GTPlusPlus/GTPlusPlus.cfg`, `bartworks.cfg`, `tectech.cfg`, `cropsnh/`) + `mods_list.txt`
+- **Primary (exact `2.9.3` local data & engine source):**
+  - `raw/minecraft/GTNH-2.9.3/nesql-repository/nesql-db.script` (items, fluids, OreDict, Thaumcraft aspects, 251,022 recipes, GT metadata)
+  - `raw/minecraft/GTNH-2.9.3/nesql-repository/image.zip` (`123,243` `64×64` PNG sprites)
+  - `raw/minecraft/GTNH-2.9.3/mod-src/GT5-Unofficial-5.09.54.279/` (exact in-game `5.09.54.279` Java source: `OverclockCalculator.java`, `ParallelHelper.java`, `HeatingCoilLevel.java`, `MTELargeEssentiaSmeltery.java`, `MTEDrillerBase.java`, multiblock & recipe-map implementations)
+  - `raw/minecraft/GTNH-2.9.3/mod-src/CropsNH-2.0.143/` + `raw/minecraft/GTNH-2.9.3/config/cropsnh/` (exact in-game `2.0.143` CropsNH crop definitions, drops, biome nutrients, Crop Manager, and Industrial Farm source)
+  - `raw/minecraft/GTNH-2.9.3/mod-src/NewHorizonsCoreMod-2.9.108/`, `Botania-1.13.46-GTNH/`, `BloodMagic-1.9.21/`, `BloodArsenal-1.5.12/`, `WitcheryExtras-1.4.21/` (GTNH `2.9.3` custom magic workstations & script overrides)
+  - `raw/minecraft/GTNH-2.9.3/config/` (`GregTech/*.cfg`, `GTPlusPlus/GTPlusPlus.cfg`, `bartworks.cfg`, `tectech.cfg`, `cropsnh/`, `mobsinfo/`)
 - **Secondary (gameplay documentation & aspect art):**
   - Official GTNH Wiki: `https://wiki.gtnewhorizons.com/` (`raw/minecraft/GTNH-2.9.2/wiki`), including Thaumcraft aspect icons (`File:Aspect-<Name>.png`).
 
@@ -210,22 +215,22 @@
 # 1. Regenerate GameData v4 JSON + report.json (deterministic)
 python3 converters/minecraft/convert/convert.py
 
-# 2. Stage authentic <=64x64 icons into .tmp_icons/minecraft/gtnh-2.9.2/
+# 2. Stage authentic <=64x64 icons into .tmp_icons/minecraft/gtnh-2.9.3/
 python3 converters/minecraft/convert/build_icons.py
 
 # 3. Check & pack icons.pak (byte-verified)
-gamedata_tool check-icons packs/minecraft/gtnh-2.9.2 --from .tmp_icons/minecraft/gtnh-2.9.2
-gamedata_tool pack-icons packs/minecraft/gtnh-2.9.2 --from .tmp_icons/minecraft/gtnh-2.9.2 --verify
-gamedata_tool check-icons packs/minecraft/gtnh-2.9.2 --from .tmp_icons/minecraft/gtnh-2.9.2 --werror
+gamedata_tool check-icons packs/minecraft/gtnh-2.9.3 --from .tmp_icons/minecraft/gtnh-2.9.3
+gamedata_tool pack-icons packs/minecraft/gtnh-2.9.3 --from .tmp_icons/minecraft/gtnh-2.9.3 --verify
+gamedata_tool check-icons packs/minecraft/gtnh-2.9.3 --from .tmp_icons/minecraft/gtnh-2.9.3 --werror
 
 # 4. Validate full package with icons (0 errors, 0 warnings)
-gamedata_tool validate packs/minecraft/gtnh-2.9.2 --werror
+gamedata_tool validate packs/minecraft/gtnh-2.9.3 --werror
 
-# 5. Run hand-verified eval regression cases (94/94 PASS)
-gamedata_tool eval packs/minecraft/gtnh-2.9.2 --cases converters/minecraft/cases/gtnh-2.9.2
+# 5. Run hand-verified eval regression cases (109/109 PASS)
+gamedata_tool eval packs/minecraft/gtnh-2.9.3 --cases converters/minecraft/cases/gtnh-2.9.3
 
 # 6. Measure entity counts and load timing
-gamedata_tool stats packs/minecraft/gtnh-2.9.2 --timing --repeat 5
+gamedata_tool stats packs/minecraft/gtnh-2.9.3 --timing --repeat 5
 
 # 7. Run automatic accuracy checks (Layer A data round-trip + Layer B base-tier oracle)
 bash converters/minecraft/check/run_checks.sh
@@ -233,11 +238,11 @@ bash converters/minecraft/check/run_checks.sh
 
 ## 8. Coverage, Skipped Records, Deferred Subsystems (v2+) & Open Issues
 - **Emitted Counts (`converters/minecraft/report.json`):**
-  - `57,019` resources (across 6 kinds: `item`, `fluid`, `essentia`, `vis`, `mana`, `power`), `254` machines, `225,559` recipes across `143` JSON files (`9` resource shards + `132` recipe shards + `game.json` + `machines.json`, plus `waivers.json`), `143` OreDict `resource_choice` tags, `0` resource ID collisions, `0` unmapped NESQL recipe maps.
-  - Subsystems: `247,375` pre-filter NESQL recipes (after `3,055` `D9` paired-map unifications, incl. `extremedieselgeneratorfuel` → `dieselgeneratorfuel`), `171` CropsNH crops (`0` unresolved), `11` EIG crops, `97` Ore Drilling Plant veins, `30` Fluid Drilling Rig veins, `40` Space Elevator Pumping Module fluids, `1` THTR TRISO burn recipe, `339` EEC mob drop tables (`1,932` outputs from `eec_mob_drops.json`), `474` Apiary bee species (`bees_dump.json`), `63` Thaumcraft Essentia Centrifuge + `33,123` Essentia Smelting recipes (`69` mapped aspect items), `2,253` Magic Mod recipes (`2,163` Botania incl. `731` Endoflame & `1,102` Gourmaryllis + `83` Blood Magic/Blood Arsenal + `7` WitcheryExtras), `3` Steam Turbine recipes.
+  - `56,976` resources (across 6 kinds: `item`, `fluid`, `essentia`, `vis`, `mana`, `power`), `259` machines, `224,778` recipes across `143` JSON files (`9` resource shards + `132` recipe shards + `game.json` + `machines.json`, plus `waivers.json`), `143` OreDict `resource_choice` tags, `0` resource ID collisions, `0` unmapped NESQL recipe maps.
+  - Subsystems: `246,519` pre-filter NESQL recipes (after `3,055` `D9` paired-map unifications, incl. `extremedieselgeneratorfuel` → `dieselgeneratorfuel`), `171` CropsNH crops (`0` unresolved), `11` EIG crops, `97` Ore Drilling Plant veins, `30` Fluid Drilling Rig veins, `40` Space Elevator Pumping Module fluids, `1` THTR TRISO burn recipe, `339` EEC mob drop tables (`eec_mob_drops.json`), `475` Apiary bee species (`bees_dump.json`), `63` Thaumcraft Essentia Centrifuge + `33,122` Essentia Smelting recipes (`69` mapped aspect items), `2,253` Magic Mod recipes (`2,163` Botania incl. `731` Endoflame & `1,102` Gourmaryllis + `83` Blood Magic/Blood Arsenal + `7` WitcheryExtras), `3` Steam Turbine recipes.
 - **Filtered / Skipped Records:**
   - `D3` combinatorial bloat pruned: `45,729` dead-end `TConstruct` tool parts/casts & GT `metatool` permutations.
-  - `D4` cosmetic reachability pruned: `12,692` closed decorative/chisel texture loops.
+  - `D4` cosmetic reachability pruned: `12,709` closed decorative/chisel texture loops.
   - Excluded maps (`D46` deferred CropsNH seed-lab machines: `1,289` recipes across `cropGeneExtractor`/`seedGenerator`/`cropSynthesizer`/`cropBreeder`; NEI info-only displays: `148` recipes across `radhatch`/`quantumcomputer`/`foundry_modules`/`upgrade_costs`/`fakespaceprojects`).
 - **Deferred to v2+:**
   - CropsNH seed-lab singleblock machines (`D46`).

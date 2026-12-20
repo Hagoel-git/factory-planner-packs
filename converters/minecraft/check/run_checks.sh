@@ -14,7 +14,7 @@ python3 converters/minecraft/check/gen_base_cases.py
 
 echo "=== [3/3] Layer B: Evaluate Cases with gamedata_tool ==="
 set +e
-gamedata_tool eval packs/minecraft/gtnh-2.9.2 --cases check_out/cases_base --json > check_out/eval_base.json
+gamedata_tool eval packs/minecraft/gtnh-2.9.3 --cases check_out/cases_base --json > check_out/eval_base.json
 EVAL_RC=$?
 set -e
 
@@ -52,7 +52,7 @@ for r in results:
             by_profile[profile]["failures"].append(r)
 
 md = [
-    "# GTNH 2.9.2 Accuracy Check Summary",
+    "# GTNH 2.9.3 Accuracy Check Summary",
     "",
     f"- **Total Layer B cases:** {len(results)}",
     f"- **Passed:** {sum(v['pass'] for v in by_profile.values())}",

@@ -1,5 +1,5 @@
 {
-  "notes": "Hand-verified synthetic resources and machine/recipe overrides for GTNH 2.9.2 (GT5-Unofficial-5.09.54.277, CropsNH-2.0.142). Populated incrementally across Template Batches 1-4.",
+  "notes": "Hand-verified synthetic resources and machine/recipe overrides for GTNH 2.9.3 (GT5-Unofficial-5.09.54.279, CropsNH-2.0.143). Populated incrementally across Template Batches 1-4.",
   "synthetic_resources": [
     {
       "id": "eu",

@@ -214,7 +214,7 @@
   },
   {
     "name": "13: gt_aal Advanced Assembly Line 4 slices LuV 4A (6.25s pipeline)",
-    "recipe": "gt-fakeassemblylineprocess-008d59f177",
+    "recipe": "gt-fakeassemblylineprocess-67ce1fbf31",
     "machine": "advanced-assembly-line",
     "params": {
       "multi_voltage_tier": "luv",
@@ -231,7 +231,7 @@
   },
   {
     "name": "14: gt_research_station computation_per_s=2000",
-    "recipe": "gt-researchstation-026feef841",
+    "recipe": "gt-researchstation-295c342f21",
     "machine": "research-station",
     "params": { "computation_per_s": 2000 },
     "machines": 1,

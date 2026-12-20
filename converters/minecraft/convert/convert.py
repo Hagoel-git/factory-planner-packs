@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic GameData v4 converter for Minecraft — GregTech: New Horizons 2.9.2.
+"""Deterministic GameData v4 converter for Minecraft — GregTech: New Horizons 2.9.3.
 
 Usage:
     python3 -m converters.minecraft.convert.convert
@@ -690,10 +690,10 @@ def _dump_compact_json(path: Path, obj: Any) -> None:
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parents[3]
-    raw_root = repo_root / "raw/minecraft/GTNH-2.9.2"
+    raw_root = repo_root / "raw/minecraft/GTNH-2.9.3"
     conv_root = repo_root / "converters/minecraft"
     tmpl_root = conv_root / "template"
-    pack_dir = repo_root / "packs/minecraft/gtnh-2.9.2"
+    pack_dir = repo_root / "packs/minecraft/gtnh-2.9.3"
 
     print("[1/7] Loading template game.json, overrides.json, waivers.json...")
     game_tmpl = json.loads((tmpl_root / "game.json").read_text(encoding="utf-8"))
@@ -744,11 +744,11 @@ def main() -> int:
     )
     turbine_recipes = _add_steam_turbine_recipes(registry)
     steam_boiler_recipes, steam_boiler_stats = extract_steam_boiler_recipes(nesql, registry)
-    crops_recipes, crops_stats = extract_cropsnh_recipes(raw_root / "mod-src/CropsNH-2.0.142", nesql, registry)
+    crops_recipes, crops_stats = extract_cropsnh_recipes(raw_root / "mod-src/CropsNH-2.0.143", nesql, registry)
     eig_recipes = extract_eig_recipes(nesql, registry)
-    ore_drill_recipes = extract_ore_drilling_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.277", nesql, registry)
-    fluid_drill_recipes = extract_fluid_drilling_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.277", nesql, registry)
-    space_pump_recipes = extract_space_pumping_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.277", nesql, registry)
+    ore_drill_recipes = extract_ore_drilling_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.279", nesql, registry)
+    fluid_drill_recipes = extract_fluid_drilling_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.279", nesql, registry)
+    space_pump_recipes = extract_space_pumping_recipes(raw_root / "mod-src/GT5-Unofficial-5.09.54.279", nesql, registry)
     thtr_recipes = extract_thtr_recipes(nesql, registry)
     eec_recipes = extract_eec_recipes(
         nesql,
@@ -922,9 +922,9 @@ def main() -> int:
 
     # Write deterministic report.json (no timestamps or absolute host paths)
     report = {
-        "package": "packs/minecraft/gtnh-2.9.2",
+        "package": "packs/minecraft/gtnh-2.9.3",
         "game_id": "gtnh",
-        "data_version": "2.9.2",
+        "data_version": "2.9.3",
         "counts": {
             "raw_nesql_items": len(nesql.items),
             "raw_nesql_fluids": len(nesql.fluids),

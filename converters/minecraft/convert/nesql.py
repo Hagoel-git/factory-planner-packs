@@ -1,4 +1,4 @@
-"""Streaming HSQLDB parser for raw/minecraft/GTNH-2.9.2/nesql-repository/nesql-db.script.
+"""Streaming HSQLDB parser for raw/minecraft/GTNH-2.9.3/nesql-repository/nesql-db.script.
 
 Only parses tables required for Factory Planner GameData v4 conversion (skips
 QUEST*, TASK*, REWARD*, ITEM_TOOLTIP, ITEM_TOOL_CLASSES, FLUID_CONTAINER, FLUID_BLOCK).

@@ -1,4 +1,4 @@
-"""GTNH 2.9.2 machine catalog and recipe-map -> machines routing (D8-D10, D18, D21-D55).
+"""GTNH 2.9.3 machine catalog and recipe-map -> machines routing (D8-D10, D18, D21-D55).
 
 All machine attributes and formulas match converters/minecraft/template/game.json
 and converters/minecraft/research/01..04_*.md.
@@ -77,7 +77,7 @@ def _mb(mid: str, name: str, min_tier: int = 1, max_tier: int = 14, profile: str
 
 
 def build_machines() -> list[dict[str, Any]]:
-    """Return the complete deterministic list of GTNH 2.9.2 logical machines."""
+    """Return the complete deterministic list of GTNH 2.9.3 logical machines."""
     machines: list[dict[str, Any]] = [
         # --- Vanilla / Primitive ---
         _m("crafting-table", "Crafting Table", "vanilla_station", min_tier=0, max_tier=0),

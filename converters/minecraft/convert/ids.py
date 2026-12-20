@@ -1,4 +1,4 @@
-"""Deterministic ID generation, canonicalization, and template resource pinning for GTNH 2.9.2."""
+"""Deterministic ID generation, canonicalization, and template resource pinning for GTNH 2.9.3."""
 from __future__ import annotations
 
 import hashlib

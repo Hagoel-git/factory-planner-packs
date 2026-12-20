@@ -1,4 +1,4 @@
-"""Extract CropsNH 2.0.142 crop recipes (Crop Manager & Industrial Farm, D41-D45)
+"""Extract CropsNH 2.0.143 crop recipes (Crop Manager & Industrial Farm, D41-D45)
 and Extreme Industrial Greenhouse (EIG, D47) recipes from mod-src + NESQL.
 """
 from __future__ import annotations
@@ -176,7 +176,7 @@ def extract_cropsnh_recipes(
     nesql: NESQLData,
     registry: ResourceRegistry,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    """Extract all harvestable CropsNH crop recipes from mod-src/CropsNH-2.0.142."""
+    """Extract all harvestable CropsNH crop recipes from mod-src/CropsNH-2.0.143."""
     by_mod_iname_dmg, by_cropsnh_seed, by_loc_lower = _build_item_lookup(nesql)
     crops_dir = crops_src_root / "src/main/java/com/gtnewhorizon/cropsnh/crops"
     files = sorted(glob.glob(str(crops_dir / "**/*.java"), recursive=True))

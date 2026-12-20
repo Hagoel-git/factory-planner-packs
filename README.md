@@ -40,7 +40,7 @@ Gitignored working directories used locally while authoring:
 |---|---|---|---|
 | **Factorio** (Space Age) | `2.1.25` | `packs/factorio/2.1.25/` | 308 resources, 35 machines, 651 recipes |
 | **Mindustry** | `160.8` | `packs/mindustry/160.8/` | 87 resources, 80 machines, 125 recipes |
-| **Minecraft (GTNH)** | `gtnh-2.9.2` | `packs/minecraft/gtnh-2.9.2/` | 57,019 resources, 254 machines, 225,559 recipes |
+| **Minecraft (GTNH)** | `gtnh-2.9.3` | `packs/minecraft/gtnh-2.9.3/` | 56,976 resources, 259 machines, 224,778 recipes |
 | **Satisfactory** | `1.2.4.0` | `packs/satisfactory/1.2.4.0/` | 153 resources, 24 machines, 434 recipes |
 
 ---

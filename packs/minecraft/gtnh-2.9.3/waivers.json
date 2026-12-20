@@ -1,5 +1,5 @@
 {
-  "notes": "Scoped warning waivers for GTNH 2.9.2 (D61). Waives V-W-1 strictly for intentionally text-only option sets lacking dedicated game artwork; option sets with authentic game art (such as heating_coils) remain unwaived.",
+  "notes": "Scoped warning waivers for GTNH 2.9.3 (D61). Waives V-W-1 strictly for intentionally text-only option sets lacking dedicated game artwork; option sets with authentic game art (such as heating_coils) remain unwaived.",
   "waive_warnings": [
     {
       "rule": "V-W-1",

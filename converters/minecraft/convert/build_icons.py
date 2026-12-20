@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Stage authentic GTNH 2.9.2 <= 64x64 square PNG icons into .tmp_icons/minecraft/gtnh-2.9.2/.
+"""Stage authentic GTNH 2.9.3 <= 64x64 square PNG icons into .tmp_icons/minecraft/gtnh-2.9.3/.
 
 Sources (zero fabricated placeholder icons):
-  1. raw/minecraft/GTNH-2.9.2/nesql-repository/image.zip (64x64 native game sprites)
-  2. raw/minecraft/GTNH-2.9.2/mod-src/ (authentic GT5u textures, e.g. OVERLAY_ENERGY_IN.png)
+  1. raw/minecraft/GTNH-2.9.3/nesql-repository/image.zip (64x64 native game sprites)
+  2. raw/minecraft/GTNH-2.9.3/mod-src/ (authentic GT5u textures, e.g. OVERLAY_ENERGY_IN.png)
   3. https://wiki.gtnewhorizons.com/wiki/Special:FilePath/Aspect-<Name>.png (Thaumcraft aspects, D61)
      cached under .tmp_icons/minecraft/_wiki_aspect_cache/ so reruns work offline.
 
@@ -36,17 +36,17 @@ sys.path.insert(0, str(MC_DIR))
 from convert.ids import ResourceRegistry  # noqa: E402
 from convert.nesql import load_nesql  # noqa: E402
 
-RAW_DIR = REPO_ROOT / "raw" / "minecraft" / "GTNH-2.9.2"
+RAW_DIR = REPO_ROOT / "raw" / "minecraft" / "GTNH-2.9.3"
 NESQL_SCRIPT = RAW_DIR / "nesql-repository" / "nesql-db.script"
 IMAGE_ZIP = RAW_DIR / "nesql-repository" / "image.zip"
-PKG_DIR = REPO_ROOT / "packs" / "minecraft" / "gtnh-2.9.2"
-ICON_OUT = REPO_ROOT / ".tmp_icons" / "minecraft" / "gtnh-2.9.2"
+PKG_DIR = REPO_ROOT / "packs" / "minecraft" / "gtnh-2.9.3"
+ICON_OUT = REPO_ROOT / ".tmp_icons" / "minecraft" / "gtnh-2.9.3"
 WIKI_CACHE = REPO_ROOT / ".tmp_icons" / "minecraft" / "_wiki_aspect_cache"
 
 EU_TEXTURE = (
     RAW_DIR
     / "mod-src"
-    / "GT5-Unofficial-5.09.54.277"
+    / "GT5-Unofficial-5.09.54.279"
     / "src"
     / "main"
     / "resources"
