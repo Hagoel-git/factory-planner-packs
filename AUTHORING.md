@@ -6,7 +6,7 @@ This guide covers authoring new game packs (with an AI coding agent or by hand),
 
 ## 1. Prerequisites
 
-1. **`gamedata_tool`**: Download a Factory Planner release matching `tool.version` (or build `gamedata_tool` from the `factory-planner` C++ repo) and place `gamedata_tool` on your `PATH`.
+1. **`gamedata_tool`**: Build `gamedata_tool` from the `factory-planner` C++ repo (or download a Factory Planner release matching `tool.version`) and place `gamedata_tool` on your `PATH`.
    Verify with:
    ```bash
    gamedata_tool --version
@@ -67,10 +67,10 @@ Whether written by a human or an agent, every converter in `converters/<game>/` 
 
 ## 4. Local Validation & Icon Workflow
 
-Run these checks before opening a PR (CI runs the first two automatically):
+Run these checks locally before opening a PR or cutting a release:
 
 ```bash
-# 1. Strict JSON & schema validation (no icons, matches CI)
+# 1. Strict JSON & schema validation (no icons)
 gamedata_tool validate packs/<game>/<pkg> --no-icons --werror
 
 # 2. Regression cases (all must PASS)
@@ -82,7 +82,7 @@ gamedata_tool stats packs/<game>/<pkg> --timing --repeat 5
 
 ### Optional icon pipeline (local only — never commit icons)
 
-Icons must be **square PNGs ≤ 64×64** (`V-ICON-1`), laid out under `<dir>/{resources/<id>.png, machines/<id>.png, options/<set>/<key>.png}`:
+Icons must be **square PNGs ≤ 128×128** (`V-ICON-1`; 64×64 is recommended for resources/options/UI icons and up to 128×128 for machines), laid out under `<dir>/{resources/<id>.png, machines/<id>.png, machines/<id>_<opt>.png, options/<set>/<key>.png, ui/<id>.png}`:
 
 ```bash
 # 1. Resize/pad source icons into .tmp_icons/<game>/<pkg>/ (via your converter or common/png_resize.py)
@@ -136,4 +136,3 @@ Because raw dumps and icons stay out of git, release archives are built locally 
 - [ ] `gamedata_tool eval packs/<game>/<pkg> --cases converters/<game>/cases` passes 100%.
 - [ ] Running the converter twice produces `git diff` empty (byte-identical determinism).
 - [ ] `converters/<game>/PACK_NOTES.md` records the exact game version, authoritative references, decision log, formulas & sources table, and rerun commands.
-- [ ] GitHub Actions `validate.yml` is green on the PR.

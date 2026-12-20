@@ -13,16 +13,16 @@ factory-planner-packs/
   README.md                         this file
   AUTHORING.md                      pack authoring, AI workflow, and release packaging guide
   NOTICE                            third-party game assets & trademark notice
-  tool.version                      Factory Planner release tag providing gamedata_tool for CI
+  tool.version                      target gamedata_tool version for local validation & packing
   common/                           shared Python 3 stdlib helpers (e.g. png_resize.py, slug.py)
   converters/<game>/
     template/game.json              manifest, units, kinds, attributes, params, metrics, profiles
     template/overrides.json         data-only hand fixes (renames, exclusions, extra attrs/ports)
+    template/waivers.json           intentional warning waivers (e.g. text-only option sets)
     convert/                        deterministic converter scripts (data + optional icon step)
     cases/*.json                    hand-verified `gamedata_tool eval --cases` regression tests
     PACK_NOTES.md                   provenance, authoritative sources, decisions, rerun commands
-  packs/<game>/<pkg>/               generated GameData v4 JSON (committed; validated by CI)
-  .github/workflows/validate.yml    CI: validates all packs (--no-icons --werror) + runs eval cases
+  packs/<game>/<pkg>/               generated GameData v4 JSON (committed; validated locally)
 ```
 
 Gitignored working directories used locally while authoring:
@@ -31,6 +31,17 @@ Gitignored working directories used locally while authoring:
 - `packs/<game>/<pkg>/icons/` and `packs/<game>/<pkg>/icons.pak` — generated local icons
 - `converters/<game>/report.json` — generated converter summary / skipped-record report
 - `.venv/` — optional project-local virtual environment (only when explicitly needed)
+
+---
+
+## Included Packs (GameData v4 — `gamedata_tool 0.13.0`)
+
+| Game | Package | Path | Notes |
+|---|---|---|---|
+| **Factorio** (Space Age) | `2.1.25` | `packs/factorio/2.1.25/` | 308 resources, 35 machines, 651 recipes |
+| **Mindustry** | `160.8` | `packs/mindustry/160.8/` | 87 resources, 80 machines, 125 recipes |
+| **Minecraft (GTNH)** | `gtnh-2.9.2` | `packs/minecraft/gtnh-2.9.2/` | 57,019 resources, 254 machines, 225,559 recipes |
+| **Satisfactory** | `1.2.4.0` | `packs/satisfactory/1.2.4.0/` | 153 resources, 24 machines, 434 recipes |
 
 ---
 

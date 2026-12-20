@@ -229,5 +229,3 @@ bash converters/minecraft/check/run_checks.sh
 - **Deferred to v2+:**
   - CropsNH seed-lab singleblock machines (`D46`).
   - Closed-source base-`witchery` hardcoded recipes lacking source in `NewHorizonsCoreMod` / `WitcheryExtras` (`D14`).
-- **Open Items for Future Tuning:**
-  - Bump root `tool.version` from `v0.12-alpha` to `v0.13` once the `v0.13` release tag is published for CI.
